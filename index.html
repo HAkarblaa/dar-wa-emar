@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#123c3a" />
+    <meta
+      name="description"
+      content="دار وعمار لعرض العقارات للبيع والإيجار وأعمال البناء والتشطيبات"
+    />
+    <title>دار وعمار | العقارات والبناء</title>
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <a href="#home" class="brand"
+        ><span class="brand-icon">⌂</span
+        ><span>دار وعمار<small>للعقارات والبناء</small></span></a
+      >
+      <nav aria-label="القائمة الرئيسية">
+        <a href="#home">الرئيسية</a><a href="#sale">للبيع</a
+        ><a href="#rent">للإيجار</a><a href="#projects">أعمالنا</a
+        ><a href="#account">حسابي</a>
+      </nav>
+      <a class="button compact" href="#add">＋ أضف عقار</a>
+    </header>
+    <main id="app"></main>
+    <footer>
+      <b>دار وعمار</b><span>بيتك القادم… ومشروعك من الفكرة إلى الإنجاز</span
+      ><small>نسخة محلية • البيانات محفوظة في هذا المتصفح</small>
+    </footer>
+    <nav class="bottom" aria-label="التنقل للموبايل">
+      <a href="#home">⌂<span>الرئيسية</span></a
+      ><a href="#sale">▦<span>العقارات</span></a
+      ><a href="#projects">▤<span>أعمالنا</span></a
+      ><a href="#account">♙<span>حسابي</span></a>
+    </nav>
+    <dialog id="dialog">
+      <div id="dialog-content"></div>
+      <button class="secondary" id="close-dialog">إغلاق</button>
+    </dialog>
+    <div role="status" id="toast"></div>
+    <noscript>فعّل JavaScript حتى تتمكن من استخدام الموقع.</noscript>
+  </body>
+</html>
