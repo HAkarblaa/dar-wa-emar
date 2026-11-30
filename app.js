@@ -20,89 +20,168 @@ let db,
   saving = false;
 const defaults = () => ({
   version: 1,
-  profile: { name: "", phone: "" },
+  referenceDesign: 2,
+  profile: {
+    name: "",
+    phone: "",
+  },
   settings: {
     phone: "",
     about: "البناء والترميم والتشطيبات، من التخطيط إلى تسليم المشروع.",
   },
   favorites: [],
-  requests: [],
+  requests: [
+    {
+      id: "sample-quote",
+      kind: "quote",
+      title: "طلب تسعير تشطيبات",
+      listingId: "",
+      name: "مستخدم تجريبي",
+      phone: "07000000000",
+      city: "كربلاء",
+      area: 200,
+      description: "طلب تجريبي يوضح متابعة تسعير التشطيبات.",
+      date: "",
+      time: "",
+      photos: [],
+      status: "local",
+      createdAt: "2026-12-01T00:00:00.000Z",
+      demo: true,
+    },
+    {
+      id: "sample-visit",
+      kind: "visit",
+      title: "معاينة بيت في حي الحسين",
+      listingId: "demo-1",
+      name: "مستخدم تجريبي",
+      phone: "07000000000",
+      city: "كربلاء",
+      area: 200,
+      description: "",
+      date: "2026-12-05",
+      time: "16:00",
+      photos: [],
+      status: "local",
+      createdAt: "2026-12-01T00:00:00.000Z",
+      demo: true,
+    },
+  ],
   listings: [
     {
       id: "demo-1",
       title: "بيت حديث في حي الحسين",
       type: "sale",
-      city: "كربلاء",
-      district: "حي الحسين",
       price: 245000000,
       area: 200,
       rooms: 4,
       baths: 3,
       floors: 2,
       furnished: false,
-      lat: 32.616,
-      lon: 44.024,
+      city: "كربلاء",
+      district: "حي الحسين",
+      lat: 32.6178,
+      lon: 44.0115,
       phone: "",
       description:
-        "نموذج توضيحي لبيت عائلي بطابقين، صالة استقبال ومطبخ وحديقة صغيرة. استبدل هذه البيانات بعقاراتك الحقيقية.",
-      photos: ["assets/house.jpg", "assets/interior.jpg", "assets/villa.jpg"],
+        "بيت حديث بتصميم عصري، صالة استقبال ومطبخ واسع، غرف نوم مريحة وواجهة حجرية. بيانات وصور توضيحية يمكنك استبدالها بعقاراتك من إدارة المحتوى.",
+      photos: [
+        "assets/house-main.jpg",
+        "assets/rent-interior.jpg",
+        "assets/facade.jpg",
+        "assets/project-interior.jpg",
+      ],
       demo: true,
     },
     {
       id: "demo-2",
-      title: "دار عائلية في المنصور",
+      title: "دار في حي الموظفين",
       type: "sale",
-      city: "بغداد",
-      district: "المنصور",
-      price: 450000000,
-      area: 300,
+      price: 310000000,
+      area: 250,
       rooms: 5,
       baths: 3,
       floors: 2,
       furnished: false,
-      lat: 33.318,
-      lon: 44.345,
+      city: "كربلاء",
+      district: "حي الموظفين",
+      lat: 32.6048,
+      lon: 44.0238,
       phone: "",
-      description: "نموذج عقار للبيع، يمكن استبداله من إدارة المحتوى.",
-      photos: ["assets/villa.jpg", "assets/interior.jpg"],
+      description:
+        "بيت حديث بتصميم عصري، صالة استقبال ومطبخ واسع، غرف نوم مريحة وواجهة حجرية. بيانات وصور توضيحية يمكنك استبدالها بعقاراتك من إدارة المحتوى.",
+      photos: [
+        "assets/house-second.jpg",
+        "assets/house-main.jpg",
+        "assets/rent-interior.jpg",
+      ],
       demo: true,
     },
     {
       id: "demo-3",
-      title: "بيت مفروش في حي النقيب",
+      title: "بيت عائلي في حي النقيب",
       type: "rent",
-      city: "كربلاء",
-      district: "حي النقيب",
       price: 750000,
       area: 180,
       rooms: 3,
       baths: 2,
-      floors: 1,
+      floors: 2,
       furnished: true,
-      lat: 32.6,
-      lon: 44.04,
+      city: "كربلاء",
+      district: "حي النقيب",
+      lat: 32.6255,
+      lon: 44.0342,
       phone: "",
-      description: "نموذج لبيت مفروش للإيجار الشهري. الصور والأسعار للتوضيح.",
-      photos: ["assets/interior.jpg", "assets/house.jpg"],
+      description:
+        "بيت حديث بتصميم عصري، صالة استقبال ومطبخ واسع، غرف نوم مريحة وواجهة حجرية. بيانات وصور توضيحية يمكنك استبدالها بعقاراتك من إدارة المحتوى.",
+      photos: [
+        "assets/rent-house.jpg",
+        "assets/rent-interior.jpg",
+        "assets/house-main.jpg",
+      ],
       demo: true,
     },
     {
       id: "demo-4",
-      title: "دار للإيجار في حي الحر",
+      title: "دار في حي الحر",
       type: "rent",
-      city: "كربلاء",
-      district: "حي الحر",
       price: 600000,
       area: 200,
       rooms: 4,
       baths: 2,
       floors: 2,
       furnished: false,
-      lat: 32.63,
-      lon: 43.99,
+      city: "كربلاء",
+      district: "حي الحر",
+      lat: 32.6312,
+      lon: 43.9945,
       phone: "",
-      description: "نموذج دار غير مفروشة للإيجار الشهري.",
-      photos: ["assets/house.jpg", "assets/interior.jpg"],
+      description:
+        "بيت حديث بتصميم عصري، صالة استقبال ومطبخ واسع، غرف نوم مريحة وواجهة حجرية. بيانات وصور توضيحية يمكنك استبدالها بعقاراتك من إدارة المحتوى.",
+      photos: ["assets/rent-interior.jpg", "assets/rent-house.jpg"],
+      demo: true,
+    },
+    {
+      id: "demo-5",
+      title: "دار عائلية في المنصور",
+      type: "sale",
+      price: 450000000,
+      area: 300,
+      rooms: 5,
+      baths: 3,
+      floors: 2,
+      furnished: false,
+      city: "بغداد",
+      district: "المنصور",
+      lat: 33.318,
+      lon: 44.345,
+      phone: "",
+      description:
+        "بيت حديث بتصميم عصري، صالة استقبال ومطبخ واسع، غرف نوم مريحة وواجهة حجرية. بيانات وصور توضيحية يمكنك استبدالها بعقاراتك من إدارة المحتوى.",
+      photos: [
+        "assets/facade.jpg",
+        "assets/house-main.jpg",
+        "assets/rent-interior.jpg",
+      ],
       demo: true,
     },
   ],
@@ -115,32 +194,46 @@ const defaults = () => ({
       area: 240,
       duration: 8,
       description:
-        "مثال لعرض مشروع بناء دار من الأساسات إلى التسليم. أضف هنا تفاصيل أعمالك الحقيقية والمواد المستخدمة.",
-      photos: ["assets/house.jpg", "assets/interior.jpg"],
-      before: "assets/building.jpg",
+        "مشروع بناء دار سكنية من الأساسات إلى التشطيبات، مع واجهة حجرية وأعمال داخلية. هذا مشروع تجريبي لعرض ترتيب الصور ومراحل التنفيذ.",
+      photos: [
+        "assets/project-after.jpg",
+        "assets/rent-interior.jpg",
+        "assets/facade.jpg",
+        "assets/project-interior.jpg",
+      ],
+      before: "assets/project-before.jpg",
       demo: true,
     },
     {
       id: "project-2",
-      title: "تشطيبات داخلية حديثة",
+      title: "تشطيب واجهة حجرية",
       category: "تشطيبات",
-      city: "بغداد",
+      city: "بغداد • الكرادة",
       area: 200,
       duration: 3,
-      description: "مثال لعرض أعمال التشطيبات والديكور الداخلي.",
-      photos: ["assets/interior.jpg", "assets/villa.jpg"],
+      description:
+        "نموذج لعرض أعمال تشطيب الواجهات والإكساء بالحجر مع الإنارة الخارجية.",
+      photos: [
+        "assets/facade.jpg",
+        "assets/house-main.jpg",
+        "assets/rent-interior.jpg",
+      ],
       before: "",
       demo: true,
     },
     {
       id: "project-3",
-      title: "تجديد واجهة دار عائلية",
+      title: "تجديد بيت عائلي",
       category: "ترميم",
-      city: "كربلاء",
+      city: "بغداد • الجادرية",
       area: 180,
       duration: 2,
-      description: "مثال لمشروع ترميم وتأهيل واجهة سكنية.",
-      photos: ["assets/villa.jpg", "assets/house.jpg"],
+      description: "نموذج لعرض أعمال الترميم والديكور الداخلي وتحديث البيت.",
+      photos: [
+        "assets/project-interior.jpg",
+        "assets/rent-interior.jpg",
+        "assets/house-main.jpg",
+      ],
       before: "",
       demo: true,
     },
@@ -219,33 +312,40 @@ function photo(source, alt, extra = "") {
   return `<img src="${esc(safePhoto(source))}" alt="${esc(alt)}" loading="lazy" ${extra}>`;
 }
 function listingCard(item, tools = false) {
-  return `<article class="card"><div class="card-image"><a href="#property/${esc(item.id)}">${photo(item.photos[0], item.title)}</a><span class="badge">${item.type === "rent" ? "للإيجار" : "للبيع"}${item.demo ? " • نموذج" : ""}</span><button class="heart ${state.favorites.includes(item.id) ? "saved" : ""}" data-favorite="${esc(item.id)}" aria-label="تبديل المفضلة" aria-pressed="${state.favorites.includes(item.id)}">${state.favorites.includes(item.id) ? "♥" : "♡"}</button></div><div class="card-content"><h3><a href="#property/${esc(item.id)}">${esc(item.title)}</a></h3><div class="muted">${esc(item.city)} • ${esc(item.district)}</div><div class="price">${money(item.price)}${item.type === "rent" ? "<small> / شهر</small>" : ""}</div><div class="specs"><span>${item.area} م²</span><span>${item.rooms} غرف</span><span>${item.baths} حمامات</span></div><a class="button secondary" href="#property/${esc(item.id)}">عرض التفاصيل</a></div>${tools ? `<div class="item-tools"><a class="button secondary" href="#edit/${esc(item.id)}">تعديل</a><button class="danger" data-delete-listing="${esc(item.id)}">حذف</button></div>` : ""}</article>`;
+  const saved = state.favorites.includes(item.id);
+  const rent = item.type === "rent";
+  return `<article class="property-card ${rent ? "rental-card" : ""}"><div class="property-photo"><a href="#property/${esc(item.id)}">${photo(item.photos[0], item.title)}</a><button class="favorite ${saved ? "saved" : ""}" data-favorite="${esc(item.id)}" aria-label="تبديل المفضلة" aria-pressed="${saved}">${icon("heart")}</button>${rent ? `<span class="furnished-badge">${icon("sofa")}${item.furnished ? "مفروش" : "غير مفروش"}</span>` : ""}</div><div class="property-content"><h3><a href="#property/${esc(item.id)}">${icon("home", "gold")}${esc(item.title)}</a></h3>${rent ? '<span class="available">' + icon("check") + " متاح الآن</span>" : ""}<div class="property-price">${shortPrice(item.price, item.type)}</div><div class="property-specs"><span>${icon("area")}<small>المساحة</small><b>${localNumber(item.area)} م²</b></span><span>${icon("bed")}<small>غرف النوم</small><b>${localNumber(item.rooms)}</b></span></div><p class="property-place">${icon("pin")}${esc(item.city)} • ${esc(item.district)}</p><a class="button" href="#property/${esc(item.id)}">عرض التفاصيل</a>${rent ? `<button class="button visit-card" data-visit="${esc(item.id)}">${icon("calendar")} طلب معاينة</button>` : ""}</div>${tools ? `<div class="item-tools"><a class="button secondary" href="#edit/${esc(item.id)}">${icon("edit")} تعديل</a><button class="danger" data-delete-listing="${esc(item.id)}">حذف</button></div>` : ""}</article>`;
 }
 function projectCard(item, tools = false) {
-  return `<article class="card"><a href="#project/${esc(item.id)}"><div class="card-image">${photo(item.photos[0], item.title)}<span class="badge">${esc(item.category)}${item.demo ? " • نموذج" : ""}</span></div><div class="card-content"><h3>${esc(item.title)}</h3><div class="muted">${esc(item.city)} • ${item.area} م²</div><span class="button secondary">تفاصيل المشروع</span></div></a>${tools ? `<div class="item-tools"><a href="#edit-project/${esc(item.id)}" class="button secondary">تعديل</a><button class="danger" data-delete-project="${esc(item.id)}">حذف</button></div>` : ""}</article>`;
+  const cover =
+    item.demo && item.category === "بناء" && item.before
+      ? item.before
+      : item.photos[0];
+  return `<article class="project-card"><a class="project-photo" href="#project/${esc(item.id)}">${photo(cover, item.title)}</a><div class="project-content"><span class="available">${icon("check")} مشروع مكتمل${item.demo ? " • نموذج" : ""}</span><h3>${esc(item.title)}</h3><p class="muted">${icon("pin", "gold")}${esc(item.city)}</p><a href="#project/${esc(item.id)}" class="button">تفاصيل المشروع</a></div>${tools ? `<div class="item-tools"><a class="button secondary" href="#edit-project/${esc(item.id)}">تعديل</a><button class="danger" data-delete-project="${esc(item.id)}">حذف</button></div>` : ""}</article>`;
 }
 const empty = (text) => `<div class="empty">${esc(text)}</div>`;
 function head(title, sub = "") {
-  return `<div class="section-head"><div><span class="eyebrow">دار وعمار</span><h1>${title}</h1>${sub ? `<p class="muted">${sub}</p>` : ""}</div></div>`;
+  return `<div class="page-heading"><h1>${title}</h1>${sub ? `<p class="muted">${sub}</p>` : ""}</div>`;
 }
 function home() {
-  return `<section class="hero"><div class="hero-content"><span class="eyebrow">عقارات • بناء • تشطيبات</span><h1>بيت جديد لبداية جديدة.<br>ومشروع نبنيه وياك.</h1><p>تصفح البيوت للبيع والإيجار، وشاهد أعمال البناء والترميم والتشطيبات.</p><form id="hero-search" class="searchbar"><input name="q" aria-label="ابحث عن عقار" placeholder="ابحث باسم المنطقة أو العقار"><button>ابحث عن بيتك</button></form></div></section><div class="quick"><a href="#sale"><b>⌂</b>شراء بيت</a><a href="#rent"><b>⚿</b>إيجار بيت</a><a href="#add"><b>＋</b>أضف إعلان</a><a href="#projects"><b>▤</b>أعمالنا</a></div><div class="section-head"><h2>عقارات مختارة</h2><a href="#sale">كل العقارات</a></div><div class="grid">${
-    state.listings
-      .slice(0, 3)
-      .map((i) => listingCard(i))
-      .join("") || empty("أضف أول عقار لعرضه هنا")
-  }</div><section class="banner"><div><span class="eyebrow">نبني طموحك</span><h2>عندك مشروع بناء أو ترميم؟</h2><p>حدد خدمتك وأرفق صورك أو مخططك، وسجل طلب تسعير.</p></div><a class="button" href="#quote">اطلب خدمة بناء</a></section><div class="section-head"><h2>من معرض أعمالنا</h2><a href="#projects">شاهد المشاريع</a></div><div class="grid">${
-    state.projects
-      .slice(0, 3)
-      .map((i) => projectCard(i))
-      .join("") || empty("أضف أعمالك من إدارة المحتوى")
-  }</div>`;
+  const selected =
+    state.listings.find((p) => p.type === "sale") || state.listings[0];
+  return `<section class="home-hero"><div><h1>هلا بيك في<br>دار وعمار</h1><span class="gold-swoosh"></span></div></section><form id="hero-search" class="home-search"><input name="q" aria-label="ابحث عن عقار" placeholder="ابحث عن عقار في كربلاء..."><button aria-label="بحث">${icon("search")}</button></form><div class="home-shortcuts"><a href="#sale">${icon("home")}<span>شراء</span></a><a href="#rent">${icon("key")}<span>إيجار</span></a><a href="#add">${icon("plus")}<span>أضف إعلان</span></a><a href="#projects">${icon("crane")}<span>أعمالنا</span></a></div><div class="section-title"><h2>بيوت مختارة</h2><a href="#sale">عرض الكل</a></div><div class="home-property">${selected ? listingCard(selected) : empty("أضف أول عقار من إدارة المحتوى")}</div><a href="#quote" class="construction-banner"><div><h2>${icon("crane")} خدمات البناء</h2><span class="button">استعرض خدماتنا</span></div><img src="assets/construction-banner.jpg" alt="أعمال بناء"></a><div class="home-more"><div class="section-title"><h2>آخر أعمالنا</h2><a href="#projects">كل المشاريع</a></div><div class="project-list">${state.projects
+    .slice(0, 2)
+    .map((p) => projectCard(p))
+    .join("")}</div></div>`;
 }
 function listings(type) {
-  return `${head(type === "rent" ? "بيوت للإيجار" : "بيوت للبيع", "اختر الموقع والمواصفات المناسبة إلك")}<div class="actions"><a class="button secondary" href="#map">عرض الخريطة</a><a class="button secondary" href="#${type === "rent" ? "sale" : "rent"}">${type === "rent" ? "البيوت للبيع" : "البيوت للإيجار"}</a></div><form id="filters" class="filters"><label>بحث<input name="q" placeholder="اسم العقار أو الحي" value="${esc(new URLSearchParams(location.hash.split("?")[1] || "").get("q") || "")}"></label><label>المحافظة<select name="city"><option value="">الكل</option>${[...new Set(state.listings.map((i) => i.city))].map((v) => `<option>${esc(v)}</option>`).join("")}</select></label><label>أعلى سعر<input name="price" type="number" min="0" placeholder="بالدينار"></label><label>أقل مساحة<input name="area" type="number" min="0" placeholder="م²"></label><label>${type === "rent" ? "التأثيث" : "عدد الغرف"}<select name="extra"><option value="">الكل</option>${type === "rent" ? '<option value="yes">مفروش</option><option value="no">غير مفروش</option>' : '<option value="3">٣ فأكثر</option><option value="4">٤ فأكثر</option><option value="5">٥ فأكثر</option>'}</select></label></form><p class="total" id="results-count"></p><div class="grid" id="results"></div>`;
+  const rent = type === "rent";
+  const cities = [...new Set(state.listings.map((p) => p.city))];
+  const searchParams = new URLSearchParams(location.hash.split("?")[1] || "");
+  const query = searchParams.get("q") || "";
+  const citySelection = searchParams.get("city") ?? (query ? "" : "كربلاء");
+  return `${head(rent ? "بيوت للإيجار" : "بيوت للبيع")}<form id="filters" class="property-filters compact"><div class="location-row"><label class="location-select">${icon("pin", "gold")}<select name="city" aria-label="المحافظة"><option value="">كل المحافظات</option>${cities.map((c) => `<option ${c === citySelection ? "selected" : ""}>${esc(c)}</option>`).join("")}</select></label><button type="button" id="show-filters">${icon("filter")} تصفية</button><a class="map-link" href="#map">${icon("map")} الخريطة</a></div><div class="results-title"><h2>${icon("home", "gold")} نتائج البحث</h2><span id="results-count"></span></div><div class="filter-grid"><label>السعر<select name="price" aria-label="أعلى سعر"><option value="">السعر</option>${(rent ? [500000, 750000, 1000000, 1500000] : [200000000, 300000000, 500000000, 1000000000]).map((p) => `<option value="${p}">حتى ${shortPrice(p)}</option>`).join("")}</select></label><label>المساحة<select name="area" aria-label="أقل مساحة"><option value="">المساحة</option><option value="150">١٥٠ م² فأكثر</option><option value="200">٢٠٠ م² فأكثر</option><option value="250">٢٥٠ م² فأكثر</option></select></label><label>${rent ? "التأثيث" : "غرف النوم"}<select name="extra" aria-label="${rent ? "التأثيث" : "عدد الغرف"}"><option value="">${rent ? "الكل" : "غرف النوم"}</option>${rent ? '<option value="yes">مفروش</option><option value="no">غير مفروش</option>' : '<option value="3">٣ فأكثر</option><option value="4">٤ فأكثر</option><option value="5">٥ فأكثر</option>'}</select></label></div><label class="search-with-icon">${icon("search")}<input name="q" value="${esc(query)}" placeholder="اسم العقار أو المنطقة" aria-label="بحث"></label>${rent ? '<div class="rent-options"><button type="button" class="selected" data-furnished="">الكل</button><button type="button" data-furnished="yes">' + icon("sofa") + ' مفروش</button><button type="button" data-furnished="no">' + icon("sofa") + " غير مفروش</button><span>الإيجار الشهري</span></div>" : ""}</form><div class="property-list ${rent ? "rental-list" : ""}" id="results"></div><p class="demo-footnote">صور وأسعار توضيحية • تقدر تضيف وتعدل عقاراتك من حسابي</p>`;
 }
 function filterListings(type) {
-  const f = Object.fromEntries(new FormData($("#filters")));
+  const form = document.getElementById("filters");
+  const f = Object.fromEntries(new FormData(form));
   const rows = state.listings.filter(
     (i) =>
       i.type === type &&
@@ -258,53 +358,65 @@ function filterListings(type) {
           ? i.furnished === (f.extra === "yes")
           : i.rooms >= Number(f.extra))),
   );
-  $("#results-count").textContent = `عدد النتائج ${rows.length}`;
-  $("#results").innerHTML =
-    rows.map((i) => listingCard(i)).join("") ||
-    empty("ماكو عقارات تطابق البحث. جرّب تغيير الخيارات.");
+  document.getElementById("results-count").textContent =
+    localNumber(rows.length) + " عقار";
+  document.getElementById("results").innerHTML =
+    rows.map((p) => listingCard(p)).join("") ||
+    empty("ماكو عقارات تطابق البحث. جرّب خيارات ثانية.");
 }
 function mapEmbed(lat, lon) {
   const box = [lon - 0.03, lat - 0.02, lon + 0.03, lat + 0.02].join(",");
   return `<iframe class="mapframe" loading="lazy" title="موقع تقريبي على OpenStreetMap" src="https://www.openstreetmap.org/export/embed.html?bbox=${encodeURIComponent(box)}&layer=mapnik&marker=${lat}%2C${lon}"></iframe>`;
 }
 function property(id) {
-  const p = state.listings.find((i) => i.id === id);
+  const p = state.listings.find((p) => p.id === id);
   if (!p) return empty("العقار غير موجود");
-  return `${head("تفاصيل العقار")}<div class="two"><section>${photo(p.photos[0], p.title, 'class="gallery-main" id="main-photo"')}<div class="thumbs">${p.photos.map((src) => `<button data-photo="${esc(safePhoto(src))}" aria-label="عرض صورة العقار">${photo(src, p.title)}</button>`).join("")}</div><div class="panel"><span class="badge">${p.type === "rent" ? "للإيجار" : "للبيع"}</span><h1>${esc(p.title)}</h1><p class="muted">${esc(p.city)} • ${esc(p.district)}</p><div class="facts"><div><b>${p.area}</b>م²</div><div><b>${p.rooms}</b>غرف</div><div><b>${p.baths}</b>حمامات</div><div><b>${p.floors}</b>طوابق</div></div><h3>عن العقار</h3><p style="white-space:pre-line">${esc(p.description)}</p>${p.type === "rent" ? `<p>${p.furnished ? "مفروش" : "غير مفروش"} • الإيجار شهري</p>` : ""}${p.demo ? '<p class="note">عقار توضيحي، الصور والأسعار أمثلة.</p>' : ""}</div></section><aside><div class="panel"><p class="price">${money(p.price)}${p.type === "rent" ? " / شهر" : ""}</p><div class="actions"><button data-visit="${esc(p.id)}">طلب معاينة</button><button class="secondary" data-contact="${esc(p.id)}">اتصال</button><button class="secondary" data-share="${esc(p.id)}">مشاركة</button></div><button class="secondary" data-favorite="${esc(p.id)}">${state.favorites.includes(p.id) ? "إزالة من المفضلة" : "أضف للمفضلة"}</button></div><div class="panel"><h3>الموقع التقريبي</h3>${mapEmbed(p.lat, p.lon)}<a class="file-link" href="https://www.openstreetmap.org/?mlat=${p.lat}&mlon=${p.lon}#map=16/${p.lat}/${p.lon}" target="_blank" rel="noopener">فتح الخريطة</a></div></aside></div>`;
+  return `<div class="detail-heading"><a class="icon-button" href="#${p.type === "rent" ? "rent" : "sale"}" aria-label="رجوع">${icon("arrow")}</a><h1>تفاصيل العقار</h1><div><button class="icon-button" data-favorite="${esc(p.id)}" aria-label="المفضلة">${icon("heart")}</button><button class="icon-button" data-share="${esc(p.id)}" aria-label="مشاركة">${icon("share")}</button></div></div><section class="property-gallery">${photo(p.photos[0], p.title, 'id="main-photo" class="gallery-main"')}<div class="thumbs">${p.photos.map((src) => `<button type="button" data-photo="${esc(safePhoto(src))}" aria-label="عرض صورة العقار">${photo(src, p.title)}</button>`).join("")}</div></section><div class="detail-summary"><div><h1>${esc(p.title)}</h1><p>${icon("pin", "gold")} ${esc(p.city)} • ${esc(p.district)}</p></div><span class="price-pill">${shortPrice(p.price, p.type)}</span></div><div class="facts"><div>${icon("area")}<b>${localNumber(p.area)} م²</b></div><div>${icon("bed")}<b>${localNumber(p.rooms)} غرف</b></div><div>${icon("bath")}<b>${localNumber(p.baths)} حمامات</b></div><div>${icon("layers")}<b>${p.floors === 2 ? "طابقان" : localNumber(p.floors) + " طوابق"}</b></div></div><section class="panel"><h3>${icon("home", "gold")} نبذة عن العقار</h3><p class="description">${esc(p.description)}</p></section><section class="panel location-panel"><div><h3>${icon("pin", "gold")} الموقع</h3><p>${esc(p.city)} • ${esc(p.district)}</p><a class="text-link" href="https://www.openstreetmap.org/?mlat=${p.lat}&mlon=${p.lon}#map=16/${p.lat}/${p.lon}" target="_blank" rel="noopener">فتح الخريطة الخارجية</a></div>${mapBox("property-map", "mini-map")}</section>${p.demo ? '<p class="demo-footnote">عقار تجريبي • الموقع والأسعار للتوضيح</p>' : ""}<div class="detail-actions"><button data-contact="${esc(p.id)}">${icon("phone")} اتصال</button><button class="secondary" data-visit="${esc(p.id)}">${icon("calendar")} طلب معاينة</button></div>`;
 }
 function formField(name, label, value = "", type = "text", attrs = "") {
   return `<label>${label}<input name="${name}" type="${type}" value="${esc(value)}" ${attrs}></label>`;
 }
 function listingForm(id) {
-  const p = state.listings.find((i) => i.id === id);
-  return `<div class="form-wrap">${head(p ? "تعديل العقار" : "أضف إعلان عقار")}<p class="note">الإعلان يُحفظ على هذا المتصفح. أضف معلومات وصور العقار الحقيقية.</p><form class="panel form-grid" id="listing-form" data-id="${p ? esc(p.id) : ""}"><label>نوع الإعلان<select name="type"><option value="sale" ${p?.type === "sale" ? "selected" : ""}>بيع</option><option value="rent" ${p?.type === "rent" ? "selected" : ""}>إيجار شهري</option></select></label>${formField("title", "عنوان الإعلان", p?.title, "text", 'required maxlength="100"')}${formField("city", "المحافظة", p?.city || "كربلاء", "text", 'required maxlength="50"')}${formField("district", "الحي", p?.district, "text", 'required maxlength="80"')}${formField("price", "السعر بالدينار العراقي", p?.price, "number", 'required min="1" max="999999999999"')}${formField("area", "المساحة م²", p?.area, "number", 'required min="1" max="1000000"')}${formField("rooms", "عدد الغرف", p?.rooms || 3, "number", 'required min="1" max="100"')}${formField("baths", "عدد الحمامات", p?.baths || 2, "number", 'required min="1" max="50"')}${formField("floors", "عدد الطوابق", p?.floors || 1, "number", 'required min="1" max="100"')}${formField("phone", "رقم الاتصال", p?.phone || state.settings.phone, "tel", 'pattern="[+0-9 ()-]{7,25}" placeholder="07xxxxxxxxx"')}${formField("lat", "خط العرض للموقع التقريبي", p?.lat || 32.616, "number", 'required step="any" min="-85" max="85"')}${formField("lon", "خط الطول", p?.lon || 44.024, "number", 'required step="any" min="-180" max="180"')}<label class="check full"><input type="checkbox" name="furnished" ${p?.furnished ? "checked" : ""}> العقار مفروش (للإيجار)</label><label class="full">تفاصيل العقار<textarea name="description" required maxlength="3000">${esc(p?.description)}</textarea></label><label class="full">صور العقار (حتى ٨ صور)<input type="file" name="photos" accept="image/jpeg,image/png,image/webp" multiple ${p ? "" : "required"}><small class="muted">${p ? "اترك الحقل فارغاً للاحتفاظ بالصور الحالية." : ""} تُضغط الصور قبل الحفظ. حتى ١٠ ميغابايت للصورة.</small><div class="upload-preview" id="uploads">${p ? p.photos.map((src) => photo(src, "الصورة الحالية")).join("") : ""}</div></label><button class="full">${p ? "حفظ التعديلات" : "نشر على هذا الجهاز"}</button></form></div>`;
+  const p = state.listings.find((p) => p.id === id);
+  return `${head(p ? "تعديل إعلان عقار" : "أضف إعلان عقار")}<div class="wizard-steps"><span class="active" data-step-label="0"><b>1</b>المعلومات الأساسية</span><span data-step-label="1"><b>2</b>تفاصيل العقار</span><span data-step-label="2"><b>3</b>المعاينة والنشر</span></div><form id="listing-form" class="panel listing-wizard" data-step="0" data-id="${p ? esc(p.id) : ""}" data-keep-photos="${esc(JSON.stringify(p?.photos || []))}"><fieldset data-step-panel="0"><div class="sale-rent-options"><label><input type="radio" name="type" value="sale" ${!p || p.type === "sale" ? "checked" : ""}><span>${icon("home")} بيع</span></label><label><input type="radio" name="type" value="rent" ${p?.type === "rent" ? "checked" : ""}><span>${icon("key")} إيجار</span></label></div><label class="upload-label">${icon("image", "gold")} صور العقار<input type="file" name="photos" accept="image/jpeg,image/png,image/webp" multiple><span class="upload-prompt">${icon("plus")} أضف صورة</span></label><div id="uploads" class="upload-preview">${p ? p.photos.map((src, i) => `<div class="upload-item">${photo(src, "الصورة الحالية")}<button type="button" data-remove-existing="${i}" aria-label="حذف الصورة">${icon("close")}</button></div>`).join("") : ""}</div><div class="form-grid">${formField("title", icon("edit", "gold") + " عنوان الإعلان", p?.title, "text", 'required maxlength="100"')}${formField("city", icon("pin", "gold") + " المحافظة", p?.city || "كربلاء", "text", 'required maxlength="50"')}${formField("district", "الحي", p?.district, "text", 'required maxlength="80"')}${formField("price", icon("coins", "gold") + " السعر بالدينار", p?.price, "number", 'required min="1" max="999999999999"')}</div></fieldset><fieldset data-step-panel="1" class="hidden"><div class="form-grid">${formField("area", icon("area", "gold") + " المساحة بالمتر", p?.area, "number", 'required min="1" max="1000000"')}${formField("rooms", icon("bed", "gold") + " عدد الغرف", p?.rooms || 3, "number", 'required min="1" max="100"')}${formField("baths", icon("bath", "gold") + " عدد الحمامات", p?.baths || 2, "number", 'required min="1" max="50"')}${formField("floors", icon("layers", "gold") + " عدد الطوابق", p?.floors || 2, "number", 'required min="1" max="100"')}${formField("phone", "رقم الاتصال", p?.phone || state.settings.phone, "tel", 'pattern="[+0-9 ()-]{7,25}" placeholder="07xxxxxxxxx"')}${formField("lat", "خط العرض للموقع", p?.lat ?? 32.616, "number", 'required step="any" min="-85" max="85"')}${formField("lon", "خط الطول للموقع", p?.lon ?? 44.024, "number", 'required step="any" min="-180" max="180"')}<div class="full"><p class="muted">اضغط على الخريطة لتحديد موقع العقار</p>${mapBox("picker-map", "picker-map")}</div><label class="check full"><input type="checkbox" name="furnished" ${p?.furnished ? "checked" : ""}> العقار مفروش (للإيجار)</label><label class="full">تفاصيل العقار<textarea name="description" required maxlength="3000">${esc(p?.description)}</textarea></label></div></fieldset><fieldset data-step-panel="2" class="hidden"><h2>معاينة إعلانك</h2><div id="ad-review"></div><p class="note">يُحفظ الإعلان على جهازك. نشره للزوار الآخرين يحتاج ربط قاعدة بيانات.</p></fieldset><div class="wizard-actions"><button type="button" class="secondary hidden" id="wizard-back">السابق</button><button type="button" id="wizard-next">${icon("image")} التالي</button><button type="submit" class="hidden" id="wizard-publish">حفظ ونشر محلياً</button></div></form>`;
 }
 function projects() {
-  return `${head("معرض أعمالنا", esc(state.settings.about))}<div class="tabs" id="project-tabs">${["كل المشاريع", "بناء", "ترميم", "تشطيبات", "تصميم معماري"].map((v, i) => `<button class="${i === 0 ? "selected" : ""}" data-category="${esc(v)}">${v}</button>`).join("")}</div><div class="grid" id="projects-grid">${state.projects.map((p) => projectCard(p)).join("") || empty("معرض الأعمال فارغ")}</div><div class="banner"><div><h2>خلّ مشروعك القادم ويانا</h2><p>بناء وترميم وتشطيبات، حسب تفاصيل مشروعك.</p></div><a class="button" href="#quote">اطلب تسعير مشروعك</a></div>`;
+  return `${head("معرض أعمالنا")}<div class="tabs project-tabs" id="project-tabs">${["كل المشاريع", "بناء", "ترميم", "تشطيبات"].map((v, i) => `<button class="${i === 0 ? "selected" : ""}" data-category="${esc(v)}">${icon(["list", "brick", "tools", "layers"][i])}${v}</button>`).join("")}</div><div class="project-list" id="projects-grid">${state.projects.map((p) => projectCard(p)).join("") || empty("معرض الأعمال فارغ")}</div><a class="button wide" href="#quote">${icon("send")} اطلب عرض سعر لمشروعك</a>`;
 }
 function project(id) {
   const p = state.projects.find((p) => p.id === id);
   if (!p) return empty("المشروع غير موجود");
-  return `${head("تفاصيل مشروع بناء")}<div class="two"><section><div class="project-hero">${photo(p.photos[0], p.title)}</div><div class="panel"><h1>${esc(p.title)}</h1><p>${esc(p.city)} • ${esc(p.category)}</p><div class="facts"><div><b>${p.area} م²</b>المساحة</div><div><b>${p.duration} أشهر</b>مدة التنفيذ</div></div><p style="white-space:pre-line">${esc(p.description)}</p>${p.demo ? '<p class="note">مشروع توضيحي وصور تجريبية، استبدلها بأعمالك.</p>' : ""}</div>${p.before ? `<div class="section-head"><h2>قبل وبعد</h2></div><div class="grid" style="grid-template-columns:1fr 1fr"><div class="card">${photo(p.before, "قبل التنفيذ", 'class="gallery-main"')}<div class="card-content">قبل التنفيذ</div></div><div class="card">${photo(p.photos[0], "بعد التنفيذ", 'class="gallery-main"')}<div class="card-content">بعد التنفيذ</div></div>` : ""}<div class="section-head"><h2>صور المشروع</h2></div><div class="grid">${p.photos.map((src) => `<a href="${esc(safePhoto(src))}" target="_blank" rel="noopener">${photo(src, p.title, 'style="width:100%;height:180px;object-fit:cover;border-radius:12px"')}</a>`).join("")}</div></section><aside><div class="panel"><h3>مراحل العمل</h3><div class="steps" style="grid-template-columns:1fr"><div><b>الأساسات</b>التحضير وأعمال الأسس</div><div><b>الهيكل</b>الهيكل والبناء</div><div><b>التشطيبات</b>الإكساء والتجهيز والتسليم</div></div><a class="button" href="#quote">اطلب عرض سعر لمشروعك</a></div></aside></div>`;
+  return `<div class="detail-heading"><a class="icon-button" href="#projects" aria-label="رجوع">${icon("arrow")}</a><h1>تفاصيل مشروع بناء</h1></div><div class="project-name">${icon("home", "gold")}<h2>${esc(p.title)} في ${esc(p.city.split(" • ")[0])}</h2>${icon("pin", "gold")}</div>${p.before ? `<div class="comparison"><div class="comparison-after">${photo(p.photos[0], "بعد التنفيذ")}<span>بعد التنفيذ</span></div><div class="comparison-before" id="comparison-before">${photo(p.before, "قبل التنفيذ")}<span>قبل التنفيذ</span></div><label class="comparison-control"><span class="sr-only">اسحب للمقارنة بين قبل وبعد</span><input type="range" id="comparison-range" min="0" max="100" value="50" aria-label="المقارنة بين قبل وبعد"></label><div class="comparison-handle" id="comparison-handle">‹ ›</div></div>` : photo(p.photos[0], p.title, 'class="project-cover"')}<div class="project-facts"><div>${icon("area")}<b>${localNumber(p.area)} م²</b></div><div>${icon("calendar")}<span>مدة التنفيذ<b>${localNumber(p.duration)} أشهر</b></span></div></div><div class="panel"><h2>${icon("layers", "gold")} مراحل العمل</h2><div class="timeline">${["الأساسات", "الهيكل", "التشطيبات"].map((label, i) => `<div><span>${icon(["brick", "crane", "paint"][i])}<i>${icon("check")}</i></span><b>${label}</b></div>`).join("")}</div></div><div class="panel project-gallery"><h2>${icon("image", "gold")} معرض المشروع</h2><div>${p.photos.map((src) => `<button class="gallery-open" data-enlarge="${esc(safePhoto(src))}" aria-label="تكبير صورة المشروع">${photo(src, p.title)}</button>`).join("")}</div></div><p class="project-description">${esc(p.description)}</p>${p.demo ? '<p class="demo-footnote">مشروع وصور قبل وبعد توضيحية</p>' : ""}<a class="button wide" href="#quote">${icon("edit")} اطلب عرض سعر لمشروعك</a>`;
 }
 function quote() {
-  return `<div class="form-wrap">${head("اطلب خدمة بناء", "سجل تفاصيل مشروعك وارفق المخطط أو الصور")}<form id="quote-form" class="panel form-grid"><label class="full">اختر الخدمة<select name="service">${["بناء من الصفر", "ترميم", "تشطيبات", "تصميم معماري"].map((t) => `<option>${t}</option>`).join("")}</select></label>${formField("name", "الاسم", state.profile.name, "text", 'required maxlength="80"')}${formField("phone", "رقم الموبايل", state.profile.phone, "tel", 'required pattern="[+0-9 ()-]{7,25}"')}${formField("city", "المحافظة والحي", "", "text", 'required maxlength="150"')}${formField("area", "المساحة التقريبية م²", "", "number", 'required min="1" max="1000000"')}<label class="full">وصف العمل المطلوب<textarea name="description" required maxlength="3000" placeholder="وضح نوع العمل والتفاصيل المهمة"></textarea></label><label class="full">المخطط أو الصور (حتى ٥ صور)<input type="file" name="photos" accept="image/jpeg,image/png,image/webp" multiple><div class="upload-preview" id="uploads"></div></label><p class="note full">يُحفظ الطلب هنا بحالة «مسجل محلياً». يمكنك مشاركته عبر واتساب مع رقم المكتب عند ضبطه.</p><button class="full">حفظ طلب التسعير</button></form></div>`;
+  return `<section class="quote-hero"><h1>${icon("crane", "gold")} اطلب خدمة بناء</h1></section><h2 class="section-title">اختر الخدمة</h2><form id="quote-form" class="quote-form"><div class="service-choices">${serviceNames.map((name, i) => `<label><input type="radio" name="service" value="${name}" ${i === 0 ? "checked" : ""}><span>${icon(serviceIcons[i])}<b>${name}</b><i>${icon("check")}</i></span></label>`).join("")}</div><div class="panel form-grid">${formField("city", icon("pin", "gold") + " موقع المشروع", "", "text", 'required placeholder="المحافظة - الحي" maxlength="150"')}${formField("area", icon("area", "gold") + " المساحة التقريبية", "", "number", 'required min="1" max="1000000" placeholder="م²"')}${formField("name", "الاسم", state.profile.name, "text", 'required maxlength="80"')}${formField("phone", "رقم الموبايل", state.profile.phone, "tel", 'required pattern="[+0-9 ()-]{7,25}" placeholder="07xxxxxxxxx"')}<label class="full">تفاصيل العمل المطلوب<textarea name="description" required maxlength="3000" placeholder="اكتب تفاصيل مشروعك"></textarea></label><label class="full upload-label">${icon("image", "gold")} أرفق المخطط أو الصور<input name="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple><span class="upload-prompt">${icon("plus")} أضف صوراً أو مخططاً</span></label><div id="uploads" class="upload-preview full"></div><button type="button" class="secondary clear-upload" data-clear-upload>مسح الصور</button><p class="demo-footnote full">يُحفظ الطلب محلياً. يمكنك مشاركته مع المكتب من حسابي.</p><button type="submit" class="full">${icon("send")} أرسل طلب تسعير</button></div></form>`;
 }
 function projectForm(id) {
   const p = state.projects.find((i) => i.id === id);
   return `<div class="form-wrap">${head(p ? "تعديل المشروع" : "أضف عمل من أعمالك")}<form id="project-form" data-id="${p ? esc(p.id) : ""}" class="panel form-grid">${formField("title", "عنوان المشروع", p?.title, "text", 'required maxlength="100"')}<label>التصنيف<select name="category">${["بناء", "ترميم", "تشطيبات", "تصميم معماري"].map((v) => `<option ${p?.category === v ? "selected" : ""}>${v}</option>`).join("")}</select></label>${formField("city", "المحافظة والحي", p?.city, "text", 'required maxlength="100"')}${formField("area", "المساحة م²", p?.area, "number", 'required min="1" max="1000000"')}${formField("duration", "مدة التنفيذ بالأشهر", p?.duration || 1, "number", 'required min="0.5" step="0.5" max="120"')}<label class="full">شرح المشروع<textarea name="description" required maxlength="3000">${esc(p?.description)}</textarea></label><label class="full">صور العمل / بعد التنفيذ<input name="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple ${p ? "" : "required"}><small>حتى ٨ صور. اتركه فارغاً للاحتفاظ بصور المشروع الحالي.</small><div class="upload-preview" id="uploads"></div></label><label class="full">صورة قبل التنفيذ (اختياري)<input type="file" name="before" accept="image/jpeg,image/png,image/webp"></label>${p?.before ? '<label class="check full"><input type="checkbox" name="removeBefore">حذف صورة قبل التنفيذ الحالية</label>' : ""}<button class="full">حفظ المشروع</button></form></div>`;
 }
 function requestCard(r) {
-  return `<div class="request"><div><span class="badge">${r.status === "cancelled" ? "ملغي" : "مسجل محلياً"}</span><h3>${esc(r.title)}</h3><div class="muted">${esc(r.name)} • ${esc(r.phone)}</div><p>${r.kind === "visit" ? `موعد مقترح ${esc(r.date)} ${esc(r.time)}` : `${esc(r.city)} • ${r.area} م²`}</p></div><div class="actions"><button class="secondary" data-request="${esc(r.id)}">التفاصيل</button>${r.status !== "cancelled" ? `<button class="secondary" data-whatsapp="${esc(r.id)}">مشاركة واتساب</button><button class="danger" data-cancel="${esc(r.id)}">إلغاء</button>` : ""}</div></div>`;
+  const p = state.listings.find((p) => p.id === r.listingId);
+  const image = p?.photos[0] || "assets/project-interior.jpg";
+  const label =
+    r.status === "cancelled"
+      ? "ملغي"
+      : r.demo
+        ? r.kind === "visit"
+          ? "تم تأكيد الموعد • نموذج"
+          : "قيد المراجعة • نموذج"
+        : "مسجل محلياً";
+  return `<article class="request-card">${photo(image, r.title)}<div><h3>${esc(r.title)}</h3><p>${r.kind === "visit" ? icon("calendar") + " " + esc(r.date) + " • " + esc(r.time) : esc(r.city) + " • " + localNumber(r.area) + " م²"}</p><span class="${r.kind === "visit" ? "available" : "review-status"}">${icon(r.kind === "visit" ? "check" : "calendar")}${label}</span><div class="actions"><button class="secondary" data-request="${esc(r.id)}">عرض تفاصيل الطلب</button>${r.status !== "cancelled" ? `<button class="secondary" data-whatsapp="${esc(r.id)}">مشاركة واتساب</button><button class="text-button" data-cancel="${esc(r.id)}">إلغاء</button>` : ""}</div></div></article>`;
 }
 function account() {
-  return `${head("حسابي ومتابعة الطلبات", "ملف محلي بدون تسجيل دخول أو مزامنة بين الأجهزة")}<div class="quick"><a href="#favorites"><b>♡</b>المفضلة (${state.favorites.length})</a><a href="#manage"><b>▦</b>إدارة المحتوى</a><a href="#add-project"><b>＋</b>أضف مشروع</a><a href="#settings"><b>⚙</b>الإعدادات والنسخ الاحتياطي</a></div><div class="panel"><h2>معلوماتي</h2><form id="profile-form" class="form-grid">${formField("name", "الاسم", state.profile.name, "text", 'maxlength="80"')}${formField("phone", "الهاتف", state.profile.phone, "tel", 'pattern="[+0-9 ()-]{7,25}"')}<button>حفظ معلوماتي</button></form></div><div class="panel"><h2>طلبات المعاينة والبناء</h2>${state.requests.length ? state.requests.slice().reverse().map(requestCard).join("") : empty("لم تسجل أي طلب بعد")}</div>`;
+  return `<section class="account-hero"><span class="avatar">${icon("user")}</span><div><h1>حسابي ومتابعة الطلبات</h1><span>${esc(state.profile.name || "هلا بيك في دار وعمار")}</span></div></section><div class="account-shortcuts"><a href="#manage">${icon("image")} إعلاناتي</a><a href="#favorites">${icon("heart")} المفضلة</a><a href="#requests/visit">${icon("calendar")} طلبات المعاينة</a><a href="#requests/quote">${icon("crane")} طلبات البناء</a></div><div class="section-title"><h2>حسابي ومتابعة الطلبات</h2></div><div class="requests-list">${state.requests.length ? state.requests.slice().reverse().map(requestCard).join("") : empty("ماكو طلبات مسجلة بعد")}</div><details class="profile-settings panel"><summary>${icon("user")} معلوماتي</summary><form id="profile-form" class="form-grid">${formField("name", "الاسم", state.profile.name, "text", 'maxlength="80"')}${formField("phone", "الهاتف", state.profile.phone, "tel", 'pattern="[+0-9 ()-]{7,25}"')}<button type="submit">حفظ معلوماتي</button></form></details><a class="button secondary wide" href="#settings">${icon("settings")} الإعدادات والنسخ الاحتياطي</a><p class="demo-footnote">حساب محلي على هذا المتصفح • إدارة المحتوى من إعلاناتي</p>`;
 }
 function settings() {
   return `<div class="form-wrap">${head("الإعدادات والنسخ الاحتياطي")}<form class="panel form-grid" id="settings-form">${formField("phone", "رقم المكتب للاتصال وواتساب", state.settings.phone, "tel", 'pattern="[+0-9 ()-]{7,25}" placeholder="+9647xxxxxxxxx"')}<label class="full">نبذة عن خدماتك<textarea name="about" maxlength="1000">${esc(state.settings.about)}</textarea></label><button>حفظ الإعدادات</button></form><div class="panel"><h2>نسخة بياناتك</h2><p>صدّر نسخة دورياً حتى تحتفظ بالإعلانات والصور والطلبات. استيراد نسخة يستبدل محتوى هذا الجهاز بعد التأكيد.</p><button id="export-data">تنزيل نسخة احتياطية</button><label style="margin-top:20px">استيراد ملف JSON<input type="file" id="import-data" accept="application/json,.json"></label></div><div class="panel"><h3>بيانات العرض التجريبية</h3><p>احذف الإعلانات والمشاريع النموذجية عندما تضيف محتواك.</p><button id="remove-demo" class="danger">حذف البيانات التجريبية</button></div><p class="note">إدارة المحتوى هنا محلية ومتاحة لمستخدم المتصفح. لوحة الإدارة المشتركة والحسابات تحتاج ربط خدمة قاعدة بيانات.</p></div>`;
 }
 function mapPage() {
-  return `${head("البحث على الخريطة", "اختر عقاراً لعرض موقعه التقريبي. تحتاج الخريطة إلى الإنترنت.")}<div class="two"><div class="panel"><label>اختر العقار<select id="map-select">${state.listings.map((p) => `<option value="${esc(p.id)}">${esc(p.title)} — ${money(p.price)}</option>`).join("")}</select></label><div id="map-display" style="margin-top:20px"></div></div><div id="map-card"></div></div>`;
+  const cities = [...new Set(state.listings.map((p) => p.city))];
+  return `${head("البحث على الخريطة")}<div class="map-filters"><label class="location-select">${icon("pin", "gold")}<select id="map-city" aria-label="المحافظة"><option value="">كل المحافظات</option>${cities.map((city) => `<option ${mapFilters.city === city ? "selected" : ""}>${esc(city)}</option>`).join("")}</select></label><button class="${mapFilters.type === "sale" ? "selected" : ""}" data-map-type="sale">${icon("coins")} للبيع</button><button class="${mapFilters.type === "rent" ? "selected" : ""}" data-map-type="rent">${icon("key")} للإيجار</button><button class="${!mapFilters.type ? "selected" : ""}" data-map-type="">الكل</button></div><div class="search-map-shell">${mapBox("search-map")}<button id="locate-me" class="icon-button locate" aria-label="موقعي الحالي">${icon("target")}</button><a class="button map-list-button" href="#${mapFilters.type === "rent" ? "rent" : "sale"}">${icon("list")} عرض القائمة</a></div><div id="selected-property" class="selected-property"></div><p class="demo-footnote">مواقع العقارات التجريبية تقريبية • خرائط الشوارع تحتاج الإنترنت</p>`;
 }
 function updateMap() {
   const p = state.listings.find((p) => p.id === $("#map-select").value);
@@ -314,6 +426,7 @@ function updateMap() {
   $("#map-card").innerHTML = p ? listingCard(p) : "";
 }
 function render() {
+  disposeMaps();
   const [path, id] = location.hash.slice(1).split("?")[0].split("/");
   const route = path || "home";
   const routes = {
@@ -330,27 +443,58 @@ function render() {
     settings,
     map: mapPage,
     favorites: () =>
-      `${head("العقارات المفضلة")}<div class="grid">${
+      `${head("العقارات المفضلة")}<div class="property-list">${
         state.listings
-          .filter((i) => state.favorites.includes(i.id))
-          .map((i) => listingCard(i))
-          .join("") || empty("أضف عقارات للمفضلة من رمز القلب")
+          .filter((p) => state.favorites.includes(p.id))
+          .map((p) => listingCard(p))
+          .join("") || empty("اضغط القلب على العقار حتى ينضاف هنا")
       }</div>`,
     manage: () =>
-      `${head("إدارة المحتوى", "إدارة محلية لمحتوى هذا المتصفح")}<div class="actions"><a class="button" href="#add">أضف عقار</a><a class="button secondary" href="#add-project">أضف مشروع</a></div><h2>العقارات</h2><div class="grid" style="margin-top:20px">${state.listings.map((i) => listingCard(i, true)).join("") || empty("ماكو عقارات")}</div><h2 style="margin:35px 0 20px">أعمال البناء</h2><div class="grid">${state.projects.map((i) => projectCard(i, true)).join("") || empty("ماكو مشاريع")}</div>`,
+      `${head("إدارة المحتوى")}<div class="actions"><a class="button" href="#add">${icon("plus")} أضف عقار</a><a class="button secondary" href="#add-project">${icon("crane")} أضف مشروع</a></div><div class="property-list">${state.listings.map((p) => listingCard(p, true)).join("") || empty("ماكو عقارات")}</div><h2 class="section-title">أعمال البناء</h2><div class="project-list">${state.projects.map((p) => projectCard(p, true)).join("") || empty("ماكو مشاريع")}</div>`,
     "add-project": () => projectForm(),
     "edit-project": () => projectForm(id),
+    requests: () =>
+      `${head(id === "visit" ? "طلبات المعاينة" : "طلبات البناء")}<div class="requests-list">${
+        state.requests
+          .filter((r) => r.kind === id)
+          .map(requestCard)
+          .join("") || empty("ماكو طلبات")
+      }</div>`,
   };
-  $("#app").innerHTML = (routes[route] || (() => empty("الصفحة غير موجودة")))();
+  document.getElementById("app").innerHTML = (
+    routes[route] || (() => empty("الصفحة غير موجودة"))
+  )();
+  document.body.dataset.page = route;
+  const active = ["sale", "rent", "property", "map", "add", "edit"].includes(
+    route,
+  )
+    ? "sale"
+    : ["projects", "project", "quote", "add-project", "edit-project"].includes(
+          route,
+        )
+      ? "projects"
+      : ["account", "settings", "favorites", "manage", "requests"].includes(
+            route,
+          )
+        ? "account"
+        : "home";
   document
-    .querySelectorAll("header nav a,.bottom a")
-    .forEach((a) => a.classList.toggle("active", a.hash === `#${route}`));
+    .querySelectorAll(".bottom a")
+    .forEach((a) => a.classList.toggle("active", a.hash === "#" + active));
+  closeMenu();
   if (route === "sale" || route === "rent") {
     filterListings(route);
-    $("#filters").oninput = () => filterListings(route);
-    $("#filters").onsubmit = (e) => e.preventDefault();
+    const form = document.getElementById("filters");
+    form.oninput = () => filterListings(route);
+    form.onchange = () => filterListings(route);
+    form.onsubmit = (e) => e.preventDefault();
   }
-  if (route === "map") updateMap();
+  if (route === "map") mountSearchMap();
+  if (route === "property") {
+    const p = state.listings.find((p) => p.id === id);
+    if (p) mountPropertyMap(p);
+  }
+  if (route === "add" || route === "edit") mountWizard();
   window.scrollTo(0, 0);
 }
 async function images(files, max = 8) {
@@ -629,6 +773,7 @@ document.addEventListener("click", async (event) => {
           change((s) => {
             s.listings = s.listings.filter((p) => !p.demo);
             s.projects = s.projects.filter((p) => !p.demo);
+            s.requests = s.requests.filter((r) => !r.demo);
             s.favorites = s.favorites.filter((id) =>
               s.listings.some((p) => p.id === id),
             );
@@ -682,7 +827,11 @@ document.addEventListener("submit", async (event) => {
         phone: get("phone"),
         furnished: f.has("furnished"),
         description: get("description"),
-        photos: uploaded.length ? uploaded : existing?.photos || [],
+        photos: uploaded.length
+          ? uploaded
+          : JSON.parse(form.dataset.keepPhotos || "null") ||
+            existing?.photos ||
+            [],
         demo: false,
       };
       if (!p.photos.length) throw new Error("أضف صورة واحدة على الأقل");
@@ -772,9 +921,7 @@ document.addEventListener("change", async (event) => {
     try {
       const max = input.closest("form").id === "quote-form" ? 5 : 8;
       const previews = await images([...input.files], max);
-      container.innerHTML = previews
-        .map((src) => photo(src, "صورة مختارة"))
-        .join("");
+      previewUploads(input, previews);
     } catch (e) {
       input.value = "";
       container.textContent = "";
@@ -814,6 +961,7 @@ async function start() {
       state = defaults();
       await writeState(state);
     }
+    await migrateReferenceDemo();
     render();
     if ("serviceWorker" in navigator && location.protocol !== "file:")
       navigator.serviceWorker.register("./sw.js").catch(() => {});
@@ -822,4 +970,3 @@ async function start() {
       '<div class="panel"><h1>تعذر فتح تخزين المتصفح</h1><p>افتح الموقع بمتصفح عادي واسمح بتخزين بيانات المواقع. عند التشغيل محلياً استخدم خادماً محلياً أو ارفع الملفات على GitHub Pages.</p></div>';
   }
 }
-start();

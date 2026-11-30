@@ -1,15 +1,33 @@
-const CACHE = "dar-wa-emar-static-v1";
+const CACHE = "dar-wa-emar-static-reference-v2";
 const FILES = [
   "./",
   "./index.html",
   "./style.css",
   "./app.js",
+  "./ui.js",
+  "./interactions.js",
   "./manifest.webmanifest",
-  "./assets/icon.svg",
   "./assets/house.jpg",
-  "./assets/interior.jpg",
+  "./assets/rent-house.jpg",
+  "./assets/home-hero.jpg",
+  "./assets/icon.svg",
+  "./assets/house-main.jpg",
   "./assets/villa.jpg",
+  "./assets/construction-banner.jpg",
+  "./assets/Cairo-OFL.txt",
+  "./assets/house-second.jpg",
+  "./assets/construction.jpg",
+  "./assets/project-interior.jpg",
+  "./assets/interior.jpg",
+  "./assets/rent-interior.jpg",
+  "./assets/project-before.jpg",
+  "./assets/project-after.jpg",
   "./assets/building.jpg",
+  "./assets/facade.jpg",
+  "./assets/Cairo.ttf",
+  "./vendor/leaflet.css",
+  "./vendor/leaflet.js",
+  "./vendor/LEAFLET-LICENSE.txt",
 ];
 self.addEventListener("install", (event) =>
   event.waitUntil(

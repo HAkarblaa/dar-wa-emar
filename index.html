@@ -2,47 +2,175 @@
 <html lang="ar" dir="rtl">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#123c3a" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#073f3b" />
     <meta
       name="description"
-      content="دار وعمار لعرض العقارات للبيع والإيجار وأعمال البناء والتشطيبات"
+      content="دار وعمار للعقارات والبناء، بيوت للبيع والإيجار ومعرض أعمال البناء والتشطيبات"
     />
-    <title>دار وعمار | العقارات والبناء</title>
+    <title>دار وعمار | للعقارات والبناء</title>
     <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
     <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="vendor/leaflet.css" />
     <link rel="stylesheet" href="style.css" />
+    <script src="vendor/leaflet.js" defer></script>
+    <script src="ui.js" defer></script>
     <script src="app.js" defer></script>
+    <script src="interactions.js" defer></script>
   </head>
   <body>
-    <header>
-      <a href="#home" class="brand"
-        ><span class="brand-icon">⌂</span
-        ><span>دار وعمار<small>للعقارات والبناء</small></span></a
+    <header class="site-header">
+      <button class="icon-button" id="menu-open" aria-label="القائمة">
+        <svg
+          class="icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+        >
+          <path d="M3 5h18M3 12h18M3 19h18" />
+        </svg>
+      </button>
+      <a href="#home" class="brand" aria-label="دار وعمار الرئيسية"
+        ><svg
+          class="brand-mark"
+          viewBox="0 0 80 82"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="5"
+        >
+          <path
+            d="M5 74V30L35 6l30 24v44M23 74V39l13-10v45M49 74V44l17-11 10 9v32M2 78h76"
+          /></svg
+        ><span class="brand-title"
+          >دار وعمار<small>للعقارات والإنشاءات</small></span
+        ></a
       >
-      <nav aria-label="القائمة الرئيسية">
-        <a href="#home">الرئيسية</a><a href="#sale">للبيع</a
-        ><a href="#rent">للإيجار</a><a href="#projects">أعمالنا</a
-        ><a href="#account">حسابي</a>
-      </nav>
-      <a class="button compact" href="#add">＋ أضف عقار</a>
+      <div class="header-tools">
+        <label class="header-location"
+          ><svg
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z" />
+            <circle cx="12" cy="10" r="3" /></svg
+          ><select id="home-city" aria-label="المحافظة">
+            <option>كربلاء</option>
+            <option>بغداد</option>
+          </select></label
+        ><button
+          id="notifications"
+          class="icon-button notification-button"
+          aria-label="الإشعارات"
+        >
+          <svg
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+          >
+            <path
+              d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 10h18c0-2-3-3-3-10M10 22h4"
+            />
+          </svg>
+        </button>
+      </div>
     </header>
-    <main id="app"></main>
-    <footer>
-      <b>دار وعمار</b><span>بيتك القادم… ومشروعك من الفكرة إلى الإنجاز</span
-      ><small>نسخة محلية • البيانات محفوظة في هذا المتصفح</small>
-    </footer>
-    <nav class="bottom" aria-label="التنقل للموبايل">
-      <a href="#home">⌂<span>الرئيسية</span></a
-      ><a href="#sale">▦<span>العقارات</span></a
-      ><a href="#projects">▤<span>أعمالنا</span></a
-      ><a href="#account">♙<span>حسابي</span></a>
+    <main id="app"><p class="empty">جارٍ فتح دار وعمار…</p></main>
+    <footer>دار وعمار • نسخة عرض محلية بصور وبيانات تجريبية</footer>
+    <nav class="bottom" aria-label="التنقل الرئيسي">
+      <a href="#home"
+        ><svg
+          class="icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+        >
+          <path d="m3 10 9-7 9 7v11h-6v-8H9v8H3Z" /></svg
+        ><span>الرئيسية</span></a
+      >
+      <a href="#sale"
+        ><svg
+          class="icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+        >
+          <path
+            d="M4 21V8h7v13M11 21V3h8v18M7 12v1m0 3v1m8-10v1m0 3v1m0 3v1M2 21h20"
+          /></svg
+        ><span>العقارات</span></a
+      >
+      <a href="#projects"
+        ><svg
+          class="icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+        >
+          <path
+            d="M7 22V2m0 0L2 7h20L13 2ZM7 2l6 5M4 22h6M5 12h4m-4 4h4m-4 4h4M19 7v8m-2 0h4v5h-4Z"
+          /></svg
+        ><span>أعمالنا</span></a
+      >
+      <a href="#account"
+        ><svg
+          class="icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+        >
+          <circle cx="12" cy="7" r="4" />
+          <path d="M4 22v-3a8 8 0 0 1 16 0v3Z" /></svg
+        ><span>حسابي</span></a
+      >
     </nav>
+    <div id="drawer" class="drawer-backdrop" hidden>
+      <aside
+        class="drawer"
+        role="dialog"
+        aria-modal="true"
+        aria-label="القائمة المختصرة"
+      >
+        <div class="drawer-head">
+          <h2>دار وعمار</h2>
+          <button
+            id="menu-close"
+            class="icon-button"
+            aria-label="إغلاق القائمة"
+          >
+            ✕
+          </button>
+        </div>
+        <nav>
+          <a href="#home">الرئيسية</a><a href="#sale">بيوت للبيع</a
+          ><a href="#rent">بيوت للإيجار</a><a href="#map">البحث على الخريطة</a
+          ><a href="#projects">معرض أعمالنا</a
+          ><a href="#quote">اطلب خدمة بناء</a><a href="#add">أضف إعلان عقار</a
+          ><a href="#account">حسابي ومتابعة الطلبات</a
+          ><a href="#manage">إدارة المحتوى</a
+          ><a href="#settings">الإعدادات والنسخ الاحتياطي</a>
+        </nav>
+      </aside>
+    </div>
     <dialog id="dialog">
       <div id="dialog-content"></div>
-      <button class="secondary" id="close-dialog">إغلاق</button>
+      <button id="close-dialog" class="secondary">إغلاق</button>
     </dialog>
-    <div role="status" id="toast"></div>
-    <noscript>فعّل JavaScript حتى تتمكن من استخدام الموقع.</noscript>
+    <div id="toast" role="status"></div>
+    <noscript>فعّل JavaScript حتى تفتح أقسام الموقع.</noscript>
   </body>
 </html>
