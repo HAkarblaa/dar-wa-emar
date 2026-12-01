@@ -85,10 +85,10 @@ const defaults = () => ({
       description:
         "بيت حديث بتصميم عصري، صالة استقبال ومطبخ واسع، غرف نوم مريحة وواجهة حجرية. بيانات وصور توضيحية يمكنك استبدالها بعقاراتك من إدارة المحتوى.",
       photos: [
-        "assets/house-main.jpg",
-        "assets/rent-interior.jpg",
-        "assets/facade.jpg",
-        "assets/project-interior.jpg",
+        "assets/images/house-main.jpg",
+        "assets/images/rent-interior.jpg",
+        "assets/images/facade.jpg",
+        "assets/images/project-interior.jpg",
       ],
       demo: true,
     },
@@ -110,9 +110,9 @@ const defaults = () => ({
       description:
         "بيت حديث بتصميم عصري، صالة استقبال ومطبخ واسع، غرف نوم مريحة وواجهة حجرية. بيانات وصور توضيحية يمكنك استبدالها بعقاراتك من إدارة المحتوى.",
       photos: [
-        "assets/house-second.jpg",
-        "assets/house-main.jpg",
-        "assets/rent-interior.jpg",
+        "assets/images/house-second.jpg",
+        "assets/images/house-main.jpg",
+        "assets/images/rent-interior.jpg",
       ],
       demo: true,
     },
@@ -134,9 +134,9 @@ const defaults = () => ({
       description:
         "بيت حديث بتصميم عصري، صالة استقبال ومطبخ واسع، غرف نوم مريحة وواجهة حجرية. بيانات وصور توضيحية يمكنك استبدالها بعقاراتك من إدارة المحتوى.",
       photos: [
-        "assets/rent-house.jpg",
-        "assets/rent-interior.jpg",
-        "assets/house-main.jpg",
+        "assets/images/rent-house.jpg",
+        "assets/images/rent-interior.jpg",
+        "assets/images/house-main.jpg",
       ],
       demo: true,
     },
@@ -157,7 +157,7 @@ const defaults = () => ({
       phone: "",
       description:
         "بيت حديث بتصميم عصري، صالة استقبال ومطبخ واسع، غرف نوم مريحة وواجهة حجرية. بيانات وصور توضيحية يمكنك استبدالها بعقاراتك من إدارة المحتوى.",
-      photos: ["assets/rent-interior.jpg", "assets/rent-house.jpg"],
+      photos: ["assets/images/rent-interior.jpg", "assets/images/rent-house.jpg"],
       demo: true,
     },
     {
@@ -178,9 +178,9 @@ const defaults = () => ({
       description:
         "بيت حديث بتصميم عصري، صالة استقبال ومطبخ واسع، غرف نوم مريحة وواجهة حجرية. بيانات وصور توضيحية يمكنك استبدالها بعقاراتك من إدارة المحتوى.",
       photos: [
-        "assets/facade.jpg",
-        "assets/house-main.jpg",
-        "assets/rent-interior.jpg",
+        "assets/images/facade.jpg",
+        "assets/images/house-main.jpg",
+        "assets/images/rent-interior.jpg",
       ],
       demo: true,
     },
@@ -196,12 +196,12 @@ const defaults = () => ({
       description:
         "مشروع بناء دار سكنية من الأساسات إلى التشطيبات، مع واجهة حجرية وأعمال داخلية. هذا مشروع تجريبي لعرض ترتيب الصور ومراحل التنفيذ.",
       photos: [
-        "assets/project-after.jpg",
-        "assets/rent-interior.jpg",
-        "assets/facade.jpg",
-        "assets/project-interior.jpg",
+        "assets/images/project-after.jpg",
+        "assets/images/rent-interior.jpg",
+        "assets/images/facade.jpg",
+        "assets/images/project-interior.jpg",
       ],
-      before: "assets/project-before.jpg",
+      before: "assets/images/project-before.jpg",
       demo: true,
     },
     {
@@ -214,9 +214,9 @@ const defaults = () => ({
       description:
         "نموذج لعرض أعمال تشطيب الواجهات والإكساء بالحجر مع الإنارة الخارجية.",
       photos: [
-        "assets/facade.jpg",
-        "assets/house-main.jpg",
-        "assets/rent-interior.jpg",
+        "assets/images/facade.jpg",
+        "assets/images/house-main.jpg",
+        "assets/images/rent-interior.jpg",
       ],
       before: "",
       demo: true,
@@ -230,9 +230,9 @@ const defaults = () => ({
       duration: 2,
       description: "نموذج لعرض أعمال الترميم والديكور الداخلي وتحديث البيت.",
       photos: [
-        "assets/project-interior.jpg",
-        "assets/rent-interior.jpg",
-        "assets/house-main.jpg",
+        "assets/images/project-interior.jpg",
+        "assets/images/rent-interior.jpg",
+        "assets/images/house-main.jpg",
       ],
       before: "",
       demo: true,
@@ -306,7 +306,7 @@ function safePhoto(source) {
   return /^assets\/[\w.-]+$/.test(source) ||
     /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(source)
     ? source
-    : "assets/house.jpg";
+    : "assets/images/house.jpg";
 }
 function photo(source, alt, extra = "") {
   return `<img src="${esc(safePhoto(source))}" alt="${esc(alt)}" loading="lazy" ${extra}>`;
@@ -330,7 +330,7 @@ function head(title, sub = "") {
 function home() {
   const selected =
     state.listings.find((p) => p.type === "sale") || state.listings[0];
-  return `<section class="home-hero"><div><h1>هلا بيك في<br>دار وعمار</h1><span class="gold-swoosh"></span></div></section><form id="hero-search" class="home-search"><input name="q" aria-label="ابحث عن عقار" placeholder="ابحث عن عقار في كربلاء..."><button aria-label="بحث">${icon("search")}</button></form><div class="home-shortcuts"><a href="#sale">${icon("home")}<span>شراء</span></a><a href="#rent">${icon("key")}<span>إيجار</span></a><a href="#add">${icon("plus")}<span>أضف إعلان</span></a><a href="#projects">${icon("crane")}<span>أعمالنا</span></a></div><div class="section-title"><h2>بيوت مختارة</h2><a href="#sale">عرض الكل</a></div><div class="home-property">${selected ? listingCard(selected) : empty("أضف أول عقار من إدارة المحتوى")}</div><a href="#quote" class="construction-banner"><div><h2>${icon("crane")} خدمات البناء</h2><span class="button">استعرض خدماتنا</span></div><img src="assets/construction-banner.jpg" alt="أعمال بناء"></a><div class="home-more"><div class="section-title"><h2>آخر أعمالنا</h2><a href="#projects">كل المشاريع</a></div><div class="project-list">${state.projects
+  return `<section class="home-hero"><div><h1>هلا بيك في<br>دار وعمار</h1><span class="gold-swoosh"></span></div></section><form id="hero-search" class="home-search"><input name="q" aria-label="ابحث عن عقار" placeholder="ابحث عن عقار في كربلاء..."><button aria-label="بحث">${icon("search")}</button></form><div class="home-shortcuts"><a href="#sale">${icon("home")}<span>شراء</span></a><a href="#rent">${icon("key")}<span>إيجار</span></a><a href="#add">${icon("plus")}<span>أضف إعلان</span></a><a href="#projects">${icon("crane")}<span>أعمالنا</span></a></div><div class="section-title"><h2>بيوت مختارة</h2><a href="#sale">عرض الكل</a></div><div class="home-property">${selected ? listingCard(selected) : empty("أضف أول عقار من إدارة المحتوى")}</div><a href="#quote" class="construction-banner"><div><h2>${icon("crane")} خدمات البناء</h2><span class="button">استعرض خدماتنا</span></div><img src="assets/images/construction-banner.jpg" alt="أعمال بناء"></a><div class="home-more"><div class="section-title"><h2>آخر أعمالنا</h2><a href="#projects">كل المشاريع</a></div><div class="project-list">${state.projects
     .slice(0, 2)
     .map((p) => projectCard(p))
     .join("")}</div></div>`;
@@ -397,7 +397,7 @@ function projectForm(id) {
 }
 function requestCard(r) {
   const p = state.listings.find((p) => p.id === r.listingId);
-  const image = p?.photos[0] || "assets/project-interior.jpg";
+  const image = p?.photos[0] || "assets/images/project-interior.jpg";
   const label =
     r.status === "cancelled"
       ? "ملغي"
@@ -409,7 +409,7 @@ function requestCard(r) {
   return `<article class="request-card">${photo(image, r.title)}<div><h3>${esc(r.title)}</h3><p>${r.kind === "visit" ? icon("calendar") + " " + esc(r.date) + " • " + esc(r.time) : esc(r.city) + " • " + localNumber(r.area) + " م²"}</p><span class="${r.kind === "visit" ? "available" : "review-status"}">${icon(r.kind === "visit" ? "check" : "calendar")}${label}</span><div class="actions"><button class="secondary" data-request="${esc(r.id)}">عرض تفاصيل الطلب</button>${r.status !== "cancelled" ? `<button class="secondary" data-whatsapp="${esc(r.id)}">مشاركة واتساب</button><button class="text-button" data-cancel="${esc(r.id)}">إلغاء</button>` : ""}</div></div></article>`;
 }
 function account() {
-  return `<section class="account-hero"><span class="avatar">${icon("user")}</span><div><h1>حسابي ومتابعة الطلبات</h1><span>${esc(state.profile.name || "هلا بيك في دار وعمار")}</span></div></section><div class="account-shortcuts"><a href="#manage">${icon("image")} إعلاناتي</a><a href="#favorites">${icon("heart")} المفضلة</a><a href="#requests/visit">${icon("calendar")} طلبات المعاينة</a><a href="#requests/quote">${icon("crane")} طلبات البناء</a></div><div class="section-title"><h2>حسابي ومتابعة الطلبات</h2></div><div class="requests-list">${state.requests.length ? state.requests.slice().reverse().map(requestCard).join("") : empty("ماكو طلبات مسجلة بعد")}</div><details class="profile-settings panel"><summary>${icon("user")} معلوماتي</summary><form id="profile-form" class="form-grid">${formField("name", "الاسم", state.profile.name, "text", 'maxlength="80"')}${formField("phone", "الهاتف", state.profile.phone, "tel", 'pattern="[+0-9 ()-]{7,25}"')}<button type="submit">حفظ معلوماتي</button></form></details><a class="button secondary wide" href="#settings">${icon("settings")} الإعدادات والنسخ الاحتياطي</a><p class="demo-footnote">حساب محلي على هذا المتصفح • إدارة المحتوى من إعلاناتي</p>`;
+  return `<section class="account-hero"><span class="avatar">${icon("user")}</span><div><h1>حسابي ومتابعة الطلبات</h1><span>${esc(state.profile.name || "هلا بيك في دار وعمار")}</span></div></section><div class="account-shortcuts"><a href="#manage">${icon("image")} إعلاناتي</a><a href="#favorites">${icon("heart")} المفضلة</a><a href="#requests/visit">${icon("calendar")} طلبات المعاينة</a><a href="#requests/quote">${icon("crane")} طلبات البناء</a></div><div class="section-title"><h2>طلباتي</h2></div><div class="requests-list">${state.requests.length ? state.requests.slice().reverse().map(requestCard).join("") : empty("ماكو طلبات مسجلة بعد")}</div><details class="profile-settings panel"><summary>${icon("user")} معلوماتي</summary><form id="profile-form" class="form-grid">${formField("name", "الاسم", state.profile.name, "text", 'maxlength="80"')}${formField("phone", "الهاتف", state.profile.phone, "tel", 'pattern="[+0-9 ()-]{7,25}"')}<button type="submit">حفظ معلوماتي</button></form></details><a class="button secondary wide" href="#settings">${icon("settings")} الإعدادات والنسخ الاحتياطي</a><p class="demo-footnote">حساب محلي على هذا المتصفح • إدارة المحتوى من إعلاناتي</p>`;
 }
 function settings() {
   return `<div class="form-wrap">${head("الإعدادات والنسخ الاحتياطي")}<form class="panel form-grid" id="settings-form">${formField("phone", "رقم المكتب للاتصال وواتساب", state.settings.phone, "tel", 'pattern="[+0-9 ()-]{7,25}" placeholder="+9647xxxxxxxxx"')}<label class="full">نبذة عن خدماتك<textarea name="about" maxlength="1000">${esc(state.settings.about)}</textarea></label><button>حفظ الإعدادات</button></form><div class="panel"><h2>نسخة بياناتك</h2><p>صدّر نسخة دورياً حتى تحتفظ بالإعلانات والصور والطلبات. استيراد نسخة يستبدل محتوى هذا الجهاز بعد التأكيد.</p><button id="export-data">تنزيل نسخة احتياطية</button><label style="margin-top:20px">استيراد ملف JSON<input type="file" id="import-data" accept="application/json,.json"></label></div><div class="panel"><h3>بيانات العرض التجريبية</h3><p>احذف الإعلانات والمشاريع النموذجية عندما تضيف محتواك.</p><button id="remove-demo" class="danger">حذف البيانات التجريبية</button></div><p class="note">إدارة المحتوى هنا محلية ومتاحة لمستخدم المتصفح. لوحة الإدارة المشتركة والحسابات تحتاج ربط خدمة قاعدة بيانات.</p></div>`;

@@ -1,6 +1,6 @@
 @font-face {
   font-family: Cairo;
-  src: url("assets/Cairo.ttf") format("truetype");
+  src: url("../assets/fonts/Cairo.ttf") format("truetype");
   font-weight: 200 1000;
   font-display: swap;
 }
@@ -305,7 +305,7 @@ main {
   height: 345px;
   background:
     linear-gradient(to left, #0e3f43f0 0%, #143e4055 40%, transparent 65%),
-    url("assets/home-hero.jpg") left center/cover;
+    url("../assets/images/home-hero.jpg") left center/cover;
   border-radius: 0;
   display: flex;
   align-items: center;
@@ -1370,7 +1370,7 @@ footer {
   padding: 28px;
   background:
     linear-gradient(to left, #0a4543 10%, #164f47da 34%, transparent 67%),
-    url("assets/home-hero.jpg") left center/cover;
+    url("../assets/images/home-hero.jpg") left center/cover;
   margin-bottom: 24px;
 }
 .quote-hero h1 {
@@ -3435,3 +3435,14 @@ body[data-page="home"] .brand small {
 }
 .form-grid>*{min-width:0}
 input,select,textarea{min-width:0}
+
+/* ترتيب: رسالة الخريطة تنتقل للأعلى حتى لا تغطي الأزرار */
+.map-error {
+  top: 10px;
+  bottom: auto;
+  width: calc(100% - 24px);
+  max-width: 460px;
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+}
