@@ -9,8 +9,8 @@
 - https://images.unsplash.com/photo-1600607687920-4e2a09cf159d
 - https://images.unsplash.com/photo-1503387762-592deb58ef4e
 
-Cairo من Google Fonts، بترخيص SIL Open Font License المرفق في assets/fonts/Cairo-OFL.txt.
+Cairo من Google Fonts، بترخيص SIL Open Font License المرفق في Cairo-OFL.txt.
 
-Leaflet 1.9.4 بترخيص BSD-2-Clause المرفق في vendor/LEAFLET-LICENSE.txt.
+Leaflet 1.9.4 بترخيص BSD-2-Clause المرفق في LEAFLET-LICENSE.txt.
 
 خرائط الشوارع © مساهمي OpenStreetMap، مع إظهار نسبة المصدر داخل كل خريطة. معلومات المصدر https://www.openstreetmap.org/copyright.

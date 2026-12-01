@@ -85,10 +85,10 @@ const defaults = () => ({
       description:
         "بيت حديث بتصميم عصري، صالة استقبال ومطبخ واسع، غرف نوم مريحة وواجهة حجرية. بيانات وصور توضيحية يمكنك استبدالها بعقاراتك من إدارة المحتوى.",
       photos: [
-        "assets/images/house-main.jpg",
-        "assets/images/rent-interior.jpg",
-        "assets/images/facade.jpg",
-        "assets/images/project-interior.jpg",
+        "house-main.jpg",
+        "rent-interior.jpg",
+        "facade.jpg",
+        "project-interior.jpg",
       ],
       demo: true,
     },
@@ -110,9 +110,9 @@ const defaults = () => ({
       description:
         "بيت حديث بتصميم عصري، صالة استقبال ومطبخ واسع، غرف نوم مريحة وواجهة حجرية. بيانات وصور توضيحية يمكنك استبدالها بعقاراتك من إدارة المحتوى.",
       photos: [
-        "assets/images/house-second.jpg",
-        "assets/images/house-main.jpg",
-        "assets/images/rent-interior.jpg",
+        "house-second.jpg",
+        "house-main.jpg",
+        "rent-interior.jpg",
       ],
       demo: true,
     },
@@ -134,9 +134,9 @@ const defaults = () => ({
       description:
         "بيت حديث بتصميم عصري، صالة استقبال ومطبخ واسع، غرف نوم مريحة وواجهة حجرية. بيانات وصور توضيحية يمكنك استبدالها بعقاراتك من إدارة المحتوى.",
       photos: [
-        "assets/images/rent-house.jpg",
-        "assets/images/rent-interior.jpg",
-        "assets/images/house-main.jpg",
+        "rent-house.jpg",
+        "rent-interior.jpg",
+        "house-main.jpg",
       ],
       demo: true,
     },
@@ -157,7 +157,7 @@ const defaults = () => ({
       phone: "",
       description:
         "بيت حديث بتصميم عصري، صالة استقبال ومطبخ واسع، غرف نوم مريحة وواجهة حجرية. بيانات وصور توضيحية يمكنك استبدالها بعقاراتك من إدارة المحتوى.",
-      photos: ["assets/images/rent-interior.jpg", "assets/images/rent-house.jpg"],
+      photos: ["rent-interior.jpg", "rent-house.jpg"],
       demo: true,
     },
     {
@@ -178,9 +178,9 @@ const defaults = () => ({
       description:
         "بيت حديث بتصميم عصري، صالة استقبال ومطبخ واسع، غرف نوم مريحة وواجهة حجرية. بيانات وصور توضيحية يمكنك استبدالها بعقاراتك من إدارة المحتوى.",
       photos: [
-        "assets/images/facade.jpg",
-        "assets/images/house-main.jpg",
-        "assets/images/rent-interior.jpg",
+        "facade.jpg",
+        "house-main.jpg",
+        "rent-interior.jpg",
       ],
       demo: true,
     },
@@ -196,12 +196,12 @@ const defaults = () => ({
       description:
         "مشروع بناء دار سكنية من الأساسات إلى التشطيبات، مع واجهة حجرية وأعمال داخلية. هذا مشروع تجريبي لعرض ترتيب الصور ومراحل التنفيذ.",
       photos: [
-        "assets/images/project-after.jpg",
-        "assets/images/rent-interior.jpg",
-        "assets/images/facade.jpg",
-        "assets/images/project-interior.jpg",
+        "project-after.jpg",
+        "rent-interior.jpg",
+        "facade.jpg",
+        "project-interior.jpg",
       ],
-      before: "assets/images/project-before.jpg",
+      before: "project-before.jpg",
       demo: true,
     },
     {
@@ -214,9 +214,9 @@ const defaults = () => ({
       description:
         "نموذج لعرض أعمال تشطيب الواجهات والإكساء بالحجر مع الإنارة الخارجية.",
       photos: [
-        "assets/images/facade.jpg",
-        "assets/images/house-main.jpg",
-        "assets/images/rent-interior.jpg",
+        "facade.jpg",
+        "house-main.jpg",
+        "rent-interior.jpg",
       ],
       before: "",
       demo: true,
@@ -230,9 +230,9 @@ const defaults = () => ({
       duration: 2,
       description: "نموذج لعرض أعمال الترميم والديكور الداخلي وتحديث البيت.",
       photos: [
-        "assets/images/project-interior.jpg",
-        "assets/images/rent-interior.jpg",
-        "assets/images/house-main.jpg",
+        "project-interior.jpg",
+        "rent-interior.jpg",
+        "house-main.jpg",
       ],
       before: "",
       demo: true,
@@ -306,7 +306,7 @@ function safePhoto(source) {
   return /^assets\/[\w.-]+$/.test(source) ||
     /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(source)
     ? source
-    : "assets/images/house.jpg";
+    : "house.jpg";
 }
 function photo(source, alt, extra = "") {
   return `<img src="${esc(safePhoto(source))}" alt="${esc(alt)}" loading="lazy" ${extra}>`;
@@ -330,7 +330,7 @@ function head(title, sub = "") {
 function home() {
   const selected =
     state.listings.find((p) => p.type === "sale") || state.listings[0];
-  return `<section class="home-hero"><div><h1>هلا بيك في<br>دار وعمار</h1><span class="gold-swoosh"></span></div></section><form id="hero-search" class="home-search"><input name="q" aria-label="ابحث عن عقار" placeholder="ابحث عن عقار في كربلاء..."><button aria-label="بحث">${icon("search")}</button></form><div class="home-shortcuts"><a href="#sale">${icon("home")}<span>شراء</span></a><a href="#rent">${icon("key")}<span>إيجار</span></a><a href="#add">${icon("plus")}<span>أضف إعلان</span></a><a href="#projects">${icon("crane")}<span>أعمالنا</span></a></div><div class="section-title"><h2>بيوت مختارة</h2><a href="#sale">عرض الكل</a></div><div class="home-property">${selected ? listingCard(selected) : empty("أضف أول عقار من إدارة المحتوى")}</div><a href="#quote" class="construction-banner"><div><h2>${icon("crane")} خدمات البناء</h2><span class="button">استعرض خدماتنا</span></div><img src="assets/images/construction-banner.jpg" alt="أعمال بناء"></a><div class="home-more"><div class="section-title"><h2>آخر أعمالنا</h2><a href="#projects">كل المشاريع</a></div><div class="project-list">${state.projects
+  return `<section class="home-hero"><div><h1>هلا بيك في<br>دار وعمار</h1><span class="gold-swoosh"></span></div></section><form id="hero-search" class="home-search"><input name="q" aria-label="ابحث عن عقار" placeholder="ابحث عن عقار في كربلاء..."><button aria-label="بحث">${icon("search")}</button></form><div class="home-shortcuts"><a href="#sale">${icon("home")}<span>شراء</span></a><a href="#rent">${icon("key")}<span>إيجار</span></a><a href="#add">${icon("plus")}<span>أضف إعلان</span></a><a href="#projects">${icon("crane")}<span>أعمالنا</span></a></div><div class="section-title"><h2>بيوت مختارة</h2><a href="#sale">عرض الكل</a></div><div class="home-property">${selected ? listingCard(selected) : empty("أضف أول عقار من إدارة المحتوى")}</div><a href="#quote" class="construction-banner"><div><h2>${icon("crane")} خدمات البناء</h2><span class="button">استعرض خدماتنا</span></div><img src="construction-banner.jpg" alt="أعمال بناء"></a><div class="home-more"><div class="section-title"><h2>آخر أعمالنا</h2><a href="#projects">كل المشاريع</a></div><div class="project-list">${state.projects
     .slice(0, 2)
     .map((p) => projectCard(p))
     .join("")}</div></div>`;
@@ -397,7 +397,7 @@ function projectForm(id) {
 }
 function requestCard(r) {
   const p = state.listings.find((p) => p.id === r.listingId);
-  const image = p?.photos[0] || "assets/images/project-interior.jpg";
+  const image = p?.photos[0] || "project-interior.jpg";
   const label =
     r.status === "cancelled"
       ? "ملغي"
