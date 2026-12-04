@@ -138,7 +138,7 @@ function mountPropertyMap(p) {
   createMap("property-map", [p]);
 }
 function filteredMapProperties() {
-  return state.listings.filter(
+  return allListings().filter(
     (p) =>
       (!mapFilters.city || p.city === mapFilters.city) &&
       (!mapFilters.type || p.type === mapFilters.type),
@@ -177,7 +177,7 @@ function mountSearchMap() {
     };
 }
 function renderMapCard() {
-  const p = state.listings.find((p) => p.id === selectedMapId);
+  const p = allListings().find((p) => p.id === selectedMapId);
   const container = document.getElementById("selected-property");
   if (container)
     container.innerHTML = p
