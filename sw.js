@@ -1,11 +1,11 @@
-const CACHE = "dar-wa-emar-static-v4";
+const CACHE = "dar-wa-emar-static-v5";
 const FILES = [
   "./",
   "./index.html",
   "./style.css",
   "./app.js",
   "./listing-cloud.js",
-  "./vendor/supabase.js",
+  "./supabase.js",
   "./ui.js",
   "./interactions.js",
   "./manifest.webmanifest",

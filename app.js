@@ -303,7 +303,7 @@ function modal(html) {
 }
 $("#close-dialog").onclick = () => $("#dialog").close();
 function safePhoto(source) {
-  return /^assets\/[\w.-]+$/.test(source) ||
+  return /^(?:assets\/)?[\w.-]+\.(?:jpe?g|png|webp)$/i.test(source) ||
     /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(source)
     ? source
     : "house.jpg";
