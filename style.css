@@ -4467,4 +4467,240 @@ body:is(
   }
 }
 
-body:is([data-page="listing-login"],[data-page="signup"],[data-page="forgot-password"],[data-page="verify-code"],[data-page="reset-password"],[data-page="account-pending"]) main {max-width:1060px;padding:0;min-height:0;}
+body:is(
+    [data-page="listing-login"],
+    [data-page="signup"],
+    [data-page="forgot-password"],
+    [data-page="verify-code"],
+    [data-page="reset-password"],
+    [data-page="account-pending"]
+  )
+  main {
+  max-width: 1060px;
+  padding: 0;
+  min-height: 0;
+}
+
+/* Notifications and nearby property tools */
+.notification-button {
+  position: relative;
+}
+.notification-count {
+  position: absolute;
+  top: 0;
+  right: -4px;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 4px;
+  background: #b78154;
+  color: white;
+  border: 2px solid #faf7f1;
+  border-radius: 20px;
+  font:
+    700 10px/15px Cairo,
+    sans-serif;
+}
+.notification-count[hidden] {
+  display: none;
+}
+.notification-toolbar,
+.nearby-actions,
+.nearby-settings,
+.nearby-type-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 0;
+}
+.notification-toolbar button,
+.nearby-controls button,
+.nearby-type-filters button,
+.nearby-type-filters a {
+  min-height: 40px;
+  padding: 8px 14px;
+  font-size: 13px;
+}
+.nearby-controls {
+  margin-bottom: 18px;
+}
+.nearby-settings label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+.nearby-settings select {
+  padding: 7px 12px;
+  border: 1px solid #d8d0c4;
+  border-radius: 10px;
+  background: #faf7f1;
+}
+.nearby-controls .note {
+  font-size: 12px;
+  margin: 10px 0;
+}
+.nearby-home-link {
+  display: flex;
+  width: fit-content;
+  margin: 18px 0;
+  font-size: 13px;
+  min-height: 42px;
+}
+.nearby-distance {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  color: #073f3b;
+  background: #e8ece2;
+  border-radius: 9px;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.nearby-directions {
+  margin: 8px 0 18px;
+  min-height: 38px;
+  font-size: 13px;
+}
+.nearby-item > .property-card {
+  margin-bottom: 8px;
+}
+.notification-row {
+  display: flex;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid #d8d0c4;
+  border-radius: 14px;
+  margin: 12px 0;
+  background: #fffdf8;
+  overflow-wrap: anywhere;
+}
+.notification-row.is-unread {
+  border-inline-start: 4px solid #b78154;
+  background: #f3eee3;
+}
+.notification-row.is-read {
+  opacity: 0.8;
+}
+.notification-row h3 {
+  font-size: 16px;
+  margin: 0 0 5px;
+}
+.notification-row p {
+  font-size: 13px;
+  margin: 0 0 7px;
+  white-space: pre-wrap;
+}
+.notification-row small {
+  font-size: 11px;
+  color: #717367;
+  display: block;
+}
+.notification-symbol {
+  background: #edddc8;
+  border-radius: 11px;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  display: grid;
+  place-items: center;
+  color: #9b6d44;
+}
+.notification-row .text-link {
+  font-size: 11px;
+  margin-top: 8px;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  min-height: 30px;
+  color: #875a35;
+}
+.notification-composer summary,
+.notification-preferences summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 15px;
+}
+.notification-composer form,
+.notification-preferences form {
+  margin-top: 18px;
+}
+.notification-composer [hidden],
+.notification-preferences [hidden] {
+  display: none !important;
+}
+.notification-checkbox {
+  display: flex !important;
+  align-items: center;
+  gap: 10px;
+}
+.notification-checkbox input {
+  width: 18px;
+  height: 18px;
+  accent-color: #073f3b;
+}
+.nearby-type-filters .selected {
+  background: #073f3b;
+  color: #fff;
+}
+.nearby-type-filters button:not(.selected) {
+  background: #eee5d7;
+  color: #073f3b;
+}
+@media (max-width: 700px) {
+  .nearby-controls {
+    padding: 14px;
+  }
+  .nearby-actions button {
+    flex: 1;
+    font-size: 12px;
+  }
+  .notification-row {
+    padding: 13px;
+    gap: 10px;
+  }
+  .notification-row h3 {
+    font-size: 15px;
+  }
+  .notification-row p {
+    font-size: 12px;
+  }
+  .notification-toolbar button {
+    font-size: 12px;
+  }
+  .notification-symbol {
+    width: 34px;
+    height: 34px;
+    flex-basis: 34px;
+  }
+  .nearby-controls .note {
+    font-size: 12px;
+  }
+  .nearby-home-link {
+    width: 100%;
+    justify-content: center;
+  }
+  .nearby-distance {
+    font-size: 12px;
+  }
+}
+@media (max-width: 700px) {
+  body[data-page="map"] .map-filters {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  body[data-page="map"] .map-filters .location-select {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+  body[data-page="map"] .map-filters button:last-child {
+    display: flex;
+  }
+  body[data-page="map"] .map-filters button {
+    justify-content: center;
+    font-size: 13px;
+    min-width: 0;
+  }
+}

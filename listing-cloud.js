@@ -64,6 +64,7 @@ async function loadListingDashboard(session, page = 0) {
     listingRequests = [];
   }
   listingUser = user;
+  resetNotificationIdentity(user?.id);
   listingDashboardError = "";
   listingDashboardPage = page;
   listingHasNextPage = false;
@@ -103,7 +104,7 @@ function refreshListingView() {
   const route = location.hash.split("/")[0];
   if (
     !document.querySelector(
-      "#listing-form, .auth-form, #project-form, #quote-form, #settings-form",
+      "#listing-form, .auth-form, #project-form, #quote-form, #settings-form, #notification-compose[data-dirty], #notification-preferences[data-dirty]",
     ) ||
     route === "#manage"
   ) {
@@ -122,6 +123,7 @@ async function startListingCloud() {
   listingCloud.auth.onAuthStateChange((_event, session) => {
     setTimeout(async () => {
       await loadListingDashboard(session);
+      await refreshNotifications();
       refreshListingView();
     }, 0);
   });
@@ -172,6 +174,7 @@ function listingDashboard() {
   const editable = publicListings.filter(canProposeEdit);
   return `<div class="panel">
     <h2>${listingAdmin ? "مراجعة الإعلانات والتعديلات" : "متابعة إعلاناتي"}</h2>
+    ${listingAdmin ? '<a class="button secondary" href="#notifications">إرسال إشعار وإدارة الإشعارات</a>' : ""}
     <p>${esc(listingUser.email)}</p>
     <div class="wizard-actions"><button class="secondary" data-listing-page="0">تحديث الطلبات</button>
       <button class="secondary" id="listing-logout">خروج</button></div></div>
@@ -230,6 +233,7 @@ document.addEventListener("click", async (event) => {
         }),
       );
       await refreshListingDashboard(listingDashboardPage);
+      await refreshNotifications();
       try {
         await loadPublicListings();
       } catch {

@@ -111,15 +111,7 @@ document.addEventListener("click", async (event) => {
   if (!button) return;
   if (button.id === "menu-open") openMenu();
   if (button.id === "menu-close") closeMenu();
-  if (button.id === "notifications") {
-    modal(
-      "<h2>" +
-        icon("bell", "gold") +
-        ' الإشعارات</h2><p>ماكو إشعارات جديدة حالياً. تابع طلباتك من حسابي.</p><a class="button" href="#account" id="notification-account">حسابي وطلباتي</a>',
-    );
-    document.getElementById("notification-account").onclick = () =>
-      document.getElementById("dialog").close();
-  }
+  if (button.id === "notifications") location.hash = "#notifications";
   if (button.id === "show-filters") {
     const form = document.getElementById("filters");
     form.classList.toggle("compact");

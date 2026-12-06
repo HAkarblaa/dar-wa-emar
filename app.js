@@ -310,7 +310,7 @@ function head(title, sub = "") {
 function home() {
   const selected =
     allListings().find((p) => p.type === "sale") || allListings()[0];
-  return `<section class="home-hero"><div><h1>هلا بيك في<br>دار وعمار</h1><span class="gold-swoosh"></span></div></section><form id="hero-search" class="home-search"><input name="q" aria-label="ابحث عن عقار" placeholder="ابحث عن عقار في كربلاء..."><button aria-label="بحث">${icon("search")}</button></form><div class="home-shortcuts"><a href="#sale">${icon("home")}<span>شراء</span></a><a href="#rent">${icon("key")}<span>إيجار</span></a><a href="#add">${icon("plus")}<span>أضف إعلان</span></a><a href="#projects">${icon("crane")}<span>أعمالنا</span></a></div><div class="section-title"><h2>بيوت مختارة</h2><a href="#sale">عرض الكل</a></div><div class="home-property">${selected ? listingCard(selected) : empty("أضف أول عقار من إدارة المحتوى")}</div><a href="#quote" class="construction-banner"><div><h2>${icon("crane")} خدمات البناء</h2><span class="button">استعرض خدماتنا</span></div><img src="construction-banner.jpg" alt="أعمال بناء"></a><div class="home-more"><div class="section-title"><h2>آخر أعمالنا</h2><a href="#projects">كل المشاريع</a></div><div class="project-list">${state.projects
+  return `<section class="home-hero"><div><h1>هلا بيك في<br>دار وعمار</h1><span class="gold-swoosh"></span></div></section><form id="hero-search" class="home-search"><input name="q" aria-label="ابحث عن عقار" placeholder="ابحث عن عقار في كربلاء..."><button aria-label="بحث">${icon("search")}</button></form><div class="home-shortcuts"><a href="#sale">${icon("home")}<span>شراء</span></a><a href="#rent">${icon("key")}<span>إيجار</span></a><a href="#add">${icon("plus")}<span>أضف إعلان</span></a><a href="#projects">${icon("crane")}<span>أعمالنا</span></a></div><a class="button secondary nearby-home-link" href="#map">${icon("target")} اكتشف العقارات القريبة منك</a><div class="section-title"><h2>بيوت مختارة</h2><a href="#sale">عرض الكل</a></div><div class="home-property">${selected ? listingCard(selected) : empty("أضف أول عقار من إدارة المحتوى")}</div><a href="#quote" class="construction-banner"><div><h2>${icon("crane")} خدمات البناء</h2><span class="button">استعرض خدماتنا</span></div><img src="construction-banner.jpg" alt="أعمال بناء"></a><div class="home-more"><div class="section-title"><h2>آخر أعمالنا</h2><a href="#projects">كل المشاريع</a></div><div class="project-list">${state.projects
     .slice(0, 2)
     .map((p) => projectCard(p))
     .join("")}</div></div>`;
@@ -396,7 +396,7 @@ function requestCard(r) {
   return `<article class="request-card">${photo(image, r.title)}<div><h3>${esc(r.title)}</h3><p>${r.kind === "visit" ? icon("calendar") + " " + esc(r.date) + " • " + esc(r.time) : esc(r.city) + " • " + localNumber(r.area) + " م²"}</p><span class="${r.kind === "visit" ? "available" : "review-status"}">${icon(r.kind === "visit" ? "check" : "calendar")}${label}</span><div class="actions"><button class="secondary" data-request="${esc(r.id)}">عرض تفاصيل الطلب</button>${r.status !== "cancelled" ? `<button class="secondary" data-whatsapp="${esc(r.id)}">مشاركة واتساب</button><button class="text-button" data-cancel="${esc(r.id)}">إلغاء</button>` : ""}</div></div></article>`;
 }
 function account() {
-  return `<section class="account-hero"><span class="avatar">${icon("user")}</span><div><h1>حسابي ومتابعة الطلبات</h1><span>${esc(state.profile.name || "هلا بيك في دار وعمار")}</span></div></section><div class="account-shortcuts"><a href="#manage">${icon("image")} إعلاناتي</a><a href="#favorites">${icon("heart")} المفضلة</a><a href="#requests/visit">${icon("calendar")} طلبات المعاينة</a><a href="#requests/quote">${icon("crane")} طلبات البناء</a></div><div class="section-title"><h2>طلباتي</h2></div><div class="requests-list">${state.requests.length ? state.requests.slice().reverse().map(requestCard).join("") : empty("ماكو طلبات مسجلة بعد")}</div><details class="profile-settings panel"><summary>${icon("user")} معلوماتي</summary><form id="profile-form" class="form-grid">${formField("name", "الاسم", state.profile.name, "text", 'maxlength="80"')}${formField("phone", "الهاتف", state.profile.phone, "tel", 'pattern="[+0-9 ()-]{7,25}"')}<button type="submit">حفظ معلوماتي</button></form></details><a class="button secondary wide" href="#settings">${icon("settings")} الإعدادات والنسخ الاحتياطي</a><p class="demo-footnote">المفضلة وطلبات المعاينة والبناء تُحفظ على هذا المتصفح. تابع نشر العقارات من إعلاناتي.</p>`;
+  return `<section class="account-hero"><span class="avatar">${icon("user")}</span><div><h1>حسابي ومتابعة الطلبات</h1><span>${esc(state.profile.name || "هلا بيك في دار وعمار")}</span></div></section><div class="account-shortcuts"><a href="#manage">${icon("image")} إعلاناتي</a><a href="#notifications">${icon("bell")} الإشعارات</a><a href="#favorites">${icon("heart")} المفضلة</a><a href="#requests/visit">${icon("calendar")} طلبات المعاينة</a><a href="#requests/quote">${icon("crane")} طلبات البناء</a></div><div class="section-title"><h2>طلباتي</h2></div><div class="requests-list">${state.requests.length ? state.requests.slice().reverse().map(requestCard).join("") : empty("ماكو طلبات مسجلة بعد")}</div><details class="profile-settings panel"><summary>${icon("user")} معلوماتي</summary><form id="profile-form" class="form-grid">${formField("name", "الاسم", state.profile.name, "text", 'maxlength="80"')}${formField("phone", "الهاتف", state.profile.phone, "tel", 'pattern="[+0-9 ()-]{7,25}"')}<button type="submit">حفظ معلوماتي</button></form></details><a class="button secondary wide" href="#settings">${icon("settings")} الإعدادات والنسخ الاحتياطي</a><p class="demo-footnote">المفضلة وطلبات المعاينة والبناء تُحفظ على هذا المتصفح. تابع نشر العقارات من إعلاناتي.</p>`;
 }
 function settings() {
   return `<div class="form-wrap">${head("الإعدادات والنسخ الاحتياطي")}<form class="panel form-grid" id="settings-form">${formField("phone", "رقم المكتب للاتصال وواتساب", state.settings.phone, "tel", 'pattern="[+0-9 ()-]{7,25}" placeholder="+9647xxxxxxxxx"')}<label class="full">نبذة عن خدماتك<textarea name="about" maxlength="1000">${esc(state.settings.about)}</textarea></label><button>حفظ الإعدادات</button></form><div class="panel"><h2>نسخة بياناتك</h2><p>صدّر نسخة دورياً حتى تحتفظ بالإعلانات والصور والطلبات. استيراد نسخة يستبدل محتوى هذا الجهاز بعد التأكيد.</p><button id="export-data">تنزيل نسخة احتياطية</button><label style="margin-top:20px">استيراد ملف JSON<input type="file" id="import-data" accept="application/json,.json"></label></div><div class="panel"><h3>بيانات العرض التجريبية</h3><p>احذف الإعلانات والمشاريع النموذجية عندما تضيف محتواك.</p><button id="remove-demo" class="danger">حذف البيانات التجريبية</button></div><p class="note">النسخ الاحتياطي يخص بيانات هذا الجهاز. الإعلانات المنشورة عبر الحساب تُدار من إعلاناتي.</p></div>`;
@@ -428,7 +428,9 @@ function render() {
     quote,
     account,
     settings,
-    map: mapPage,
+    map: nearbyMapPage,
+    nearby: nearbyListPage,
+    notifications: notificationsPage,
     favorites: () =>
       `${head("العقارات المفضلة")}<div class="property-list">${
         allListings()
@@ -464,9 +466,15 @@ function render() {
     notice.textContent = listingCloudError;
     $("#app").prepend(notice);
   }
-  const active = ["sale", "rent", "property", "map", "add", "edit"].includes(
-    route,
-  )
+  const active = [
+    "sale",
+    "rent",
+    "property",
+    "map",
+    "nearby",
+    "add",
+    "edit",
+  ].includes(route)
     ? "sale"
     : ["projects", "project", "quote", "add-project", "edit-project"].includes(
           route,
@@ -479,6 +487,7 @@ function render() {
             "manage",
             "requests",
             "listing-login",
+            "notifications",
           ].includes(route)
         ? "account"
         : "home";
@@ -494,7 +503,9 @@ function render() {
     form.onsubmit = (e) => e.preventDefault();
   }
   if (route === "signup") mountSignupMap();
-  if (route === "map") mountSearchMap();
+  if (route === "map") mountNearbyMap();
+  if (route === "notifications") void refreshNotifications();
+  updateNotificationBadge();
   if (route === "property") {
     const p = allListings().find((p) => p.id === id);
     if (p) mountPropertyMap(p);
@@ -968,6 +979,7 @@ async function start() {
     await migrateReferenceDemo();
     render();
     void startListingCloud();
+    startNotifications();
     if ("serviceWorker" in navigator && location.protocol !== "file:")
       navigator.serviceWorker.register("./sw.js").catch(() => {});
   } catch (e) {
