@@ -234,7 +234,7 @@ function platformAccountPage() {
   if (!listingUser)
     return `${head("حسابي")}<div class="panel"><p>تصفح كضيف، أو سجّل حتى تتزامن مفضلتك وطلباتك بين أجهزتك.</p><a class="button" href="#listing-login">تسجيل الدخول</a></div>`;
   const p = platformState.profile;
-  return `${head("حسابي ومتابعة الطلبات")}<section class="panel"><h2>${esc(p?.full_name || "حسابي")}</h2><p>${p ? accountStatusLabel(p.status) : "جارٍ تحميل حالة الحساب"}</p>${p?.review_note ? `<p class="note">${esc(p.review_note)}</p>` : ""}${platformState.error ? `<p class="note">${esc(platformState.error)}</p>` : ""}<p>${p?.verified ? "وسيلة الاتصال مؤكدة سابقاً" : "التحقق من البريد والرقم مؤجّل؛ تفعيل الحساب بموافقة الأدمن"}</p><p>صفة الحساب: <strong>${p?.admin ? "أدمن" : "مستخدم"}</strong></p><p>رقم الهاتف: <span dir="ltr">${esc(p?.phone || "غير مسجل")}</span></p><p>البريد المسجّل للتواصل: <span dir="ltr">${esc(p?.contact_email || "غير مسجل")}</span></p><p>المعرّف: ${esc(p?.username || "")} • ${esc(p?.governorate || "")}</p><div class="actions"><button id="platform-refresh" class="secondary">تحديث الحساب</button><button id="listing-logout" class="secondary">خروج</button></div></section><div class="account-shortcuts"><a href="#manage">${icon("home")} إعلاناتي</a><a href="#favorites">${icon("heart")} المفضلة</a><a href="#saved-searches">${icon("search")} بحثي المحفوظ</a><a href="#notifications">${icon("bell")} الإشعارات</a>${listingAdmin ? '<a href="#admin">لوحة الأدمن</a>' : ""}</div><div class="panel"><h3>إشعارات الجهاز</h3><p>فعّلها لهذا الجهاز بعد ربط Firebase.</p><button id="enable-device-push">تفعيل إشعارات الجهاز</button><button class="secondary" id="disable-device-push">إلغاء إشعارات هذا الحساب</button><p id="device-push-status" role="status"></p></div><div class="panel"><h3>البريد والهاتف</h3><p>رسائل التأكيد والاسترجاع مؤجلة حالياً. البيانات المسجلة للتواصل ولا تثبت ملكية الرقم أو البريد.</p></div><h2>طلباتي</h2><div class="requests-list">${platformState.requests.map(requestCard).join("") || empty("ماكو طلبات مرتبطة بحسابك بعد.")}</div><button class="secondary" id="platform-more-requests">تحميل طلبات أقدم</button>`;
+  return `${head("حسابي ومتابعة الطلبات")}<section class="panel"><h2>${esc(p?.full_name || "حسابي")}</h2><p>${p ? accountStatusLabel(p.status) : "جارٍ تحميل حالة الحساب"}</p>${p?.review_note ? `<p class="note">${esc(p.review_note)}</p>` : ""}${platformState.error ? `<p class="note">${esc(platformState.error)}</p>` : ""}<p>${p?.verified ? "وسيلة الاتصال مؤكدة سابقاً" : "التحقق من البريد والرقم مؤجّل؛ تفعيل الحساب بموافقة الأدمن"}</p><p>صفة الحساب: <strong>${p?.admin ? "أدمن" : "مستخدم"}</strong></p><p>رقم الهاتف: <span dir="ltr">${esc(p?.phone || "غير مسجل")}</span></p><p>البريد المسجّل للتواصل: <span dir="ltr">${esc(contactEmailForDisplay(p) || "غير مسجل")}</span></p><p>المعرّف: ${esc(p?.username || "")} • ${esc(p?.governorate || "")}</p><div class="actions"><button id="platform-refresh" class="secondary">تحديث الحساب</button><button id="listing-logout" class="secondary">خروج</button></div></section><div class="account-shortcuts"><a href="#manage">${icon("home")} إعلاناتي</a><a href="#favorites">${icon("heart")} المفضلة</a><a href="#saved-searches">${icon("search")} بحثي المحفوظ</a><a href="#notifications">${icon("bell")} الإشعارات</a>${listingAdmin ? '<a href="#admin">لوحة الأدمن</a>' : ""}</div><div class="panel"><h3>إشعارات الجهاز</h3><p>فعّلها لهذا الجهاز بعد ربط Firebase.</p><button id="enable-device-push">تفعيل إشعارات الجهاز</button><button class="secondary" id="disable-device-push">إلغاء إشعارات هذا الحساب</button><p id="device-push-status" role="status"></p></div><div class="panel"><h3>البريد والهاتف</h3><p>رسائل التأكيد والاسترجاع مؤجلة حالياً. البيانات المسجلة للتواصل ولا تثبت ملكية الرقم أو البريد.</p></div><h2>طلباتي</h2><div class="requests-list">${platformState.requests.map(requestCard).join("") || empty("ماكو طلبات مرتبطة بحسابك بعد.")}</div><button class="secondary" id="platform-more-requests">تحميل طلبات أقدم</button>`;
 }
 function savedSearchesPage() {
   if (!listingUser) return listingLoginRequired();
@@ -311,13 +311,26 @@ async function loadAdminPanel() {
       target.innerHTML = `<p class="note">تعذر تحميل الإدارة. ${esc(listingErrorDetail(error))}</p><button id="platform-admin-retry" class="secondary">إعادة تحميل الطلبات</button>`;
   }
 }
+function contactEmailForDisplay(profile) {
+  const email = String(profile?.contact_email || "").trim();
+  return /@accounts[.]dar-wa-emar[.]invalid$/i.test(email) ? "" : email;
+}
+function accountReviewControls(r) {
+  const pending = r.status === "pending";
+  const form = `<form class="platform-review-form form-grid" data-kind="account" data-id="${esc(r.id)}" data-current-status="${esc(r.status)}"><label>${pending ? "القرار" : "الحالة الجديدة"}<select name="status" required>${pending ? '<option value="" selected disabled>اختار القرار</option>' : ""}${[
+    ["approved", pending ? "موافقة وتفعيل" : "مفعّل"],
+    ["rejected", "مرفوض"], ["suspended", "موقوف"],
+  ].map(([value, label]) => `<option value="${value}" ${r.status === value ? "selected" : ""}>${label}</option>`).join("")}</select></label><label>سبب الرفض أو الإيقاف<input name="reason" maxlength="1000" placeholder="مطلوب عند الرفض أو الإيقاف"></label><button type="submit">${pending ? "حفظ القرار" : "حفظ تغيير الحالة"}</button></form>`;
+  return pending ? `<h4>طلب إنشاء حساب بانتظار قرارك</h4>${form}`
+    : `<p class="note">${r.status === "approved" ? "تمت الموافقة على هذا الحساب وتفعيله؛ لا يحتاج موافقة أخرى." : "تمت مراجعة هذا الحساب. تقدر تغيّر حالته عند الحاجة."}</p>${r.review_note ? `<p>ملاحظة الإدارة: ${esc(r.review_note)}</p>` : ""}<details><summary>تغيير حالة الحساب</summary>${form}</details>`;
+}
 function adminRow(tab, r) {
   if (tab === "audit")
     return `<article class="panel"><strong>${esc(r.action)}</strong><p>${esc(r.target_id || "")} • ${esc(r.created_at)}</p><p>${esc(JSON.stringify(r.details))}</p><small>المنفّذ ${esc(r.actor_id || "")}</small></article>`;
   if (tab === "users" && (r.id === listingUser.id || r.is_admin === true))
-    return `<article class="panel"><h3>${esc(r.full_name)} • ${esc(r.username)}</h3><p>الصفة: <strong>أدمن</strong> ${r.id === listingUser.id ? "(حسابك الحالي)" : ""} • ${accountStatusLabel(r.status)}</p><p>الهاتف: <span dir="ltr">${esc(r.phone || "غير مسجل")}</span></p><p>البريد المسجل للتواصل: <span dir="ltr">${esc(r.contact_email || "غير مسجل")}</span></p><small>صلاحيات هذا الحساب من إعدادات الأدمن؛ الموافقة على حساب مستخدم لا تحوله إلى أدمن.</small></article>`;
+    return `<article class="panel"><h3>${esc(r.full_name)} • ${esc(r.username)}</h3><p>الصفة: <strong>أدمن</strong> ${r.id === listingUser.id ? "(حسابك الحالي)" : ""} • ${accountStatusLabel(r.status)}</p><p>الهاتف: <span dir="ltr">${esc(r.phone || "غير مسجل")}</span></p><p>البريد المسجل للتواصل: <span dir="ltr">${esc(contactEmailForDisplay(r) || "غير مسجل")}</span></p><small>صلاحيات هذا الحساب من إعدادات الأدمن؛ الموافقة على حساب مستخدم لا تحوله إلى أدمن.</small></article>`;
   if (tab === "users")
-    return `<article class="panel"><h3>${esc(r.full_name)} • ${esc(r.username)}</h3><p>الصفة: <strong>مستخدم</strong> • ${accountStatusLabel(r.status)}</p><p>الهاتف: <span dir="ltr">${esc(r.phone || "غير مسجل")}</span></p><p>البريد المسجل للتواصل: <span dir="ltr">${esc(r.contact_email || "غير مسجل")}</span></p><p>${r.verified ? "وسيلة الاتصال مؤكدة" : "وسيلة الاتصال غير متحققة — راجع البيانات قبل الموافقة"}</p><p>${esc(r.governorate)} • ${esc(r.address)}</p><p>${esc(r.id)}</p><form class="platform-review-form form-grid" data-kind="account" data-id="${r.id}"><label>الحالة<select name="status"><option value="approved">موافقة وتفعيل</option><option value="rejected">رفض</option><option value="suspended">إيقاف</option></select></label><label>سبب الرفض أو الإيقاف<input name="reason" maxlength="1000"></label><button type="submit">حفظ القرار</button></form></article>`;
+    return `<article class="panel"><h3>${esc(r.full_name)} • ${esc(r.username)}</h3><p>الصفة: <strong>مستخدم</strong> • ${accountStatusLabel(r.status)}</p><p>الهاتف: <span dir="ltr">${esc(r.phone || "غير مسجل")}</span></p><p>البريد المسجل للتواصل: <span dir="ltr">${esc(contactEmailForDisplay(r) || "غير مسجل")}</span></p><p>${r.verified ? "وسيلة الاتصال مؤكدة" : "وسيلة الاتصال غير متحققة — راجع البيانات قبل الموافقة"}</p><p>${esc(r.governorate)} • ${esc(r.address)}</p><p>${esc(r.id)}</p>${accountReviewControls(r)}</article>`;
   if (tab === "reports")
     return `<article class="panel"><h3>بلاغ عن ${esc(r.listing_id)}</h3><p>${esc(r.reason)}</p><p>${esc(r.status)}</p><form class="platform-review-form form-grid" data-kind="report" data-id="${r.id}"><label>القرار<select name="status"><option value="resolved">تمت المعالجة</option><option value="dismissed">إغلاق البلاغ</option></select></label><label>ملاحظات<input name="reason" maxlength="1000"></label><button>حفظ القرار</button></form></article>`;
   return `<article class="panel"><h3>${esc(r.details?.title || "طلب خدمة")}</h3><p>${esc(r.details?.name)} • ${esc(r.details?.phone)} • ${esc(r.status)}</p><p>${esc(r.details?.description || "")} ${esc(r.details?.date || "")} ${esc(r.details?.time || "")}</p>${r.details?.mediaPaths?.length ? `<button class="secondary" data-request-images="${r.id}">عرض المرفقات</button>` : ""}<form class="platform-review-form form-grid" data-kind="request" data-id="${r.id}" data-version="${r.version}"><label>حالة الطلب<select name="status">${[
@@ -505,6 +518,15 @@ document.addEventListener("submit", async (event) => {
       await loadPlatform();
       render();
     } else if (form.matches(".platform-review-form")) {
+      if (form.dataset.kind === "account") {
+        if (!get("status")) { toast("اختار قراراً أولاً."); return; }
+        if (form.dataset.currentStatus === get("status")) {
+          toast("الحساب بهذه الحالة بالفعل؛ ماكو تغيير للحفظ."); return;
+        }
+        if (get("status") !== "approved" && get("reason").length < 3) {
+          toast("اكتب سبب الرفض أو الإيقاف، ثلاثة أحرف على الأقل."); return;
+        }
+      }
       const action = {
         account: "admin_account_review",
         request: "admin_request_review",
