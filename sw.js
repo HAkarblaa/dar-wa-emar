@@ -1,4 +1,4 @@
-const CACHE = "dar-wa-emar-static-v8";
+const CACHE = "dar-wa-emar-static-v9";
 const FILES = [
   "./",
   "./index.html",
@@ -7,6 +7,9 @@ const FILES = [
   "./auth-views.js",
   "./nearby.js",
   "./notifications.js",
+  "./platform.js",
+  "./platform-config.js",
+  "./device-push.js",
   "./listing-cloud.js",
   "./supabase.js",
   "./ui.js",
@@ -87,3 +90,43 @@ self.addEventListener("fetch", (event) => {
       ),
   );
 });
+
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  const hash = event.notification.data?.link;
+  const safe =
+    /^#(?:home|sale|rent|map|projects|account|manage|property\/[a-zA-Z0-9_.%~-]+)$/.test(
+      hash || "",
+    )
+      ? hash
+      : "#notifications";
+  event.waitUntil(
+    self.clients.openWindow(
+      new URL("./index.html" + safe, self.registration.scope).href,
+    ),
+  );
+});
+
+importScripts("./platform-config.js");
+if (self.DAR_PLATFORM_CONFIG?.firebase) {
+  importScripts(
+    "https://www.gstatic.com/firebasejs/12.7.0/firebase-app-compat.js",
+    "https://www.gstatic.com/firebasejs/12.7.0/firebase-messaging-compat.js",
+  );
+  firebase.initializeApp(self.DAR_PLATFORM_CONFIG.firebase);
+  firebase.messaging().onBackgroundMessage(async (payload) => {
+    const d = payload.data || {};
+    const cache = await caches.open("dar-push-context-v9");
+    const binding = await cache.match(
+      new URL("dar-push-context", self.registration.scope).href,
+    );
+    const context = binding ? await binding.json() : null;
+    if (!context?.userId || d.subscriber !== context.userId) return;
+    return self.registration.showNotification(d.title || "دار وعمار", {
+      body: d.body || "",
+      icon: "./icon.svg",
+      tag: "dar-" + (d.id || "notice"),
+      data: { link: d.link || "#notifications" },
+    });
+  });
+}

@@ -1,6 +1,6 @@
-/* Account screens. New registration/recovery are explicitly preview-only. */
+/* Live Supabase authentication; sending requires configured providers. */
 const authPreviewNotice =
-  "معاينة فقط • إنشاء الحساب وإرسال الرسائل وموافقة الأدمن نربطها لاحقاً. ما ينحفظ حساب أو تتغيّر كلمة مرور بهذه المعاينة.";
+  "التحقق يحتاج تفعيل مزوّد البريد أو الهاتف في إعدادات المشروع.";
 let authLocation = null;
 let authRecovery = null;
 let authRegistrationName = "";
@@ -41,7 +41,7 @@ function authLoginView() {
   return authShell(
     "هلا بيك من جديد",
     "سجّل دخولك وتابع إعلاناتك وطلباتك.",
-    `<form id="auth-login-form" class="auth-form">${authField("identifier", "اسم المستخدم أو رقم الهاتف أو البريد", "text", 'required autocomplete="username" dir="auto"')}${authPassword("password", "كلمة المرور")}<a class="auth-forgot" href="#forgot-password">هل نسيت كلمة المرور؟</a>${authStatus()}<button type="submit">تسجيل الدخول</button><p class="auth-help">دخول البريد والرقم للحسابات المفعّلة. دخول المعرّف يحتاج ربطه بالخادم.</p></form><p class="auth-switch">ما عندك حساب؟ <a href="#signup">إنشاء حساب جديد</a></p><div class="auth-divider"><span>أو</span></div><a class="button secondary auth-guest" href="#home">دخول كضيف</a><p class="auth-help">الضيف يگدر يتصفح العقارات والخريطة وأعمالنا. نشر الإعلان يحتاج تسجيل الدخول.</p>`,
+    `<form id="auth-login-form" class="auth-form">${authField("identifier", "اسم المستخدم أو رقم الهاتف أو البريد", "text", 'required autocomplete="username" dir="auto"')}${authPassword("password", "كلمة المرور")}<a class="auth-forgot" href="#forgot-password">هل نسيت كلمة المرور؟</a>${authStatus()}<button type="submit">تسجيل الدخول</button><p class="auth-help">البريد أو الرقم أو المعرّف. نشر العقارات والطلبات يحتاج حساباً مؤكداً وموافقة الأدمن.</p></form><p class="auth-switch">ما عندك حساب؟ <a href="#signup">إنشاء حساب جديد</a></p><div class="auth-divider"><span>أو</span></div><a class="button secondary auth-guest" href="#home">دخول كضيف</a><p class="auth-help">الضيف يگدر يتصفح العقارات والخريطة وأعمالنا. نشر الإعلان يحتاج تسجيل الدخول.</p>`,
   );
 }
 function authSignupView() {
@@ -55,43 +55,39 @@ function authSignupView() {
       .map((c) => `<option>${c}</option>`)
       .join(
         "",
-      )}</select></label>${authField("address", "المنطقة والعنوان بالتفصيل", "text", 'required minlength="5" maxlength="300" autocomplete="street-address" placeholder="الحي، الشارع، أقرب نقطة دالة"')}<div class="auth-map-heading"><strong>حدد موقعك على الخريطة</strong><button type="button" class="secondary" id="auth-locate">موقعي الحالي</button></div><p class="auth-help">اختار المحافظة، وبعدها اضغط على موقعك. تكدر تسحب العلامة للتعديل.</p>${mapBox("signup-map")}<p id="auth-coordinates" class="auth-help" aria-live="polite">لم يتم تحديد موقع بعد</p><div class="auth-grid">${authPassword("password", "كلمة المرور", true)}${authPassword("confirm", "تأكيد كلمة المرور", true)}</div><meter id="auth-strength" min="0" max="4" value="0" aria-label="قوة كلمة المرور"></meter><p id="auth-strength-label" class="auth-help">استخدم 8 أحرف على الأقل، والأفضل تخلط أحرف وأرقام ورموز.</p>${authStatus()}<button type="submit">معاينة طلب إنشاء الحساب</button></form><p class="auth-switch">عندك حساب؟ <a href="#listing-login">تسجيل الدخول</a></p>`,
-    true,
+      )}</select></label>${authField("address", "المنطقة والعنوان بالتفصيل", "text", 'required minlength="5" maxlength="300" autocomplete="street-address" placeholder="الحي، الشارع، أقرب نقطة دالة"')}<div class="auth-map-heading"><strong>حدد موقعك على الخريطة</strong><button type="button" class="secondary" id="auth-locate">موقعي الحالي</button></div><p class="auth-help">اختار المحافظة، وبعدها اضغط على موقعك. تكدر تسحب العلامة للتعديل.</p>${mapBox("signup-map")}<p id="auth-coordinates" class="auth-help" aria-live="polite">لم يتم تحديد موقع بعد</p><div class="auth-grid">${authPassword("password", "كلمة المرور", true)}${authPassword("confirm", "تأكيد كلمة المرور", true)}</div><meter id="auth-strength" min="0" max="4" value="0" aria-label="قوة كلمة المرور"></meter><p id="auth-strength-label" class="auth-help">استخدم 8 أحرف على الأقل، والأفضل تخلط أحرف وأرقام ورموز.</p>${authStatus()}<button type="submit">إنشاء الحساب وإرسال التأكيد</button></form><p class="auth-switch">عندك حساب؟ <a href="#listing-login">تسجيل الدخول</a></p>`,
+    false,
   );
 }
 function authForgotView() {
-  authRecovery = null;
   return authShell(
     "نسيت كلمة المرور؟",
-    "اختار طريقة استلام رمز التحقق.",
-    `<form id="auth-forgot-form" class="auth-form">${authField("contact", "البريد الإلكتروني أو رقم الهاتف", "text", 'required autocomplete="username" dir="auto"')}<fieldset class="auth-methods"><legend>طريقة الاستلام</legend><label><input type="radio" name="channel" value="whatsapp" checked> واتساب</label><label><input type="radio" name="channel" value="email"> البريد الإلكتروني</label></fieldset>${authStatus()}<button type="submit">معاينة شاشة رمز التحقق</button></form><p class="auth-switch"><a href="#listing-login">الرجوع لتسجيل الدخول</a></p>`,
-    true,
+    "اختار وسيلة تحقق مرتبطة بحسابك.",
+    `<form id="auth-forgot-form" class="auth-form">${authField("contact", "البريد الإلكتروني أو رقم الهاتف", "text", 'required autocomplete="username" dir="auto"')}<fieldset class="auth-methods"><legend>طريقة الاستلام</legend><label><input type="radio" name="channel" value="email" checked> البريد الإلكتروني</label><label><input type="radio" name="channel" value="whatsapp"> واتساب</label></fieldset><p class="auth-help">الرقم لازم يكون مؤكداً بحسابك حتى تستخدمه للاسترجاع. إرسال واتساب يحتاج تفعيل مزوّده.</p>${authStatus()}<button type="submit">إرسال رمز الاسترجاع</button></form><a class="auth-back" href="#listing-login">الرجوع للدخول</a>`,
   );
 }
 function authVerifyView() {
   if (!authRecovery) return authForgotView();
   return authShell(
     "تأكيد رمز التحقق",
-    "هنا راح تدخل الرمز بعد تفعيل إرسال الرسائل.",
-    `<p class="auth-destination">${esc(authRecovery.contact)} • ${authRecovery.channel === "email" ? "البريد" : "واتساب"}</p><form id="auth-code-form" class="auth-form">${authField("code", "رمز التحقق من 6 أرقام", "text", 'required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" placeholder="000000" dir="ltr"')}<p class="auth-help">ما تم إرسال رمز. أدخل أي 6 أرقام لمعاينة الشاشة التالية فقط.</p>${authStatus()}<button type="submit">معاينة خطوة كلمة المرور الجديدة</button><button type="button" class="secondary" data-auth-resend>إعادة إرسال الرمز (غير مفعّل)</button></form>`,
-    true,
+    "اكتب الرمز اللي وصلك. ما يصير الانتقال بدون تحقق فعلي.",
+    `<p class="auth-destination">${esc(authRecovery.contact)}</p><form id="auth-code-form" class="auth-form">${authField("code", "رمز التحقق", "text", 'required inputmode="numeric" pattern="[0-9]{6,10}" minlength="6" maxlength="10" autocomplete="one-time-code" dir="ltr"')}${authStatus()}<button type="submit">تأكيد الرمز</button><button type="button" class="secondary" data-auth-resend>إعادة الإرسال</button></form>`,
   );
 }
 function authResetView() {
-  if (!authRecovery) return authForgotView();
+  if (!authRecovery?.verified) return authForgotView();
   return authShell(
     "كلمة مرور جديدة",
     "اكتب كلمة المرور الجديدة وكررها للتأكيد.",
-    `<form id="auth-reset-form" class="auth-form">${authPassword("password", "كلمة المرور الجديدة", true)}${authPassword("confirm", "تأكيد كلمة المرور الجديدة", true)}${authStatus()}<button type="submit">معاينة حفظ كلمة المرور</button></form>`,
-    true,
+    `<form id="auth-reset-form" class="auth-form">${authPassword("password", "كلمة المرور الجديدة", true)}${authPassword("confirm", "تأكيد كلمة المرور الجديدة", true)}${authStatus()}<button type="submit">حفظ كلمة المرور</button></form>`,
   );
 }
 function authPendingView() {
+  const profile = platformState.profile;
   return authShell(
-    "بانتظار موافقة الأدمن",
-    "هكذا تظهر حالة الطلب بعد ربط التسجيل الفعلي.",
-    `<div class="auth-pending"><span>◷</span><h2>طلبك قيد المراجعة</h2><p>${authRegistrationName ? esc(authRegistrationName) + "، " : ""}هذه معاينة لحالة الانتظار، لم يُرسل طلب حقيقي.</p></div><ol class="auth-progress"><li>إنشاء الطلب — غير مربوط بعد</li><li>تأكيد الرقم أو البريد — غير مفعّل</li><li>مراجعة الأدمن وتفعيل الحساب</li></ol><a class="button" href="#listing-login">الرجوع لتسجيل الدخول</a><a class="button secondary" href="#home">تصفح كضيف</a>`,
-    true,
+    "متابعة تفعيل الحساب",
+    "بعد تأكيد وسيلة الاتصال يراجع الأدمن بياناتك.",
+    `<div class="auth-pending"><span>◷</span><h2>${profile ? accountStatusLabel(profile.status) : "بانتظار التأكيد والمراجعة"}</h2><p>${esc(profile?.review_note || "تقدر تتصفح كضيف لحد اكتمال تفعيل حسابك.")}</p></div><p class="note">${profile?.verified ? "تم تأكيد وسيلة الاتصال." : "أكد البريد أو الرقم من الرسالة المرسلة أولاً."}</p><button id="platform-refresh" class="secondary">تحديث حالة حسابي</button><a class="button" href="#account">حسابي</a><a class="button secondary" href="#home">تصفح العقارات</a>`,
   );
 }
 function authNormalizePhone(value) {
@@ -167,8 +163,7 @@ document.addEventListener("click", (event) => {
     eye.setAttribute("aria-pressed", String(show));
     eye.setAttribute("aria-label", (show ? "إخفاء" : "إظهار") + " كلمة المرور");
   }
-  if (event.target.closest("[data-auth-resend]"))
-    toast("الإرسال بعده غير مفعّل. نربطه بمزوّد الرسائل لاحقاً.");
+  if (event.target.closest("[data-auth-resend]")) void resendAuthCode();
 });
 document.addEventListener("input", (event) => {
   if (
@@ -187,85 +182,211 @@ document.addEventListener("input", (event) => {
     ? ["ضعيفة", "ضعيفة", "متوسطة", "جيدة", "قوية"][score]
     : "استخدم 8 أحرف على الأقل.";
 });
+let authLastSent = 0;
+async function resendAuthCode() {
+  if (!authRecovery) return;
+  if (Date.now() - authLastSent < 60000) {
+    toast("انتظر دقيقة قبل إعادة الإرسال.");
+    return;
+  }
+  try {
+    if (authRecovery.kind === "link-phone")
+      await cloudResult(
+        listingCloud.auth.resend({
+          type: "phone_change",
+          phone: authRecovery.contact,
+        }),
+      );
+    else if (authRecovery.kind === "signup" && authRecovery.channel === "email")
+      await cloudResult(
+        listingCloud.auth.resend({
+          type: "signup",
+          email: authRecovery.contact,
+        }),
+      );
+    else if (authRecovery.channel === "email")
+      await cloudResult(
+        listingCloud.auth.resetPasswordForEmail(authRecovery.contact, {
+          redirectTo: location.origin + location.pathname,
+        }),
+      );
+    else
+      await cloudResult(
+        listingCloud.auth.signInWithOtp({
+          phone: authRecovery.contact,
+          options: {
+            channel: DAR_PLATFORM_CONFIG.phoneChannel,
+            shouldCreateUser: false,
+          },
+        }),
+      );
+    authLastSent = Date.now();
+    toast("تم طلب إرسال رمز جديد.");
+  } catch {
+    toast("تعذر الإرسال. تحقق من المزوّد أو جرّب لاحقاً.");
+  }
+}
 document.addEventListener("submit", async (event) => {
   const form = event.target;
   if (!form.classList.contains("auth-form")) return;
   event.preventDefault();
-  const status = form.querySelector(".auth-status");
-  const fields = new FormData(form);
-  const value = (name) => String(fields.get(name) || "").trim();
+  const button = form.querySelector("[type=submit]");
+  if (button.disabled) return;
+  const status = form.querySelector(".auth-status"),
+    fields = new FormData(form),
+    value = (n) => String(fields.get(n) || "").trim();
   status.textContent = "";
-  if (form.id === "auth-login-form") {
-    const identifier = value("identifier");
-    const phone = authNormalizePhone(identifier);
-    if (!identifier.includes("@") && !phone) {
-      status.textContent =
-        "الدخول بالمعرّف يحتاج ربط بالخادم. استخدم بريدك أو رقم حسابك المفعّل حالياً.";
-      return;
-    }
-    const button = form.querySelector("[type=submit]");
-    button.disabled = true;
-    status.textContent = "جارٍ تسجيل الدخول…";
-    try {
-      if (!listingCloud) throw new Error("unavailable");
-      const credentials = {
-        password: fields.get("password"),
-        ...(phone ? { phone } : { email: identifier }),
+  if (
+    fields.has("confirm") &&
+    fields.get("password") !== fields.get("confirm")
+  ) {
+    status.textContent = "كلمتَي المرور غير متطابقتين.";
+    return;
+  }
+  button.disabled = true;
+  try {
+    if (form.id === "auth-login-form") {
+      const identifier = value("identifier");
+      let session;
+      if (identifier.includes("@"))
+        ({ session } = await cloudResult(
+          listingCloud.auth.signInWithPassword({
+            email: identifier,
+            password: fields.get("password"),
+          }),
+        ));
+      else {
+        const data = await cloudResult(
+          listingCloud.functions.invoke("account-login", {
+            body: {
+              identifier:
+                authNormalizePhone(identifier) || identifier.toLowerCase(),
+              password: fields.get("password"),
+            },
+          }),
+        );
+        ({ session } = await cloudResult(listingCloud.auth.setSession(data)));
+      }
+      await loadListingDashboard(session);
+      await loadPlatform();
+      form.reset();
+      location.hash = platformReady()
+        ? returnAfterListingLogin
+        : "#account-pending";
+      returnAfterListingLogin = "#manage";
+    } else if (form.id === "auth-signup-form") {
+      const phone = authNormalizePhone(value("phone"));
+      if (!phone) throw new Error("اكتب رقم عراقي صحيح.");
+      if (!authLocation) throw new Error("حدد الموقع على الخريطة.");
+      const data = {
+        full_name: value("fullName"),
+        username: value("username").toLowerCase(),
+        phone,
+        contact_email: value("email"),
+        governorate: value("governorate"),
+        address: value("address"),
+        ...authLocation,
+      };
+      const email = value("email");
+      authRecovery = {
+        kind: "signup",
+        channel: email ? "email" : "phone",
+        contact: email || phone,
+        verified: false,
+      };
+      const options = {
+        data,
+        ...(email
+          ? { emailRedirectTo: location.origin + location.pathname }
+          : { channel: DAR_PLATFORM_CONFIG.phoneChannel }),
       };
       const { session } = await cloudResult(
-        listingCloud.auth.signInWithPassword(credentials),
+        listingCloud.auth.signUp({
+          ...(email ? { email } : { phone }),
+          password: fields.get("password"),
+          options,
+        }),
       );
-      await loadListingDashboard(session);
+      authLastSent = Date.now();
       form.reset();
-      location.hash = returnAfterListingLogin;
-      returnAfterListingLogin = "#manage";
-    } catch (error) {
-      status.textContent =
-        "تعذر تسجيل الدخول. تأكد من بياناتك وتفعيل الحساب والاتصال بالإنترنت.";
-    } finally {
-      button.disabled = false;
+      if (session) {
+        await loadListingDashboard(session);
+        await loadPlatform();
+        location.hash = "#account-pending";
+      } else location.hash = "#verify-code";
+    } else if (form.id === "auth-forgot-form") {
+      const email = value("channel") === "email",
+        contact = email
+          ? value("contact")
+          : authNormalizePhone(value("contact"));
+      if (!contact || (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)))
+        throw new Error("اكتب وسيلة اتصال صحيحة.");
+      if (email)
+        await cloudResult(
+          listingCloud.auth.resetPasswordForEmail(contact, {
+            redirectTo: location.origin + location.pathname,
+          }),
+        );
+      else
+        await cloudResult(
+          listingCloud.auth.signInWithOtp({
+            phone: contact,
+            options: {
+              channel: DAR_PLATFORM_CONFIG.phoneChannel,
+              shouldCreateUser: false,
+            },
+          }),
+        );
+      authRecovery = {
+        kind: "recovery",
+        channel: email ? "email" : "phone",
+        contact,
+        verified: false,
+      };
+      authLastSent = Date.now();
+      location.hash = "#verify-code";
+    } else if (form.id === "auth-code-form") {
+      if (!authRecovery) throw new Error("اطلب رمزاً جديداً.");
+      const email = authRecovery.channel === "email";
+      const { session } = await cloudResult(
+        listingCloud.auth.verifyOtp({
+          ...(email
+            ? { email: authRecovery.contact }
+            : { phone: authRecovery.contact }),
+          token: value("code"),
+          type: email
+            ? authRecovery.kind === "signup"
+              ? "signup"
+              : "recovery"
+            : authRecovery.kind === "link-phone"
+              ? "phone_change"
+              : "sms",
+        }),
+      );
+      authRecovery.verified = true;
+      await loadListingDashboard(session);
+      await loadPlatform();
+      location.hash =
+        authRecovery.kind === "recovery"
+          ? "#reset-password"
+          : authRecovery.kind === "link-phone"
+            ? "#account"
+            : "#account-pending";
+    } else if (form.id === "auth-reset-form") {
+      if (!authRecovery?.verified) throw new Error("التحقق مطلوب أولاً.");
+      await cloudResult(
+        listingCloud.auth.updateUser({ password: fields.get("password") }),
+      );
+      form.reset();
+      authRecovery = null;
+      toast("تم تغيير كلمة المرور.");
+      location.hash = "#account";
     }
-  } else if (form.id === "auth-signup-form") {
-    if (!authNormalizePhone(value("phone"))) {
-      status.textContent =
-        "اكتب رقم عراقي صحيح مثل 07700000000 أو +9647700000000.";
-      return;
-    }
-    if (fields.get("password") !== fields.get("confirm")) {
-      status.textContent = "كلمتَي المرور غير متطابقتين.";
-      return;
-    }
-    if (!authLocation) {
-      status.textContent = "حدد موقعك بالضغط على الخريطة.";
-      document.getElementById("signup-map").scrollIntoView({ block: "center" });
-      return;
-    }
-    authRegistrationName = value("fullName");
-    form.reset();
-    location.hash = "#account-pending";
-  } else if (form.id === "auth-forgot-form") {
-    const contact = value("contact"),
-      channel = value("channel");
-    if (channel === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)) {
-      status.textContent = "اختار البريد واكتب عنوان بريد صحيح.";
-      return;
-    }
-    if (channel === "whatsapp" && !authNormalizePhone(contact)) {
-      status.textContent =
-        "للواتساب اكتب رقم عراقي صحيح، أو اختار البريد للاسترجاع بالبريد.";
-      return;
-    }
-    authRecovery = { contact, channel };
-    location.hash = "#verify-code";
-  } else if (form.id === "auth-code-form") {
-    location.hash = "#reset-password";
-  } else if (form.id === "auth-reset-form") {
-    if (fields.get("password") !== fields.get("confirm")) {
-      status.textContent = "كلمتَي المرور غير متطابقتين.";
-      return;
-    }
-    form.reset();
+  } catch (error) {
     status.textContent =
-      "اكتملت المعاينة. لم تتغيّر كلمة مرورك الفعلية؛ تفعيل الاسترجاع يحتاج ربط الإرسال والتحقق بالخادم.";
+      "تعذر إكمال العملية. " +
+      (error.message || "تأكد من إعدادات الخدمة وبياناتك.");
+  } finally {
+    button.disabled = false;
   }
 });

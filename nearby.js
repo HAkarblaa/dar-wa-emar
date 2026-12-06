@@ -39,6 +39,7 @@ function nearbyProperties(properties = allListings()) {
       (p) =>
         (!mapFilters.city || p.city === mapFilters.city) &&
         (!mapFilters.type || p.type === mapFilters.type) &&
+        (!p.availability || p.availability === "available") &&
         validCoordinates(p.lat, p.lon),
     )
     .map((p) => ({

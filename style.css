@@ -4704,3 +4704,105 @@ body:is(
     min-width: 0;
   }
 }
+
+/* Platform v9 */
+.platform-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 20px;
+}
+.platform-tabs button {
+  font-size: 13px;
+  padding: 8px 13px;
+  min-height: 40px;
+}
+.platform-tabs .selected {
+  background: var(--teal);
+  color: white;
+}
+.property-state {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  font-weight: 700;
+  margin: 8px 0;
+  color: #32614d;
+}
+.property-state small {
+  font-size: 10px;
+  color: #777;
+}
+.state-reserved {
+  color: #966927;
+}
+.state-sold,
+.state-rented {
+  color: #984638;
+}
+.platform-availability {
+  margin: 14px 0;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--paper);
+}
+.platform-review-form {
+  padding-top: 12px;
+  margin-top: 12px;
+  border-top: 1px solid var(--border);
+}
+.platform-review-form button {
+  font-size: 13px;
+}
+.platform-tabs ~ section .panel h3 {
+  font-size: 16px;
+}
+.platform-tabs ~ section .panel p {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+#saved-search-form button {
+  font-size: 14px;
+}
+#device-push-status:empty {
+  display: none;
+}
+body[data-page="account"] .account-shortcuts a {
+  min-height: 75px;
+  font-size: 13px;
+}
+body[data-page="account"] .account-shortcuts .icon {
+  width: 28px;
+  height: 28px;
+}
+@media (max-width: 700px) {
+  .platform-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .platform-tabs button {
+    font-size: 12px;
+    padding: 8px 5px;
+  }
+  .platform-review-form {
+    grid-template-columns: 1fr;
+  }
+  .platform-availability {
+    grid-template-columns: 1fr;
+  }
+  .property-state {
+    font-size: 12px;
+  }
+  .property-state small {
+    font-size: 11px;
+  }
+  #saved-search-form {
+    grid-template-columns: 1fr;
+  }
+  body[data-page="account"] .account-shortcuts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

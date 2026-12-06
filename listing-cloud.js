@@ -38,7 +38,7 @@ async function loadPublicListings() {
     const rows = await cloudResult(
       listingCloud
         .from("dar_listings")
-        .select("id,revision,details")
+        .select("id,revision,details,availability,updated_at")
         .order("id")
         .range(offset, offset + listingPageSize - 1),
     );
@@ -47,10 +47,13 @@ async function loadPublicListings() {
         ...row.details,
         id: row.id,
         cloudRevision: row.revision,
+        availability: row.availability,
+        updatedAt: row.updated_at,
       })),
     );
     if (rows.length < listingPageSize) break;
   }
+  await Promise.all(listings.map(hydrateCloudImages));
   publicListings = listings;
   listingCloudError = "";
 }
@@ -65,6 +68,7 @@ async function loadListingDashboard(session, page = 0) {
   }
   listingUser = user;
   resetNotificationIdentity(user?.id);
+  resetPlatformIdentity(user?.id);
   listingDashboardError = "";
   listingDashboardPage = page;
   listingHasNextPage = false;
@@ -78,7 +82,9 @@ async function loadListingDashboard(session, page = 0) {
       cloudResult(
         listingCloud
           .from("dar_listing_requests")
-          .select("id,listing_id,details,status,created_at,published_id")
+          .select(
+            "id,listing_id,details,status,created_at,published_id,review_note",
+          )
           .order("created_at", { ascending: false })
           .order("id")
           .range(offset, offset + listingPageSize),
@@ -104,7 +110,7 @@ function refreshListingView() {
   const route = location.hash.split("/")[0];
   if (
     !document.querySelector(
-      "#listing-form, .auth-form, #project-form, #quote-form, #settings-form, #notification-compose[data-dirty], #notification-preferences[data-dirty]",
+      "#listing-form, .auth-form, #project-form, #quote-form, #settings-form, #notification-compose[data-dirty], #notification-preferences[data-dirty], #saved-search-form[data-dirty], .platform-review-form[data-dirty]",
     ) ||
     route === "#manage"
   ) {
@@ -121,8 +127,18 @@ async function startListingCloud() {
     return;
   }
   listingCloud.auth.onAuthStateChange((_event, session) => {
+    if (_event === "PASSWORD_RECOVERY") {
+      authRecovery = {
+        kind: "recovery",
+        verified: true,
+        channel: "email",
+        contact: session?.user?.email || "",
+      };
+      location.hash = "#reset-password";
+    }
     setTimeout(async () => {
       await loadListingDashboard(session);
+      await loadPlatform();
       await refreshNotifications();
       refreshListingView();
     }, 0);
@@ -131,6 +147,11 @@ async function startListingCloud() {
     await loadPublicListings();
   } catch {
     listingCloudError = "تعذر تحميل الإعلانات المنشورة حالياً.";
+  }
+  try {
+    await loadCloudProjects();
+  } catch {
+    platformState.error = "تعذر تحميل معرض الأعمال. تأكد من ملف منصة v9.";
   }
   refreshListingView();
 }
@@ -155,11 +176,11 @@ function listingDashboard() {
       <p>${row.listing_id ? "طلب تعديل" : "إعلان جديد"} • ${statuses[row.status]}</p>
       <p>${esc(item.city)} • ${esc(item.district)} • ${shortPrice(item.price, item.type)}</p>
       <details><summary>عرض تفاصيل الطلب</summary>
-        <p>${esc(item.description)}</p><p>${esc(item.phone)}</p>
+        <p>${esc(item.description)}</p>${row.review_note ? `<p class="note">ملاحظة المراجعة: ${esc(row.review_note)}</p>` : ""}<p>${esc(item.phone)}</p>
         <p>${localNumber(item.area)} م² • ${item.rooms} غرف • ${item.baths} حمامات • ${item.floors} طوابق</p>
         <p>${item.furnished ? "مفروش" : "غير مفروش"}</p>
         <a href="https://www.openstreetmap.org/?mlat=${item.lat}&mlon=${item.lon}#map=16/${item.lat}/${item.lon}" target="_blank" rel="noopener">معاينة الموقع</a>
-        <div class="upload-preview">${item.photos.map((src) => `<div class="upload-item">${photo(src, item.title)}</div>`).join("")}</div>
+        <div class="upload-preview">${(item.photos || []).map((src) => `<div class="upload-item">${photo(src, item.title)}</div>`).join("")}</div>
       </details>
       ${row.published_id ? `<a class="text-link" href="#property/${esc(row.published_id)}">الإعلان المنشور</a>` : ""}
       ${
@@ -199,9 +220,32 @@ async function submitListingForReview(existing, draft) {
   if (new TextEncoder().encode(JSON.stringify(proposal)).length > 4800000) {
     throw new Error("حجم الصور كبير. جرّب عدد صور أقل.");
   }
-  if (proposal.photos.some((src) => !src.startsWith("data:image/"))) {
-    throw new Error("أضف صور العقار الأصلية حتى ترسله للمراجعة.");
-  }
+  if (!platformReady()) throw new Error("الحساب يحتاج تأكيد وموافقة الأدمن.");
+  const hasNewImages = proposal.photos.every((src) =>
+    src.startsWith("data:image/"),
+  );
+  if (hasNewImages) proposal.mediaPaths = await uploadMedia(proposal.photos);
+  else if (existing?.mediaPaths?.length) {
+    if (existing.photoError)
+      throw new Error(
+        "تعذر تحميل الصور الحالية. حدّث الصفحة قبل تعديل الإعلان.",
+      );
+    proposal.mediaPaths = existing.mediaPaths.filter((path, index) =>
+      proposal.photos.includes(existing.photos[index]),
+    );
+    // Legacy validator receives compressed fallback data; published JSON uses Storage paths.
+    proposal.photos = await Promise.all(
+      proposal.photos.map(async (url) => {
+        const blob = await (await fetch(url)).blob();
+        return await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = reject;
+          reader.readAsDataURL(blob);
+        });
+      }),
+    );
+  } else throw new Error("أضف صور العقار الأصلية لإرسال الطلب.");
   await cloudResult(
     listingCloud.rpc("dar_submit_listing", {
       listing: existing?.cloudRevision ? existing.id : null,
@@ -226,12 +270,17 @@ document.addEventListener("click", async (event) => {
   try {
     if (button.dataset.listingReview) {
       const approve = button.dataset.approve === "yes";
-      await cloudResult(
-        listingCloud.rpc("dar_review_listing", {
-          request_id: button.dataset.listingReview,
-          approve,
-        }),
-      );
+      let reason = "";
+      if (!approve) {
+        reason = prompt("سبب رفض الإعلان أو التعديل:") || "";
+        if (reason.trim().length < 3)
+          throw new Error("اكتب سبب الرفض بثلاثة أحرف على الأقل.");
+      }
+      await platformCall("admin_listing_review", {
+        id: button.dataset.listingReview,
+        approve,
+        reason,
+      });
       await refreshListingDashboard(listingDashboardPage);
       await refreshNotifications();
       try {
@@ -241,6 +290,7 @@ document.addEventListener("click", async (event) => {
       }
       toast(approve ? "تمت الموافقة والنشر." : "تم رفض الطلب.");
     } else if (button.id === "listing-logout") {
+      await removeDevicePush().catch(() => {});
       await cloudResult(listingCloud.auth.signOut({ scope: "local" }));
       await loadListingDashboard(null);
     } else {
