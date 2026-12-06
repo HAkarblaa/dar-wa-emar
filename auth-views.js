@@ -84,7 +84,7 @@ function authPendingView() {
   return authShell(
     "متابعة تفعيل الحساب",
     "يراجع الأدمن بياناتك ويقرر تفعيل الحساب. رسائل التأكيد مؤجلة حالياً.",
-    `<div class="auth-pending"><span>◷</span><h2>${profile ? accountStatusLabel(profile.status) : "بانتظار مراجعة الأدمن"}</h2><p>${esc(profile?.review_note || "تقدر تتصفح كضيف لحد اكتمال تفعيل حسابك.")}</p></div><p class="note">${profile?.verified ? "وسيلة الاتصال مؤكدة سابقاً." : "البريد والرقم بيانات تواصل غير متحققة حالياً؛ لا تحتاج رمزاً للتفعيل بموافقة الأدمن."}</p><button id="platform-refresh" class="secondary">تحديث حالة حسابي</button><a class="button" href="#account">حسابي</a><a class="button secondary" href="#home">تصفح العقارات</a>`,
+    `<div class="auth-pending"><span>◷</span><h2>${profile ? accountStatusLabel(profile.status) : "جارٍ تحميل حالة الحساب"}</h2><p>${esc(profile?.review_note || "تقدر تتصفح كضيف لحد اكتمال تفعيل حسابك.")}</p></div><p class="note">${profile?.verified ? "وسيلة الاتصال مؤكدة سابقاً." : "البريد والرقم بيانات تواصل غير متحققة حالياً؛ لا تحتاج رمزاً للتفعيل بموافقة الأدمن."}</p>${platformState.error ? `<p class="note" role="status">${esc(platformState.error)}</p>` : ""}<button id="platform-refresh" class="secondary">تحديث حالة حسابي</button><a class="button" href="#account">حسابي</a><a class="button secondary" href="#home">تصفح العقارات</a>`,
   );
 }
 function authNormalizePhone(value) {
@@ -224,6 +224,37 @@ async function resendAuthCode() {
     toast("تعذر الإرسال. تحقق من المزوّد أو جرّب لاحقاً.");
   }
 }
+async function authWait(task, message, timeoutMs = 20000) {
+  let timer;
+  try {
+    return await Promise.race([
+      Promise.resolve(task),
+      new Promise((_, reject) => { timer = setTimeout(() => reject(new Error(message)), timeoutMs); }),
+    ]);
+  } finally { clearTimeout(timer); }
+}
+function authAfterSession(session, returnRoute = null) {
+  // Establish account identity immediately; optional dashboard loads do not block navigation.
+  listingUser = session?.user ?? null;
+  listingAdmin = false;
+  ownListingIds = [];
+  listingRequests = [];
+  listingRefresh++;
+  resetNotificationIdentity(listingUser?.id);
+  resetPlatformIdentity(listingUser?.id);
+  void (async () => {
+    try {
+      await authWait(Promise.all([loadListingDashboard(session), loadPlatform()]),
+        "تأخر تحميل حالة الحساب. اضغط تحديث الحالة.", 20000);
+    } catch {
+      if (listingUser?.id !== session?.user?.id) return;
+      platformState.error = "تم تسجيل الدخول، لكن تحميل البيانات تأخر. حدّث حالة حسابك.";
+    }
+    if (listingUser?.id !== session?.user?.id) return;
+    if (returnRoute && platformReady() && location.hash === "#account-pending") location.hash = returnRoute;
+    else { refreshPlatformView(); refreshListingView(); }
+  })();
+}
 document.addEventListener("submit", async (event) => {
   const form = event.target;
   if (!form.classList.contains("auth-form")) return;
@@ -241,36 +272,34 @@ document.addEventListener("submit", async (event) => {
     status.textContent = "كلمتَي المرور غير متطابقتين.";
     return;
   }
+  const idleLabel = button.textContent;
   button.disabled = true;
+  button.textContent = "جارٍ إكمال الطلب…";
+  status.textContent = form.id === "auth-signup-form" ? "جارٍ إنشاء الحساب؛ قد يستغرق عدة ثوانٍ." : "جارٍ التحقق من بيانات الدخول…";
   try {
     if (form.id === "auth-login-form") {
       const identifier = value("identifier");
       let session;
       if (identifier.includes("@"))
-        ({ session } = await cloudResult(
+        ({ session } = await authWait(cloudResult(
           listingCloud.auth.signInWithPassword({
             email: identifier,
             password: fields.get("password"),
           }),
-        ));
+        ), "تأخر رد الدخول بالبريد. تحقق من الاتصال ثم أعد المحاولة."));
       else {
-        const data = await cloudResult(
-          listingCloud.functions.invoke("account-login", {
-            body: {
-              identifier:
-                authNormalizePhone(identifier) || identifier.toLowerCase(),
-              password: fields.get("password"),
-            },
-          }),
-        );
-        ({ session } = await cloudResult(listingCloud.auth.setSession(data)));
+        const data = await invokeAccountAuth({
+          identifier: authNormalizePhone(identifier) || identifier.toLowerCase(),
+          password: fields.get("password"),
+        });
+        status.textContent = "تم قبول بيانات الدخول؛ جارٍ فتح الجلسة…";
+        ({ session } = await authWait(cloudResult(listingCloud.auth.setSession(data)),
+          "تم قبول الدخول لكن فتح الجلسة تأخر. حدّث الصفحة وسجل الدخول مرة ثانية."));
       }
-      await loadListingDashboard(session);
-      await loadPlatform();
+      if (!session?.user) throw new Error("لم تفتح جلسة الدخول. أعد المحاولة.");
+      authAfterSession(session, returnAfterListingLogin);
       form.reset();
-      location.hash = platformReady()
-        ? returnAfterListingLogin
-        : "#account-pending";
+      location.hash = "#account-pending";
       returnAfterListingLogin = "#manage";
     } else if (form.id === "auth-signup-form") {
       const phone = authNormalizePhone(value("phone"));
@@ -285,20 +314,29 @@ document.addEventListener("submit", async (event) => {
         address: value("address"),
         ...authLocation,
       };
-      const result = await cloudResult(
-        listingCloud.functions.invoke("account-login", {
-          body: { action: "register", profile: data, password: fields.get("password") },
-        }),
-      );
+      const result = await invokeAccountAuth({
+        action: "register", profile: data, password: fields.get("password"),
+      });
       if (result?.error) throw new Error(result.error);
       authRecovery = null;
-      form.reset();
+      status.textContent = "تم إنشاء الحساب بنجاح؛ جارٍ فتح الجلسة…";
       if (result.access_token && result.refresh_token) {
-        const { session } = await cloudResult(listingCloud.auth.setSession(result));
-        await loadListingDashboard(session);
-        await loadPlatform();
+        let session;
+        try {
+          ({ session } = await authWait(cloudResult(listingCloud.auth.setSession(result)),
+            "تم إنشاء الحساب، لكن فتح الجلسة تأخر. سجل الدخول بالمعرّف أو الرقم؛ لا تنشئ حساباً آخر."));
+          if (!session?.user) throw new Error("تعذر فتح الجلسة.");
+        } catch {
+          form.reset();
+          toast("تم إنشاء الحساب. سجل الدخول بالمعرّف أو الرقم لمتابعة موافقة الأدمن.");
+          location.hash = "#listing-login";
+          return;
+        }
+        authAfterSession(session);
+        form.reset();
         location.hash = "#account-pending";
       } else {
+        form.reset();
         toast("تم إنشاء الحساب. سجل دخولك بالمعرّف أو الرقم لمتابعة موافقة الأدمن.");
         location.hash = "#listing-login";
       }
@@ -378,5 +416,6 @@ document.addEventListener("submit", async (event) => {
       (error.message || "تأكد من إعدادات الخدمة وبياناتك.");
   } finally {
     button.disabled = false;
+    button.textContent = idleLabel;
   }
 });

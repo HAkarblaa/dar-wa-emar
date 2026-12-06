@@ -1,8 +1,10 @@
 "use strict";
 
+const LISTING_SUPABASE_URL = "https://rxttoxniynhrpgmpwzrg.supabase.co";
+const LISTING_PUBLIC_KEY = "sb_publishable_3P4_ENEXokPb6mkA8CPL6A_8fQY1hgf";
 const listingCloud = globalThis.supabase?.createClient(
-  "https://rxttoxniynhrpgmpwzrg.supabase.co",
-  "sb_publishable_3P4_ENEXokPb6mkA8CPL6A_8fQY1hgf",
+  LISTING_SUPABASE_URL,
+  LISTING_PUBLIC_KEY,
 );
 let publicListings = [];
 let listingUser = null;
@@ -30,6 +32,50 @@ async function cloudResult(query) {
   const { data, error } = await query;
   if (error) throw error;
   return data;
+}
+
+// Pre-login endpoint: public apikey, Origin validation and server rate limits.
+// Never send a publishable key as a Bearer JWT or log credentials.
+async function invokeAccountAuth(body, timeoutMs = 35000) {
+  const controller = new AbortController();
+  let timedOut = false;
+  const timer = setTimeout(() => { timedOut = true; controller.abort(); }, timeoutMs);
+  try {
+    const response = await fetch(LISTING_SUPABASE_URL + "/functions/v1/account-login", {
+      method: "POST", credentials: "omit", cache: "no-store", signal: controller.signal,
+      headers: { apikey: LISTING_PUBLIC_KEY, "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    let data;
+    try { data = await response.json(); }
+    catch { throw new Error("خدمة الحساب لم ترجع نتيجة مفهومة. راجع سجلات دالة account-login."); }
+    if (!response.ok) {
+      const messages = {
+        401: "دالة الحساب ترفض الطلب. تأكد من تعطيل Verify JWT لدالة account-login فقط.",
+        403: "عنوان الموقع غير مسموح. تحقق من APP_ORIGIN في أسرار سوبابيس.",
+        429: "محاولات كثيرة. انتظر 15 دقيقة ثم جرّب مرة ثانية.",
+      };
+      if (messages[response.status]) throw new Error(messages[response.status]);
+      if (response.status === 503) throw new Error(data?.error === "Install deferred-accounts-v10.sql first"
+        ? "إعداد الحسابات ناقص. شغّل deferred-accounts-v10.sql في مشروع العقارات."
+        : "خدمة الحساب غير جاهزة. راجع أسرار الدالة وسجلات account-login.");
+      if (body.action === "register" && response.status === 400)
+        throw new Error("تعذر إنشاء الحساب. راجع البيانات؛ قد يكون المعرّف أو الرقم مستخدماً. جرّب تسجيل الدخول إذا سبق أن سجلت.");
+      if (response.status === 400) throw new Error("المعرّف أو الرقم أو كلمة المرور غير صحيحة.");
+      throw new Error("تعذر تشغيل خدمة الحساب (" + response.status + "). راجع سجلات account-login.");
+    }
+    if (!data || data.error || !(data.registered === true || (typeof data.access_token === "string" && typeof data.refresh_token === "string")))
+      throw new Error("استجابة خدمة الحساب غير مكتملة. تأكد من نشر آخر كود account-login.");
+    return data;
+  } catch (error) {
+    if (timedOut || error.name === "AbortError")
+      throw new Error(body.action === "register"
+        ? "تأخر رد التسجيل. ممكن الحساب انحفظ؛ جرّب تسجيل الدخول بالمعرّف قبل إعادة الإنشاء. إذا استمر، افحص سجلات account-login."
+        : "تأخر رد الدخول. تحقق من الاتصال ثم جرّب مرة ثانية.");
+    if (error instanceof TypeError)
+      throw new Error("تعذر الاتصال بخدمة الحساب. تحقق من الإنترنت ونشر account-login وإعداد APP_ORIGIN.");
+    throw error;
+  } finally { clearTimeout(timer); }
 }
 
 async function loadPublicListings() {
