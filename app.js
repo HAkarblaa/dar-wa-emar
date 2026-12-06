@@ -109,11 +109,7 @@ const defaults = () => ({
       phone: "",
       description:
         "بيت حديث بتصميم عصري، صالة استقبال ومطبخ واسع، غرف نوم مريحة وواجهة حجرية. بيانات وصور توضيحية يمكنك استبدالها بعقاراتك من إدارة المحتوى.",
-      photos: [
-        "house-second.jpg",
-        "house-main.jpg",
-        "rent-interior.jpg",
-      ],
+      photos: ["house-second.jpg", "house-main.jpg", "rent-interior.jpg"],
       demo: true,
     },
     {
@@ -133,11 +129,7 @@ const defaults = () => ({
       phone: "",
       description:
         "بيت حديث بتصميم عصري، صالة استقبال ومطبخ واسع، غرف نوم مريحة وواجهة حجرية. بيانات وصور توضيحية يمكنك استبدالها بعقاراتك من إدارة المحتوى.",
-      photos: [
-        "rent-house.jpg",
-        "rent-interior.jpg",
-        "house-main.jpg",
-      ],
+      photos: ["rent-house.jpg", "rent-interior.jpg", "house-main.jpg"],
       demo: true,
     },
     {
@@ -177,11 +169,7 @@ const defaults = () => ({
       phone: "",
       description:
         "بيت حديث بتصميم عصري، صالة استقبال ومطبخ واسع، غرف نوم مريحة وواجهة حجرية. بيانات وصور توضيحية يمكنك استبدالها بعقاراتك من إدارة المحتوى.",
-      photos: [
-        "facade.jpg",
-        "house-main.jpg",
-        "rent-interior.jpg",
-      ],
+      photos: ["facade.jpg", "house-main.jpg", "rent-interior.jpg"],
       demo: true,
     },
   ],
@@ -213,11 +201,7 @@ const defaults = () => ({
       duration: 3,
       description:
         "نموذج لعرض أعمال تشطيب الواجهات والإكساء بالحجر مع الإنارة الخارجية.",
-      photos: [
-        "facade.jpg",
-        "house-main.jpg",
-        "rent-interior.jpg",
-      ],
+      photos: ["facade.jpg", "house-main.jpg", "rent-interior.jpg"],
       before: "",
       demo: true,
     },
@@ -229,11 +213,7 @@ const defaults = () => ({
       area: 180,
       duration: 2,
       description: "نموذج لعرض أعمال الترميم والديكور الداخلي وتحديث البيت.",
-      photos: [
-        "project-interior.jpg",
-        "rent-interior.jpg",
-        "house-main.jpg",
-      ],
+      photos: ["project-interior.jpg", "rent-interior.jpg", "house-main.jpg"],
       before: "",
       demo: true,
     },
@@ -380,7 +360,8 @@ function listingForm(id) {
   if (!listingUser) return listingLoginRequired();
   const p = allListings().find((p) => p.id === id);
   if (id && !p) return empty("العقار غير موجود");
-  if (p && !canProposeEdit(p)) return empty("طلب التعديل متاح لصاحب الإعلان أو الأدمن");
+  if (p && !canProposeEdit(p))
+    return empty("طلب التعديل متاح لصاحب الإعلان أو الأدمن");
   if (!listingCloud || listingCloudError) {
     return empty(listingCloudError || "خدمة الإعلانات غير متاحة");
   }
@@ -434,7 +415,7 @@ function updateMap() {
 function render() {
   disposeMaps();
   const [path, id] = location.hash.slice(1).split("?")[0].split("/");
-  const route = path || "home";
+  const route = path || (listingUser ? "home" : "listing-login");
   const routes = {
     home,
     sale: () => listings("sale"),
@@ -456,6 +437,11 @@ function render() {
           .join("") || empty("اضغط القلب على العقار حتى ينضاف هنا")
       }</div>`,
     "listing-login": listingLogin,
+    signup: authSignupView,
+    "forgot-password": authForgotView,
+    "verify-code": authVerifyView,
+    "reset-password": authResetView,
+    "account-pending": authPendingView,
     manage: () =>
       `${head("إعلاناتي وإدارة المحتوى")}${listingCloudError ? `<p class="note">${listingCloudError}</p>` : ""}${listingDashboard()}<div class="actions"><a class="button" href="#add">${icon("plus")} أضف عقار</a><a class="button secondary" href="#add-project">${icon("crane")} أضف مشروع</a></div><div class="property-list"><h2>إعلانات هذا الجهاز</h2>${state.listings.map((p) => listingCard(p, true)).join("") || empty("ماكو عقارات محفوظة على هذا الجهاز")}</div><h2 class="section-title">أعمال البناء</h2><div class="project-list">${state.projects.map((p) => projectCard(p, true)).join("") || empty("ماكو مشاريع")}</div>`,
     "add-project": () => projectForm(),
@@ -486,9 +472,14 @@ function render() {
           route,
         )
       ? "projects"
-      : ["account", "settings", "favorites", "manage", "requests", "listing-login"].includes(
-            route,
-          )
+      : [
+            "account",
+            "settings",
+            "favorites",
+            "manage",
+            "requests",
+            "listing-login",
+          ].includes(route)
         ? "account"
         : "home";
   document
@@ -502,6 +493,7 @@ function render() {
     form.onchange = () => filterListings(route);
     form.onsubmit = (e) => e.preventDefault();
   }
+  if (route === "signup") mountSignupMap();
   if (route === "map") mountSearchMap();
   if (route === "property") {
     const p = allListings().find((p) => p.id === id);
