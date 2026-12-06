@@ -1,4 +1,4 @@
-const CACHE = "dar-wa-emar-static-v10-1";
+const CACHE = "dar-wa-emar-static-v10-2";
 const FILES = [
   "./",
   "./index.html",

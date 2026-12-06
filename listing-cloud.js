@@ -78,6 +78,18 @@ async function invokeAccountAuth(body, timeoutMs = 35000) {
   } finally { clearTimeout(timer); }
 }
 
+async function listingRead(task, timeoutMs = 15000) {
+  let timer;
+  try {
+    return await Promise.race([Promise.resolve(task), new Promise((_, reject) => {
+      timer = setTimeout(() => reject(new Error("تأخر الاتصال؛ أعد تحميل البيانات.")), timeoutMs);
+    })]);
+  } finally { clearTimeout(timer); }
+}
+function listingErrorDetail(error) {
+  return [error?.code, error?.message || "تحقق من الاتصال والإعدادات"].filter(Boolean).join(": ").slice(0, 350);
+}
+
 async function loadPublicListings() {
   const listings = [];
   for (let offset = 0; ; offset += listingPageSize) {
@@ -120,31 +132,32 @@ async function loadListingDashboard(session, page = 0) {
   listingHasNextPage = false;
   if (!user) return;
 
-  try {
-    const offset = page * listingPageSize;
-    const [admin, ids, requests] = await Promise.all([
-      cloudResult(listingCloud.rpc("dar_is_admin")),
-      cloudResult(listingCloud.rpc("dar_my_listing_ids")),
-      cloudResult(
-        listingCloud
-          .from("dar_listing_requests")
-          .select(
-            "id,listing_id,details,status,created_at,published_id,review_note",
-          )
-          .order("created_at", { ascending: false })
-          .order("id")
-          .range(offset, offset + listingPageSize),
-      ),
-    ]);
-    if (request !== listingRefresh) return;
-    listingAdmin = admin;
-    ownListingIds = ids;
-    listingRequests = requests.slice(0, listingPageSize);
-    listingHasNextPage = requests.length > listingPageSize;
-  } catch {
-    if (request === listingRefresh)
-      listingDashboardError = "تعذر تحميل بيانات الإعلانات. حاول مرة ثانية.";
-  }
+  const offset = page * listingPageSize;
+  const errors = [];
+  const current = () => request === listingRefresh && listingUser?.id === user.id;
+  await Promise.all([
+    listingRead(cloudResult(listingCloud.rpc("dar_is_admin"))).then(admin => {
+      if (current()) listingAdmin = admin === true;
+    }).catch(error => {
+      if (current() && platformState.identity === user.id && platformState.profile?.id === user.id)
+        listingAdmin = platformState.profile.admin === true;
+      errors.push("صلاحية الإدارة: " + listingErrorDetail(error));
+    }),
+    listingRead(cloudResult(listingCloud.rpc("dar_my_listing_ids"))).then(ids => {
+      if (current()) ownListingIds = Array.isArray(ids) ? ids : [];
+    }).catch(error => { errors.push("قائمة إعلاناتي: " + listingErrorDetail(error)); }),
+    listingRead(cloudResult(listingCloud.from("dar_listing_requests")
+      .select("id,listing_id,details,status,created_at,published_id,review_note")
+      .order("created_at", { ascending: false }).order("id")
+      .range(offset, offset + listingPageSize))).then(requests => {
+        if (!current()) return;
+        listingRequests = requests.slice(0, listingPageSize);
+        listingHasNextPage = requests.length > listingPageSize;
+      }).catch(error => { errors.push("طلبات الإعلانات: " + listingErrorDetail(error)); }),
+  ]);
+  if (current()) listingDashboardError = errors.length
+    ? "تعذر تحميل جزء من بيانات الإعلانات. " + errors.join(" • ") : "";
+
 }
 
 async function refreshListingDashboard(page = 0) {
@@ -245,7 +258,7 @@ function listingDashboard() {
     <p>${esc(platformState.profile?.username || "حسابي")}</p>
     <div class="wizard-actions"><button class="secondary" data-listing-page="0">تحديث الطلبات</button>
       <button class="secondary" id="listing-logout">خروج</button></div></div>
-    ${listingDashboardError ? `<p class="note">${listingDashboardError}</p>` : rows.join("") || empty("ماكو طلبات إعلانات بعد")}
+    ${listingDashboardError ? `<p class="note">${esc(listingDashboardError)}</p>` : rows.join("") || empty("ماكو طلبات إعلانات بعد")}
     <div class="wizard-actions">
       ${listingDashboardPage > 0 ? `<button class="secondary" data-listing-page="${listingDashboardPage - 1}">السابق</button>` : ""}
       ${listingHasNextPage ? `<button class="secondary" data-listing-page="${listingDashboardPage + 1}">التالي</button>` : ""}
