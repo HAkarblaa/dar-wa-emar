@@ -1,6 +1,6 @@
 /* Live Supabase authentication; sending requires configured providers. */
 const authPreviewNotice =
-  "التحقق يحتاج تفعيل مزوّد البريد أو الهاتف في إعدادات المشروع.";
+  "رسائل البريد والهاتف والاسترجاع مؤجلة حالياً؛ تفعيل الحساب بموافقة الأدمن.";
 let authLocation = null;
 let authRecovery = null;
 let authRegistrationName = "";
@@ -41,30 +41,27 @@ function authLoginView() {
   return authShell(
     "هلا بيك من جديد",
     "سجّل دخولك وتابع إعلاناتك وطلباتك.",
-    `<form id="auth-login-form" class="auth-form">${authField("identifier", "اسم المستخدم أو رقم الهاتف أو البريد", "text", 'required autocomplete="username" dir="auto"')}${authPassword("password", "كلمة المرور")}<a class="auth-forgot" href="#forgot-password">هل نسيت كلمة المرور؟</a>${authStatus()}<button type="submit">تسجيل الدخول</button><p class="auth-help">البريد أو الرقم أو المعرّف. نشر العقارات والطلبات يحتاج حساباً مؤكداً وموافقة الأدمن.</p></form><p class="auth-switch">ما عندك حساب؟ <a href="#signup">إنشاء حساب جديد</a></p><div class="auth-divider"><span>أو</span></div><a class="button secondary auth-guest" href="#home">دخول كضيف</a><p class="auth-help">الضيف يگدر يتصفح العقارات والخريطة وأعمالنا. نشر الإعلان يحتاج تسجيل الدخول.</p>`,
+    `<form id="auth-login-form" class="auth-form">${authField("identifier", "اسم المستخدم أو رقم الهاتف أو البريد", "text", 'required autocomplete="username" dir="auto"')}${authPassword("password", "كلمة المرور")}<a class="auth-forgot" href="#forgot-password">هل نسيت كلمة المرور؟</a>${authStatus()}<button type="submit">تسجيل الدخول</button><p class="auth-help">الحساب الجديد يدخل بالمعرّف أو الرقم؛ البريد للحسابات السابقة. النشر والطلبات بعد موافقة الأدمن. رسائل التأكيد مؤجلة.</p></form><p class="auth-switch">ما عندك حساب؟ <a href="#signup">إنشاء حساب جديد</a></p><div class="auth-divider"><span>أو</span></div><a class="button secondary auth-guest" href="#home">دخول كضيف</a><p class="auth-help">الضيف يگدر يتصفح العقارات والخريطة وأعمالنا. نشر الإعلان يحتاج تسجيل الدخول.</p>`,
   );
 }
 function authSignupView() {
   authLocation = null;
   return authShell(
     "إنشاء حساب جديد",
-    "سجّل بياناتك، وبعد التحقق يراجع الأدمن طلبك.",
-    `<ol class="auth-steps"><li class="active">1 البيانات</li><li>2 التحقق</li><li>3 موافقة الأدمن</li></ol><form id="auth-signup-form" class="auth-form"><div class="auth-grid">${authField("fullName", "الاسم الكامل", "text", 'required minlength="3" maxlength="100" autocomplete="name"')}${authField("username", "المعرّف", "text", 'required pattern="[A-Za-z0-9_.]{3,30}" title="من 3 إلى 30 حرف إنكليزي أو رقم أو _ أو نقطة" autocomplete="username" dir="ltr"')}${authField("phone", "رقم الهاتف / واتساب", "tel", 'required autocomplete="tel" placeholder="07700000000" dir="ltr"')}${authField("email", "البريد الإلكتروني (اختياري)", "email", 'autocomplete="email" dir="ltr"')}</div><label class="auth-field" for="auth-governorate"><span>المحافظة</span><select id="auth-governorate" name="governorate" required><option value="">اختار المحافظة</option>${Object.keys(
+    "سجّل بياناتك وكلمة المرور، وبعدها يراجع الأدمن طلبك. ما تحتاج رمز تأكيد حالياً.",
+    `<ol class="auth-steps"><li class="active">1 البيانات</li><li>2 موافقة الأدمن</li></ol><form id="auth-signup-form" class="auth-form"><div class="auth-grid">${authField("fullName", "الاسم الكامل", "text", 'required minlength="3" maxlength="100" autocomplete="name"')}${authField("username", "المعرّف", "text", 'required pattern="[A-Za-z0-9_.]{3,30}" title="من 3 إلى 30 حرف إنكليزي أو رقم أو _ أو نقطة" autocomplete="username" dir="ltr"')}${authField("phone", "رقم الهاتف (للتواصل، بدون تحقق حالياً)", "tel", 'required autocomplete="tel" placeholder="07700000000" dir="ltr"')}${authField("email", "البريد الإلكتروني (اختياري، للتواصل فقط)", "email", 'autocomplete="email" dir="ltr"')}</div><label class="auth-field" for="auth-governorate"><span>المحافظة</span><select id="auth-governorate" name="governorate" required><option value="">اختار المحافظة</option>${Object.keys(
       authGovernorates,
     )
       .map((c) => `<option>${c}</option>`)
       .join(
         "",
-      )}</select></label>${authField("address", "المنطقة والعنوان بالتفصيل", "text", 'required minlength="5" maxlength="300" autocomplete="street-address" placeholder="الحي، الشارع، أقرب نقطة دالة"')}<div class="auth-map-heading"><strong>حدد موقعك على الخريطة</strong><button type="button" class="secondary" id="auth-locate">موقعي الحالي</button></div><p class="auth-help">اختار المحافظة، وبعدها اضغط على موقعك. تكدر تسحب العلامة للتعديل.</p>${mapBox("signup-map")}<p id="auth-coordinates" class="auth-help" aria-live="polite">لم يتم تحديد موقع بعد</p><div class="auth-grid">${authPassword("password", "كلمة المرور", true)}${authPassword("confirm", "تأكيد كلمة المرور", true)}</div><meter id="auth-strength" min="0" max="4" value="0" aria-label="قوة كلمة المرور"></meter><p id="auth-strength-label" class="auth-help">استخدم 8 أحرف على الأقل، والأفضل تخلط أحرف وأرقام ورموز.</p>${authStatus()}<button type="submit">إنشاء الحساب وإرسال التأكيد</button></form><p class="auth-switch">عندك حساب؟ <a href="#listing-login">تسجيل الدخول</a></p>`,
+      )}</select></label>${authField("address", "المنطقة والعنوان بالتفصيل", "text", 'required minlength="5" maxlength="300" autocomplete="street-address" placeholder="الحي، الشارع، أقرب نقطة دالة"')}<div class="auth-map-heading"><strong>حدد موقعك على الخريطة</strong><button type="button" class="secondary" id="auth-locate">موقعي الحالي</button></div><p class="auth-help">اختار المحافظة، وبعدها اضغط على موقعك. تكدر تسحب العلامة للتعديل.</p>${mapBox("signup-map")}<p id="auth-coordinates" class="auth-help" aria-live="polite">لم يتم تحديد موقع بعد</p><div class="auth-grid">${authPassword("password", "كلمة المرور", true)}${authPassword("confirm", "تأكيد كلمة المرور", true)}</div><meter id="auth-strength" min="0" max="4" value="0" aria-label="قوة كلمة المرور"></meter><p id="auth-strength-label" class="auth-help">استخدم 8 أحرف على الأقل، والأفضل تخلط أحرف وأرقام ورموز.</p>${authStatus()}<button type="submit">إنشاء الحساب وطلب موافقة الأدمن</button></form><p class="auth-switch">عندك حساب؟ <a href="#listing-login">تسجيل الدخول</a></p>`,
     false,
   );
 }
 function authForgotView() {
-  return authShell(
-    "نسيت كلمة المرور؟",
-    "اختار وسيلة تحقق مرتبطة بحسابك.",
-    `<form id="auth-forgot-form" class="auth-form">${authField("contact", "البريد الإلكتروني أو رقم الهاتف", "text", 'required autocomplete="username" dir="auto"')}<fieldset class="auth-methods"><legend>طريقة الاستلام</legend><label><input type="radio" name="channel" value="email" checked> البريد الإلكتروني</label><label><input type="radio" name="channel" value="whatsapp"> واتساب</label></fieldset><p class="auth-help">الرقم لازم يكون مؤكداً بحسابك حتى تستخدمه للاسترجاع. إرسال واتساب يحتاج تفعيل مزوّده.</p>${authStatus()}<button type="submit">إرسال رمز الاسترجاع</button></form><a class="auth-back" href="#listing-login">الرجوع للدخول</a>`,
-  );
+  return authShell("نسيت كلمة المرور؟", "استرجاع كلمة المرور بالرسائل مؤجّل حالياً.",
+    '<p class="note">تواصل مع إدارة دار وعمار لمراجعة حالتك. لا توجد حالياً خدمة إرسال رمز بالبريد أو واتساب، ولا يمكن تغيير كلمة المرور بدون تحقق آمن.</p><a class="button secondary" href="#listing-login">الرجوع لتسجيل الدخول</a>');
 }
 function authVerifyView() {
   if (!authRecovery) return authForgotView();
@@ -86,8 +83,8 @@ function authPendingView() {
   const profile = platformState.profile;
   return authShell(
     "متابعة تفعيل الحساب",
-    "بعد تأكيد وسيلة الاتصال يراجع الأدمن بياناتك.",
-    `<div class="auth-pending"><span>◷</span><h2>${profile ? accountStatusLabel(profile.status) : "بانتظار التأكيد والمراجعة"}</h2><p>${esc(profile?.review_note || "تقدر تتصفح كضيف لحد اكتمال تفعيل حسابك.")}</p></div><p class="note">${profile?.verified ? "تم تأكيد وسيلة الاتصال." : "أكد البريد أو الرقم من الرسالة المرسلة أولاً."}</p><button id="platform-refresh" class="secondary">تحديث حالة حسابي</button><a class="button" href="#account">حسابي</a><a class="button secondary" href="#home">تصفح العقارات</a>`,
+    "يراجع الأدمن بياناتك ويقرر تفعيل الحساب. رسائل التأكيد مؤجلة حالياً.",
+    `<div class="auth-pending"><span>◷</span><h2>${profile ? accountStatusLabel(profile.status) : "بانتظار مراجعة الأدمن"}</h2><p>${esc(profile?.review_note || "تقدر تتصفح كضيف لحد اكتمال تفعيل حسابك.")}</p></div><p class="note">${profile?.verified ? "وسيلة الاتصال مؤكدة سابقاً." : "البريد والرقم بيانات تواصل غير متحققة حالياً؛ لا تحتاج رمزاً للتفعيل بموافقة الأدمن."}</p><button id="platform-refresh" class="secondary">تحديث حالة حسابي</button><a class="button" href="#account">حسابي</a><a class="button secondary" href="#home">تصفح العقارات</a>`,
   );
 }
 function authNormalizePhone(value) {
@@ -184,6 +181,7 @@ document.addEventListener("input", (event) => {
 });
 let authLastSent = 0;
 async function resendAuthCode() {
+  if (DAR_PLATFORM_CONFIG.deferContactVerification) { toast("إرسال رموز التأكيد مؤجّل حالياً."); return; }
   if (!authRecovery) return;
   if (Date.now() - authLastSent < 60000) {
     toast("انتظر دقيقة قبل إعادة الإرسال.");
@@ -287,34 +285,25 @@ document.addEventListener("submit", async (event) => {
         address: value("address"),
         ...authLocation,
       };
-      const email = value("email");
-      authRecovery = {
-        kind: "signup",
-        channel: email ? "email" : "phone",
-        contact: email || phone,
-        verified: false,
-      };
-      const options = {
-        data,
-        ...(email
-          ? { emailRedirectTo: location.origin + location.pathname }
-          : { channel: DAR_PLATFORM_CONFIG.phoneChannel }),
-      };
-      const { session } = await cloudResult(
-        listingCloud.auth.signUp({
-          ...(email ? { email } : { phone }),
-          password: fields.get("password"),
-          options,
+      const result = await cloudResult(
+        listingCloud.functions.invoke("account-login", {
+          body: { action: "register", profile: data, password: fields.get("password") },
         }),
       );
-      authLastSent = Date.now();
+      if (result?.error) throw new Error(result.error);
+      authRecovery = null;
       form.reset();
-      if (session) {
+      if (result.access_token && result.refresh_token) {
+        const { session } = await cloudResult(listingCloud.auth.setSession(result));
         await loadListingDashboard(session);
         await loadPlatform();
         location.hash = "#account-pending";
-      } else location.hash = "#verify-code";
+      } else {
+        toast("تم إنشاء الحساب. سجل دخولك بالمعرّف أو الرقم لمتابعة موافقة الأدمن.");
+        location.hash = "#listing-login";
+      }
     } else if (form.id === "auth-forgot-form") {
+      if (DAR_PLATFORM_CONFIG.deferContactVerification) throw new Error("استرجاع كلمة المرور بالرسائل مؤجّل حالياً.");
       const email = value("channel") === "email",
         contact = email
           ? value("contact")
@@ -346,6 +335,7 @@ document.addEventListener("submit", async (event) => {
       authLastSent = Date.now();
       location.hash = "#verify-code";
     } else if (form.id === "auth-code-form") {
+      if (DAR_PLATFORM_CONFIG.deferContactVerification) throw new Error("التحقق بالرسائل مؤجّل حالياً.");
       if (!authRecovery) throw new Error("اطلب رمزاً جديداً.");
       const email = authRecovery.channel === "email";
       const { session } = await cloudResult(

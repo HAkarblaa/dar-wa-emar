@@ -196,7 +196,7 @@ function listingDashboard() {
   return `<div class="panel">
     <h2>${listingAdmin ? "مراجعة الإعلانات والتعديلات" : "متابعة إعلاناتي"}</h2>
     ${listingAdmin ? '<a class="button secondary" href="#notifications">إرسال إشعار وإدارة الإشعارات</a>' : ""}
-    <p>${esc(listingUser.email)}</p>
+    <p>${esc(platformState.profile?.username || "حسابي")}</p>
     <div class="wizard-actions"><button class="secondary" data-listing-page="0">تحديث الطلبات</button>
       <button class="secondary" id="listing-logout">خروج</button></div></div>
     ${listingDashboardError ? `<p class="note">${listingDashboardError}</p>` : rows.join("") || empty("ماكو طلبات إعلانات بعد")}
@@ -220,7 +220,7 @@ async function submitListingForReview(existing, draft) {
   if (new TextEncoder().encode(JSON.stringify(proposal)).length > 4800000) {
     throw new Error("حجم الصور كبير. جرّب عدد صور أقل.");
   }
-  if (!platformReady()) throw new Error("الحساب يحتاج تأكيد وموافقة الأدمن.");
+  if (!platformReady()) throw new Error("الحساب يحتاج موافقة الأدمن.");
   const hasNewImages = proposal.photos.every((src) =>
     src.startsWith("data:image/"),
   );

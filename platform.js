@@ -174,7 +174,7 @@ async function toggleFavorite(id) {
     });
     return;
   }
-  if (!platformReady()) throw new Error("الحساب يحتاج تأكيد وموافقة الأدمن.");
+  if (!platformReady()) throw new Error("الحساب يحتاج موافقة الأدمن.");
   await platformCall(
     currentFavorites().includes(id) ? "favorite_remove" : "favorite_add",
     { id },
@@ -182,7 +182,7 @@ async function toggleFavorite(id) {
   await loadPlatform();
 }
 async function saveServiceRequest(request) {
-  if (!platformReady()) throw new Error("سجل بحساب مؤكد ومفعّل لإرسال الطلب.");
+  if (!platformReady()) throw new Error("سجل بحساب مفعّل بموافقة الأدمن لإرسال الطلب.");
   const mediaPaths = request.photos?.length
     ? await uploadMedia(request.photos)
     : [];
@@ -230,7 +230,7 @@ function platformAccountPage() {
   if (!listingUser)
     return `${head("حسابي")}<div class="panel"><p>تصفح كضيف، أو سجّل حتى تتزامن مفضلتك وطلباتك بين أجهزتك.</p><a class="button" href="#listing-login">تسجيل الدخول</a></div>`;
   const p = platformState.profile;
-  return `${head("حسابي ومتابعة الطلبات")}<section class="panel"><h2>${esc(p?.full_name || listingUser.email || "حسابي")}</h2><p>${p ? accountStatusLabel(p.status) : "جارٍ تحميل حالة الحساب"}</p>${p?.review_note ? `<p class="note">${esc(p.review_note)}</p>` : ""}${platformState.error ? `<p class="note">${esc(platformState.error)}</p>` : ""}<p>${p?.verified ? "وسيلة الاتصال مؤكدة" : "أكد البريد أو الرقم قبل المراجعة"}</p><p>المعرّف: ${esc(p?.username || "")} • ${esc(p?.governorate || "")}</p><div class="actions"><button id="platform-refresh" class="secondary">تحديث الحساب</button><button id="listing-logout" class="secondary">خروج</button></div></section><div class="account-shortcuts"><a href="#manage">${icon("home")} إعلاناتي</a><a href="#favorites">${icon("heart")} المفضلة</a><a href="#saved-searches">${icon("search")} بحثي المحفوظ</a><a href="#notifications">${icon("bell")} الإشعارات</a>${listingAdmin ? '<a href="#admin">لوحة الأدمن</a>' : ""}</div><div class="panel"><h3>إشعارات الجهاز</h3><p>فعّلها لهذا الجهاز بعد ربط Firebase.</p><button id="enable-device-push">تفعيل إشعارات الجهاز</button><button class="secondary" id="disable-device-push">إلغاء إشعارات هذا الحساب</button><p id="device-push-status" role="status"></p></div><details class="panel"><summary>تأكيد رقم الهاتف لاسترجاع الحساب بالرقم</summary><form id="link-phone-form" class="form-grid"><label>الرقم<input name="phone" type="tel" value="${esc(p?.phone || "")}" required dir="ltr"></label><p class="note full">تأكيد الرقم الإضافي يحتاج مزوّد SMS. بعد التأكيد تقدر تسترجع الحساب بالرقم.</p><button type="submit">إرسال رمز تأكيد الرقم</button></form></details><h2>طلباتي</h2><div class="requests-list">${platformState.requests.map(requestCard).join("") || empty("ماكو طلبات مرتبطة بحسابك بعد.")}</div><button class="secondary" id="platform-more-requests">تحميل طلبات أقدم</button>`;
+  return `${head("حسابي ومتابعة الطلبات")}<section class="panel"><h2>${esc(p?.full_name || "حسابي")}</h2><p>${p ? accountStatusLabel(p.status) : "جارٍ تحميل حالة الحساب"}</p>${p?.review_note ? `<p class="note">${esc(p.review_note)}</p>` : ""}${platformState.error ? `<p class="note">${esc(platformState.error)}</p>` : ""}<p>${p?.verified ? "وسيلة الاتصال مؤكدة سابقاً" : "التحقق من البريد والرقم مؤجّل؛ تفعيل الحساب بموافقة الأدمن"}</p><p>المعرّف: ${esc(p?.username || "")} • ${esc(p?.governorate || "")}</p><div class="actions"><button id="platform-refresh" class="secondary">تحديث الحساب</button><button id="listing-logout" class="secondary">خروج</button></div></section><div class="account-shortcuts"><a href="#manage">${icon("home")} إعلاناتي</a><a href="#favorites">${icon("heart")} المفضلة</a><a href="#saved-searches">${icon("search")} بحثي المحفوظ</a><a href="#notifications">${icon("bell")} الإشعارات</a>${listingAdmin ? '<a href="#admin">لوحة الأدمن</a>' : ""}</div><div class="panel"><h3>إشعارات الجهاز</h3><p>فعّلها لهذا الجهاز بعد ربط Firebase.</p><button id="enable-device-push">تفعيل إشعارات الجهاز</button><button class="secondary" id="disable-device-push">إلغاء إشعارات هذا الحساب</button><p id="device-push-status" role="status"></p></div><div class="panel"><h3>البريد والهاتف</h3><p>رسائل التأكيد والاسترجاع مؤجلة حالياً. البيانات المسجلة للتواصل ولا تثبت ملكية الرقم أو البريد.</p></div><h2>طلباتي</h2><div class="requests-list">${platformState.requests.map(requestCard).join("") || empty("ماكو طلبات مرتبطة بحسابك بعد.")}</div><button class="secondary" id="platform-more-requests">تحميل طلبات أقدم</button>`;
 }
 function savedSearchesPage() {
   if (!listingUser) return listingLoginRequired();
@@ -311,9 +311,9 @@ function adminRow(tab, r) {
   if (tab === "audit")
     return `<article class="panel"><strong>${esc(r.action)}</strong><p>${esc(r.target_id || "")} • ${esc(r.created_at)}</p><p>${esc(JSON.stringify(r.details))}</p><small>المنفّذ ${esc(r.actor_id || "")}</small></article>`;
   if (tab === "users" && r.id === listingUser.id)
-    return `<article class="panel"><h3>${esc(r.full_name)} • ${esc(r.username)}</h3><p>حساب الأدمن الحالي • ${esc(r.email || r.phone)}</p><small>صلاحيات هذا الحساب تبقى من إعدادات الأدمن الأصلية.</small></article>`;
+    return `<article class="panel"><h3>${esc(r.full_name)} • ${esc(r.username)}</h3><p>حساب الأدمن الحالي • ${esc(r.contact_email || r.phone)}</p><small>صلاحيات هذا الحساب تبقى من إعدادات الأدمن الأصلية.</small></article>`;
   if (tab === "users")
-    return `<article class="panel"><h3>${esc(r.full_name)} • ${esc(r.username)}</h3><p>${esc(r.email || r.phone)} • ${accountStatusLabel(r.status)} • ${r.verified ? "مؤكد" : "غير مؤكد"}</p><p>${esc(r.governorate)} • ${esc(r.address)}</p><p>${esc(r.id)}</p><form class="platform-review-form form-grid" data-kind="account" data-id="${r.id}"><label>الحالة<select name="status"><option value="approved">موافقة وتفعيل</option><option value="rejected">رفض</option><option value="suspended">إيقاف</option></select></label><label>سبب الرفض أو الإيقاف<input name="reason" maxlength="1000"></label><button type="submit">حفظ القرار</button></form></article>`;
+    return `<article class="panel"><h3>${esc(r.full_name)} • ${esc(r.username)}</h3><p>${esc(r.contact_email || r.phone)} • ${accountStatusLabel(r.status)} • ${r.verified ? "وسيلة الاتصال مؤكدة" : "وسيلة الاتصال غير متحققة — راجع البيانات قبل الموافقة"}</p><p>${esc(r.governorate)} • ${esc(r.address)}</p><p>${esc(r.id)}</p><form class="platform-review-form form-grid" data-kind="account" data-id="${r.id}"><label>الحالة<select name="status"><option value="approved">موافقة وتفعيل</option><option value="rejected">رفض</option><option value="suspended">إيقاف</option></select></label><label>سبب الرفض أو الإيقاف<input name="reason" maxlength="1000"></label><button type="submit">حفظ القرار</button></form></article>`;
   if (tab === "reports")
     return `<article class="panel"><h3>بلاغ عن ${esc(r.listing_id)}</h3><p>${esc(r.reason)}</p><p>${esc(r.status)}</p><form class="platform-review-form form-grid" data-kind="report" data-id="${r.id}"><label>القرار<select name="status"><option value="resolved">تمت المعالجة</option><option value="dismissed">إغلاق البلاغ</option></select></label><label>ملاحظات<input name="reason" maxlength="1000"></label><button>حفظ القرار</button></form></article>`;
   return `<article class="panel"><h3>${esc(r.details?.title || "طلب خدمة")}</h3><p>${esc(r.details?.name)} • ${esc(r.details?.phone)} • ${esc(r.status)}</p><p>${esc(r.details?.description || "")} ${esc(r.details?.date || "")} ${esc(r.details?.time || "")}</p>${r.details?.mediaPaths?.length ? `<button class="secondary" data-request-images="${r.id}">عرض المرفقات</button>` : ""}<form class="platform-review-form form-grid" data-kind="request" data-id="${r.id}" data-version="${r.version}"><label>حالة الطلب<select name="status">${[
@@ -530,6 +530,7 @@ document.addEventListener("submit", async (event) => {
       document.getElementById("dialog").close();
       toast("تم إرسال البلاغ للأدمن.");
     } else if (form.id === "link-phone-form") {
+      if (DAR_PLATFORM_CONFIG.deferContactVerification) throw new Error("تأكيد الرقم مؤجّل حالياً.");
       const phone = authNormalizePhone(get("phone"));
       if (!phone) throw new Error("رقم غير صالح.");
       await cloudResult(listingCloud.auth.updateUser({ phone }));
