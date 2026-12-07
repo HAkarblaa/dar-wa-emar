@@ -327,7 +327,7 @@ function home() {
     allListings().find(
       (p) => !p.availability || p.availability === "available",
     );
-  return `<section class="home-hero"><div><h1>هلا بيك في<br>دار وعمار</h1><span class="gold-swoosh"></span></div></section><form id="hero-search" class="home-search"><input name="q" aria-label="ابحث عن عقار" placeholder="ابحث عن عقار في كربلاء..."><button aria-label="بحث">${icon("search")}</button></form><div class="home-shortcuts"><a href="#sale">${icon("home")}<span>شراء</span></a><a href="#rent">${icon("key")}<span>إيجار</span></a><a href="#add">${icon("plus")}<span>أضف إعلان</span></a><a href="#projects">${icon("crane")}<span>أعمالنا</span></a></div><a class="button secondary nearby-home-link" href="#map">${icon("target")} اكتشف العقارات القريبة منك</a><div class="section-title"><h2>بيوت مختارة</h2><a href="#sale">عرض الكل</a></div><div class="home-property">${selected ? listingCard(selected) : empty("أضف أول عقار من إدارة المحتوى")}</div><a href="#quote" class="construction-banner"><div><h2>${icon("crane")} خدمات البناء</h2><span class="button">استعرض خدماتنا</span></div><img src="construction-banner.jpg" alt="أعمال بناء"></a><div class="home-more"><div class="section-title"><h2>آخر أعمالنا</h2><a href="#projects">كل المشاريع</a></div><div class="project-list">${currentProjects()
+  return `<section class="home-hero"><div><h1>هلا بيك في<br>دار وعمار</h1><p>بيوت للبيع والإيجار في كربلاء وبغداد، وخدمات بناء وترميم وتشطيبات.</p></div></section><form id="hero-search" class="home-search"><input name="q" aria-label="ابحث عن عقار" placeholder="ابحث عن عقار في كربلاء..."><button aria-label="بحث">${icon("search")}</button></form><div class="home-shortcuts"><a href="#sale">${icon("home")}<span>شراء</span></a><a href="#rent">${icon("key")}<span>إيجار</span></a><a href="#add">${icon("plus")}<span>أضف إعلان</span></a><a href="#projects">${icon("crane")}<span>أعمالنا</span></a></div><a class="button secondary nearby-home-link" href="#map">${icon("target")} اكتشف العقارات القريبة منك</a><div class="section-title"><h2>بيوت مختارة</h2><a href="#sale">عرض الكل</a></div><div class="home-property">${selected ? listingCard(selected) : empty("أضف أول عقار من إدارة المحتوى")}</div><a href="#quote" class="construction-banner"><div><h2>${icon("crane")} خدمات البناء</h2><span class="button">استعرض خدماتنا</span></div><img src="construction-banner.jpg" alt="أعمال بناء"></a><div class="home-more"><div class="section-title"><h2>آخر أعمالنا</h2><a href="#projects">كل المشاريع</a></div><div class="project-list">${currentProjects()
     .slice(0, 2)
     .map((p) => projectCard(p))
     .join("")}</div></div>`;
@@ -533,6 +533,12 @@ function render() {
   document
     .querySelectorAll(".bottom a")
     .forEach((a) => a.classList.toggle("active", a.hash === "#" + active));
+  document.querySelectorAll(".top-nav a").forEach((a) => {
+    const on = (a.dataset.routes || "").split(" ").includes(route);
+    a.classList.toggle("active", on);
+    if (on) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
+  });
   closeMenu();
   if (route === "sale" || route === "rent") {
     filterListings(route);
