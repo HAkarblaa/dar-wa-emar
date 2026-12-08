@@ -3572,3 +3572,75 @@ body:is(
     scroll-behavior: auto !important;
   }
 }
+
+/* ==========================================================
+   ترتيب واجهة الموبايل
+   ========================================================== */
+@media (max-width: 639px) {
+  :root { --header-h: 56px; --nav-h: 62px; --radius-l: 18px; }
+  body { padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px)); }
+  main { padding-top: 12px; padding-bottom: 20px; }
+
+  /* الهيدر */
+  .header-inner { padding-block: 4px; }
+  .brand { gap: 8px; }
+  .brand-mark { width: 30px; height: 32px; }
+  .brand-title { font-size: 20px; }
+  .brand small { font-size: 10px; margin-top: 0; }
+
+  /* الشريط السفلي ثابت بأسفل الشاشة حتى لا يظهر المحتوى تحته */
+  .bottom {
+    left: 0; right: 0; bottom: 0;
+    height: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px));
+    padding: 5px 8px calc(5px + env(safe-area-inset-bottom, 0px));
+    border-width: 1px 0 0;
+    border-radius: 18px 18px 0 0;
+    background: var(--paper);
+    box-shadow: 0 -4px 18px rgb(7 43 41 / 0.08);
+  }
+  .bottom > a { border-radius: 14px; font-size: 11px; }
+  .bottom .icon { width: 22px; height: 22px; }
+
+  /* أعلى الصفحة الرئيسية */
+  .home-hero { min-height: 220px; padding: 20px 18px 48px; }
+  .home-hero h1 { font-size: 27px; }
+  .home-hero p { margin-top: 6px; font-size: 14px; }
+  .home-search { margin: -28px 10px 0; padding: 5px; }
+  .home-search input { min-height: 44px; font-size: 16px; padding: 0 14px; }
+  .home-search button { width: 44px; height: 44px; }
+  .home-shortcuts { gap: 8px; margin-top: 14px; }
+  .home-shortcuts a { gap: 4px; padding: 10px 2px 8px; font-size: 12px; }
+  .home-shortcuts .icon { width: 38px; height: 38px; }
+  .nearby-home-link { margin-top: 10px; font-size: 14px; }
+  .section-title { align-items: center; margin: 22px 0 10px; }
+  .section-title h2 { font-size: 19px; }
+  .section-title a { font-size: 13px; }
+
+  /* بانر البناء */
+  .construction-banner { min-height: 136px; margin-top: 18px; }
+  .construction-banner > div { padding: 16px; gap: 10px; }
+  .construction-banner h2 { font-size: 20px; }
+  .construction-banner .button { min-height: 38px; padding: 4px 16px; font-size: 13px; }
+
+  /* بطاقات المشاريع والعقارات */
+  .project-list { gap: 14px; }
+  .project-photo, .home-property .property-photo { aspect-ratio: 16 / 9; }
+  .project-content {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center; gap: 4px 10px; padding: 12px 14px;
+  }
+  .project-content .available { grid-column: 1 / -1; justify-self: start; font-size: 11px; }
+  .project-content h3 { grid-column: 1; margin: 0; font-size: 16px; }
+  .project-content p { grid-column: 1; font-size: 13px; }
+  .project-content .button {
+    grid-column: 2; grid-row: 2 / span 2; width: auto; margin: 0;
+    min-height: 40px; padding: 4px 14px; font-size: 13px;
+  }
+}
+
+/* أندرويد: إزالة الفراغ الزائد فوق الهيدر */
+@supports not (-webkit-touch-callout: none) {
+  @media (max-width: 639px) {
+    .site-header { padding-top: 0; }
+  }
+}
