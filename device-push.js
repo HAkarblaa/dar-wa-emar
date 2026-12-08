@@ -44,7 +44,7 @@ async function firebaseMessaging() {
       listingUser &&
       (!payload.data?.recipient || payload.data.recipient === listingUser.id)
     ) {
-      toast(payload.data?.title || "إشعار جديد من دار وعمار");
+      toast(payload.data?.title || "إشعار جديد من عقارات");
       void refreshNotifications();
     }
   });

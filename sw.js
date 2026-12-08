@@ -1,7 +1,9 @@
-const CACHE = "dar-wa-emar-static-v11-1-add-listing-fix";
+const CACHE = "dar-wa-emar-static-v12-privacy-brand";
 const FILES = [
   "./",
   "./index.html",
+  "./privacy.html",
+  "./delete-account.html",
   "./style.css",
   "./app.js",
   "./auth-views.js",
@@ -122,7 +124,7 @@ if (self.DAR_PLATFORM_CONFIG?.firebase) {
     );
     const context = binding ? await binding.json() : null;
     if (!context?.userId || d.subscriber !== context.userId) return;
-    return self.registration.showNotification(d.title || "دار وعمار", {
+    return self.registration.showNotification(d.title || "عقارات", {
       body: d.body || "",
       icon: "./icon.svg",
       tag: "dar-" + (d.id || "notice"),

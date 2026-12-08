@@ -26,7 +26,7 @@ const authGovernorates = {
   حلبجة: [35.18, 45.99],
 };
 function authShell(title, subtitle, content, preview = false) {
-  return `<section class="auth-shell"><aside class="auth-aside"><div><span class="auth-kicker">دار وعمار</span><h2>بيتك… وبداية عمارك</h2><p>بيع، شراء، إيجار وخدمات بناء بمكان واحد.</p></div></aside><div class="auth-card"><a class="auth-brand" href="#home">${brandMark()}<span>دار وعمار<small>للعقارات والإنشاءات</small></span></a><h1>${title}</h1><p class="auth-subtitle">${subtitle}</p>${preview ? `<p class="auth-notice">${authPreviewNotice}</p>` : ""}${content}<a class="auth-back" href="#home">الرجوع لتصفح الموقع ←</a></div></section>`;
+  return `<section class="auth-shell"><aside class="auth-aside"><div><span class="auth-kicker">عقارات</span><h2>بيتك… وبداية عمارك</h2><p>بيع، شراء، إيجار وخدمات بناء بمكان واحد.</p></div></aside><div class="auth-card"><a class="auth-brand" href="#home">${brandMark()}<span>عقارات<small>أعمال بناء وترميم</small></span></a><h1>${title}</h1><p class="auth-subtitle">${subtitle}</p>${preview ? `<p class="auth-notice">${authPreviewNotice}</p>` : ""}${content}<a class="auth-back" href="#home">الرجوع لتصفح الموقع ←</a><p class="auth-help"><a href="privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a> · <a href="delete-account.html" target="_blank" rel="noopener">طلب حذف الحساب</a></p></div></section>`;
 }
 function authField(name, label, type = "text", extra = "") {
   return `<label class="auth-field" for="auth-${name}"><span>${label}</span><input id="auth-${name}" name="${name}" type="${type}" ${extra}></label>`;
@@ -61,7 +61,7 @@ function authSignupView() {
 }
 function authForgotView() {
   return authShell("نسيت كلمة المرور؟", "استرجاع كلمة المرور بالرسائل مؤجّل حالياً.",
-    '<p class="note">تواصل مع إدارة دار وعمار لمراجعة حالتك. لا توجد حالياً خدمة إرسال رمز بالبريد أو واتساب، ولا يمكن تغيير كلمة المرور بدون تحقق آمن.</p><a class="button secondary" href="#listing-login">الرجوع لتسجيل الدخول</a>');
+    '<p class="note">تواصل مع إدارة عقارات لمراجعة حالتك. لا توجد حالياً خدمة إرسال رمز بالبريد أو واتساب، ولا يمكن تغيير كلمة المرور بدون تحقق آمن.</p><a class="button secondary" href="#listing-login">الرجوع لتسجيل الدخول</a>');
 }
 function authVerifyView() {
   if (!authRecovery) return authForgotView();
