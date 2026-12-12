@@ -330,7 +330,7 @@ function adminRow(tab, r) {
   if (tab === "users" && (r.id === listingUser.id || r.is_admin === true))
     return `<article class="panel"><h3>${esc(r.full_name)} • ${esc(r.username)}</h3><p>الصفة: <strong>أدمن</strong> ${r.id === listingUser.id ? "(حسابك الحالي)" : ""} • ${accountStatusLabel(r.status)}</p><p>الهاتف: <span dir="ltr">${esc(r.phone || "غير مسجل")}</span></p><p>البريد المسجل للتواصل: <span dir="ltr">${esc(contactEmailForDisplay(r) || "غير مسجل")}</span></p><small>صلاحيات هذا الحساب من إعدادات الأدمن؛ الموافقة على حساب مستخدم لا تحوله إلى أدمن.</small></article>`;
   if (tab === "users")
-    return `<article class="panel"><h3>${esc(r.full_name)} • ${esc(r.username)}</h3><p>الصفة: <strong>مستخدم</strong> • ${accountStatusLabel(r.status)}</p><p>الهاتف: <span dir="ltr">${esc(r.phone || "غير مسجل")}</span></p><p>البريد المسجل للتواصل: <span dir="ltr">${esc(contactEmailForDisplay(r) || "غير مسجل")}</span></p><p>${r.verified ? "وسيلة الاتصال مؤكدة" : "وسيلة الاتصال غير متحققة — راجع البيانات قبل الموافقة"}</p><p>${esc(r.governorate)} • ${esc(r.address)}</p><p>${esc(r.id)}</p>${accountReviewControls(r)}</article>`;
+    return `<article class="panel"><h3>${esc(r.full_name)} • ${esc(r.username)}</h3><p>الصفة: <strong>مستخدم</strong> • ${accountStatusLabel(r.status)}</p><p>الهاتف: <span dir="ltr">${esc(r.phone || "غير مسجل")}</span></p><p>البريد المسجل للتواصل: <span dir="ltr">${esc(contactEmailForDisplay(r) || "غير مسجل")}</span></p><p>${r.verified ? "وسيلة الاتصال مؤكدة" : "وسيلة الاتصال غير متحققة — راجع البيانات قبل الموافقة"}</p><p>${esc(r.governorate)} • ${esc(r.address)}</p><p>${esc(r.id)}</p>${accountReviewControls(r)}<form class="dar-reset-form" data-id="${esc(r.id)}"><label>كلمة المرور الجديدة<input type="password" name="password" required minlength="8" autocomplete="new-password"></label><button>إعادة تعيين كلمة المرور</button><p role="status"></p></form></article>`;
   if (tab === "reports")
     return `<article class="panel"><h3>بلاغ عن ${esc(r.listing_id)}</h3><p>${esc(r.reason)}</p><p>${esc(r.status)}</p><form class="platform-review-form form-grid" data-kind="report" data-id="${r.id}"><label>القرار<select name="status"><option value="resolved">تمت المعالجة</option><option value="dismissed">إغلاق البلاغ</option></select></label><label>ملاحظات<input name="reason" maxlength="1000"></label><button>حفظ القرار</button></form></article>`;
   return `<article class="panel"><h3>${esc(r.details?.title || "طلب خدمة")}</h3><p>${esc(r.details?.name)} • ${esc(r.details?.phone)} • ${esc(r.status)}</p><p>${esc(r.details?.description || "")} ${esc(r.details?.date || "")} ${esc(r.details?.time || "")}</p>${r.details?.mediaPaths?.length ? `<button class="secondary" data-request-images="${r.id}">عرض المرفقات</button>` : ""}<form class="platform-review-form form-grid" data-kind="request" data-id="${r.id}" data-version="${r.version}"><label>حالة الطلب<select name="status">${[
@@ -696,3 +696,23 @@ setInterval(async () => {
   )
     render();
 }, 25 * 60000);
+
+document.addEventListener('submit', async event => {
+  const form = event.target;
+  if (!form.matches('.dar-reset-form')) return;
+  event.preventDefault();
+  const button = form.querySelector('button');
+  const status = form.querySelector('[role=status]');
+  button.disabled = true;
+  try {
+    await cloudResult(listingCloud.resetPassword({
+      id:form.dataset.id,password:new FormData(form).get('password'),
+    }));
+    form.reset();
+    status.textContent = 'تم تعيين كلمة المرور وإنهاء الجلسات السابقة.';
+  } catch (error) {
+    status.textContent = error.message;
+  } finally {
+    button.disabled = false;
+  }
+});

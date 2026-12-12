@@ -287,8 +287,8 @@ function safePhoto(source) {
   try {
     const u = new URL(source);
     if (
-      u.origin === "https://rxttoxniynhrpgmpwzrg.supabase.co" &&
-      u.pathname.startsWith("/storage/v1/object/sign/dar-media/") &&
+      u.origin === "https://dar.hakrb.cc" &&
+      u.pathname.startsWith("/media/") &&
       u.pathname.endsWith(".jpg")
     )
       return source;

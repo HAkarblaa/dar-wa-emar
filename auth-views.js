@@ -60,8 +60,7 @@ function authSignupView() {
   );
 }
 function authForgotView() {
-  return authShell("نسيت كلمة المرور؟", "استرجاع كلمة المرور بالرسائل مؤجّل حالياً.",
-    '<p class="note">تواصل مع إدارة عقارات لمراجعة حالتك. لا توجد حالياً خدمة إرسال رمز بالبريد أو واتساب، ولا يمكن تغيير كلمة المرور بدون تحقق آمن.</p><a class="button secondary" href="#listing-login">الرجوع لتسجيل الدخول</a>');
+  return `<section class="panel"><h1>نسيت كلمة المرور؟</h1><p>تواصل مع الأدمن لإعادة تعيينها.</p><a href="#listing-login">رجوع لتسجيل الدخول</a></section>`;
 }
 function authVerifyView() {
   if (!authRecovery) return authForgotView();

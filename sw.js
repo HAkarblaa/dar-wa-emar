@@ -1,4 +1,4 @@
-const CACHE = "dar-wa-emar-static-v13-mobile-layout";
+const CACHE = "dar-wa-emar-independent-v1";
 const FILES = [
   "./",
   "./index.html",
@@ -13,7 +13,7 @@ const FILES = [
   "./platform-config.js",
   "./device-push.js",
   "./listing-cloud.js",
-  "./supabase.js",
+  "./dar-api.js",
   "./ui.js",
   "./interactions.js",
   "./manifest.webmanifest",
