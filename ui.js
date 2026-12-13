@@ -71,7 +71,29 @@ const serviceNames = ["بناء من الصفر", "ترميم", "تشطيبات"
 const serviceIcons = ["crane", "brick", "paint", "compass"];
 let currentMaps = [];
 let selectedMapId = null;
-const mapFilters = { city: "كربلاء", type: "" };
+const governorates = ["بغداد","البصرة","نينوى","أربيل","السليمانية","دهوك","كركوك","الأنبار","صلاح الدين","ديالى","واسط","بابل","كربلاء","النجف","القادسية","المثنى","ذي قار","ميسان","حلبجة"];
+const mapFilters = { city: "", type: "" };
+
+function provinceKey(name) {
+  return name.trim().replace(/[إأآ]/g, "ا").replace(/ـ/g, "").replace(/\s+/g, " ");
+}
+
+function provinceOptions(selected = "", extras = []) {
+  const chosen = provinceKey(selected);
+  const unique = new Map();
+  for (const name of [...governorates, ...extras]) {
+    if (typeof name !== "string" || !name.trim()) continue;
+    const key = provinceKey(name);
+    if (!unique.has(key)) unique.set(key, name.trim());
+  }
+  return [...unique].map(([key, name]) =>
+    `<option value="${esc(name)}" ${key === chosen ? "selected" : ""}>${esc(name)}</option>`,
+  ).join("");
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  document.getElementById("home-city").insertAdjacentHTML("beforeend", provinceOptions());
+});
 function disposeMaps() {
   currentMaps.forEach((map) => map.remove());
   currentMaps = [];
@@ -140,7 +162,7 @@ function mountPropertyMap(p) {
 function filteredMapProperties() {
   return allListings().filter(
     (p) =>
-      (!mapFilters.city || p.city === mapFilters.city) &&
+      (!mapFilters.city || provinceKey(p.city) === provinceKey(mapFilters.city)) &&
       (!mapFilters.type || p.type === mapFilters.type),
   );
 }

@@ -1,20 +1,25 @@
-const CACHE = "dar-wa-emar-independent-v1";
+const CACHE = "dar-wa-emar-independent-v2";
 const FILES = [
   "./",
   "./index.html",
   "./privacy.html",
   "./delete-account.html",
   "./style.css",
-  "./app.js",
+  "./app.js?v=regions-1",
+  "./site-controls.css?v=1",
+  "./site-language.js?v=1",
+  "./site-install.js?v=1",
+  "./pwa-192.png",
+  "./pwa-512.png",
   "./auth-views.js",
-  "./nearby.js",
+  "./nearby.js?v=regions-1",
   "./notifications.js",
   "./platform.js",
   "./platform-config.js",
   "./device-push.js",
   "./listing-cloud.js",
   "./dar-api.js",
-  "./ui.js",
+  "./ui.js?v=regions-1",
   "./interactions.js",
   "./manifest.webmanifest",
   "./house.jpg",
@@ -55,7 +60,7 @@ self.addEventListener("activate", (event) =>
         Promise.all(
           keys
             .filter(
-              (key) => key.startsWith("dar-wa-emar-static-") && key !== CACHE,
+              (key) => (key.startsWith("dar-wa-emar-static-") || key.startsWith("dar-wa-emar-independent-")) && key !== CACHE,
             )
             .map((key) => caches.delete(key)),
         ),

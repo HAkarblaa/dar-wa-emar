@@ -18,17 +18,21 @@
     <link rel="stylesheet" href="style.css" />
     <script src="platform-config.js" defer></script>
     <script src="leaflet.js" defer></script>
-    <script src="ui.js" defer></script>
+    <script src="ui.js?v=regions-1" defer></script>
     <script src="dar-api.js" defer></script>
     <script src="listing-cloud.js" defer></script>
-    <script src="app.js" defer></script>
+    <script src="app.js?v=regions-1" defer></script>
     <script src="auth-views.js" defer></script>
-    <script src="nearby.js" defer></script>
+    <script src="nearby.js?v=regions-1" defer></script>
     <script src="notifications.js" defer></script>
     <script src="platform.js" defer></script>
     <script src="device-push.js" defer></script>
     <script src="interactions.js" defer></script>
-  </head>
+    <link rel="apple-touch-icon" href="pwa-192.png">
+  <link rel="stylesheet" href="site-controls.css?v=1">
+  <script src="site-language.js?v=1" defer></script>
+  <script src="site-install.js?v=1"></script>
+</head>
   <body>
     <header class="site-header">
       <div class="header-inner">
@@ -56,8 +60,7 @@
               <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z" />
               <circle cx="12" cy="10" r="3" /></svg
             ><select id="home-city" aria-label="المحافظة">
-              <option>كربلاء</option>
-              <option>بغداد</option>
+              <option value="">كل المحافظات</option>
             </select></label
           ><button id="notifications" class="icon-button notification-button" aria-label="الإشعارات">
             <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
@@ -73,7 +76,8 @@
         </div>
       </div>
     </header>
-    <main id="app"><p class="empty">جارٍ فتح عقارات…</p></main>
+    <div class="site-controls" style="--control-accent:#073f3b"><label for="site-language">اللغة</label><select id="site-language"><option value="ar" lang="ar">العربية</option><option value="en" lang="en">English</option><option value="ckb" lang="ckb">کوردی</option></select><button type="button" id="site-install" hidden>ثبّت عقارات</button><p role="status" id="site-install-help" hidden></p></div>
+<main id="app"><p class="empty">جارٍ فتح عقارات…</p></main>
     <footer class="site-footer">
       <div class="footer-inner">
         <a href="#home" class="footer-brand">عقارات<small>أعمال بناء وترميم</small></a>

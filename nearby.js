@@ -37,7 +37,7 @@ function nearbyProperties(properties = allListings()) {
   return unique
     .filter(
       (p) =>
-        (!mapFilters.city || p.city === mapFilters.city) &&
+        (!mapFilters.city || provinceKey(p.city) === provinceKey(mapFilters.city)) &&
         (!mapFilters.type || p.type === mapFilters.type) &&
         (!p.availability || p.availability === "available") &&
         validCoordinates(p.lat, p.lon),
@@ -62,14 +62,8 @@ function nearbyCard(item) {
   return `<section class="nearby-item">${item.distance !== null ? `<p class="nearby-distance">${icon("pin")} يبعد ${item.distance.toFixed(1)} كم عن النقطة المحددة</p>` : ""}${listingCard(item)}<a class="button secondary nearby-directions" href="${directions}" target="_blank" rel="noopener">${icon("map")} الاتجاهات إلى العقار</a></section>`;
 }
 function nearbyMapPage() {
-  const cities = [
-    ...new Set(
-      allListings()
-        .map((p) => p.city)
-        .filter(Boolean),
-    ),
-  ];
-  return `${head("العقارات على الخريطة")}${nearbyControls()}<div class="map-filters"><label class="location-select">${icon("pin")}<select id="map-city" aria-label="المحافظة"><option value="">كل المحافظات</option>${cities.map((c) => `<option ${mapFilters.city === c ? "selected" : ""}>${esc(c)}</option>`).join("")}</select></label>${[
+  const cities = allListings().map((p) => p.city);
+  return `${head("العقارات على الخريطة")}${nearbyControls()}<div class="map-filters"><label class="location-select">${icon("pin")}<select id="map-city" aria-label="المحافظة"><option value="">كل المحافظات</option>${provinceOptions(mapFilters.city, cities)}</select></label>${[
     ["sale", "للبيع"],
     ["rent", "للإيجار"],
     ["", "الكل"],
