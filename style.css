@@ -3644,3 +3644,99 @@ body:is(
     .site-header { padding-top: 0; }
   }
 }
+
+/* ===== دليل الخدمات والمجمعات السكنية والخريطة الموسّعة ===== */
+.home-shortcuts-8 a { font-size: 12.5px; text-align: center; line-height: 1.3; }
+.home-shortcuts-8 + .nearby-home-link + .nearby-home-link { margin-top: 10px; }
+.cat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 14px; }
+.cat-grid a { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 18px 8px; background: var(--paper); border: 1px solid var(--line-soft); border-radius: var(--radius-m); box-shadow: var(--shadow-s); text-align: center; }
+.cat-grid a:hover { border-color: var(--gold); }
+.cat-grid .icon { width: 48px; height: 48px; padding: 10px; border-radius: 50%; background: var(--soft-gold); color: var(--gold-ink); }
+.cat-grid small { color: var(--muted); font-size: 12px; }
+.dir-join { margin-top: 18px; }
+.dir-tools { display: flex; gap: 10px; margin: 12px 0 4px; flex-wrap: wrap; }
+.dir-tools .dir-filter { flex: 1; min-width: 180px; }
+.pro-list, .cx-list { display: grid; gap: 12px; margin-top: 12px; }
+.pro-card { display: flex; gap: 12px; padding: 12px; background: var(--paper); border: 1px solid var(--line-soft); border-radius: var(--radius-m); box-shadow: var(--shadow-s); }
+.pro-card > a img { width: 92px; height: 92px; object-fit: cover; border-radius: 12px; display: block; }
+.pro-card-body { flex: 1; min-width: 0; }
+.pro-card h3 { margin: 0; font-size: 16px; }
+.pro-card p { margin: 3px 0; font-size: 13px; color: var(--muted); }
+.pro-card .pro-cats { color: var(--gold-ink); font-weight: 700; }
+.pro-actions { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+.pro-actions .button { flex: 1; padding: 7px 8px; font-size: 13px; min-height: 0; }
+.badge { display: inline-flex; align-items: center; gap: 4px; background: var(--green); color: var(--ok); font-size: 11.5px; font-weight: 800; padding: 2px 8px; border-radius: 8px; }
+.badge .icon { width: 14px; height: 14px; }
+.pro-hero { display: flex; gap: 14px; align-items: center; padding: 14px; background: var(--paper); border-radius: var(--radius-l); box-shadow: var(--shadow-s); }
+.pro-hero .pro-avatar { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; flex: none; border: 3px solid var(--soft-gold); }
+.pro-hero h1 { font-size: 20px; margin: 0; }
+.pro-hero p { margin: 2px 0; color: var(--muted); font-size: 13px; }
+.contact-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 8px; margin: 14px 0 6px; }
+.dir-phone { text-align: center; color: var(--muted); margin: 0 0 12px; }
+.pre-line { white-space: pre-line; }
+.dir-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.dir-gallery button { padding: 0; border: 0; background: none; min-height: 0; }
+.dir-gallery img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; display: block; }
+.cx-card { background: var(--paper); border-radius: var(--radius-m); overflow: hidden; box-shadow: var(--shadow-s); border: 1px solid var(--line-soft); }
+.cx-card > a img, .cx-detail > img { width: 100%; height: 160px; object-fit: cover; display: block; }
+.cx-body { padding: 12px; }
+.cx-body h3 { margin: 0; font-size: 17px; }
+.cx-body p { margin: 4px 0; color: var(--muted); font-size: 13px; }
+.cx-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; }
+.cx-stats div { background: var(--sand); border-radius: 12px; padding: 8px 4px; text-align: center; font-size: 12px; color: var(--muted); }
+.cx-stats b { display: block; color: var(--teal); font-size: 18px; }
+.chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+.chip { display: inline-flex; align-items: center; gap: 4px; background: var(--paper); color: var(--teal); border: 1px solid var(--line-soft); padding: 6px 12px; border-radius: 16px; font-size: 13px; font-weight: 800; min-height: 0; box-shadow: none; }
+.chip .icon { width: 15px; height: 15px; }
+.chip.selected { background: var(--teal); color: #fff; border-color: var(--teal); }
+.chip.small { font-size: 12px; padding: 4px 10px; background: var(--soft-gold); border: 0; color: var(--gold-ink); }
+.chip.small.selected { background: var(--gold); color: #fff; }
+.unit-list { margin-top: 6px; }
+.unit { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; padding: 10px 0; border-bottom: 1px solid var(--line-soft); font-size: 13.5px; }
+.unit small { color: var(--muted); display: block; }
+.unit-side { text-align: left; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+.unit-done { opacity: 0.6; }
+.unit-tools { width: 100%; display: flex; gap: 6px; flex-wrap: wrap; }
+.unit-tools button { padding: 4px 10px; min-height: 0; font-size: 12.5px; }
+.tag { font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 8px; }
+.tag-sale { background: var(--green); color: var(--ok); }
+.tag-rent { background: var(--soft-gold); color: var(--gold-ink); }
+.tag-done { background: #eee; color: #777; }
+.field-title { display: block; margin-bottom: 6px; }
+.chip-choices { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip-choices label { display: inline-flex; margin: 0; }
+.chip-choices input { position: absolute; opacity: 0; pointer-events: none; }
+.chip-choices span { display: inline-flex; align-items: center; gap: 4px; padding: 6px 12px; border-radius: 16px; background: var(--soft-gold); color: var(--gold-ink); font-weight: 800; font-size: 13px; cursor: pointer; }
+.chip-choices span .icon { width: 15px; height: 15px; }
+.chip-choices input:checked + span { background: var(--teal); color: #fff; }
+.chip-choices input:focus-visible + span { outline: 2px solid var(--gold); }
+.chip-choices input:disabled + span { opacity: 0.55; cursor: default; }
+.chip-choices input:checked:disabled + span { opacity: 1; }
+/* الخريطة */
+.search-map-shell { position: relative; }
+.map-popup-box { position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 500; pointer-events: none; }
+.map-popup-card { pointer-events: auto; position: relative; display: flex; gap: 10px; background: var(--paper); border-radius: 16px; padding: 10px; box-shadow: var(--shadow-m); }
+.map-popup-card > a img { width: 96px; height: 96px; object-fit: cover; border-radius: 12px; display: block; }
+.map-popup-card > div { flex: 1; min-width: 0; padding-left: 26px; }
+.map-popup-card h3 { margin: 0; font-size: 15px; }
+.map-popup-card p { margin: 2px 0; font-size: 12.5px; color: var(--muted); }
+.map-popup-card .popup-price { color: var(--teal); font-weight: 800; font-size: 17px; }
+.map-popup-close { position: absolute; top: 6px; left: 6px; width: 30px; height: 30px; min-height: 0; padding: 4px; }
+.empty-popup { justify-content: center; font-size: 13.5px; color: var(--muted); }
+.dir-pin { position: relative; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; color: #fff; border: 2px solid #fff; border-radius: 12px; padding: 3px 9px; box-shadow: 0 3px 7px #0003; font: 700 13px Cairo, Tahoma, sans-serif; }
+.dir-pin .icon { width: 16px; height: 16px; }
+.dir-pin::after { content: ""; position: absolute; bottom: -8px; left: calc(50% - 6px); width: 11px; height: 11px; background: inherit; transform: rotate(45deg); border-right: 2px solid #fff; border-bottom: 2px solid #fff; }
+.dir-blue, .dot-blue { background: #2f5d8a; }
+.dir-green, .dot-green { background: #3c7a3a; }
+.dir-brown, .dot-brown { background: #7a5a3a; }
+.dir-purple, .dot-purple { background: #6b4a8a; }
+.dot-sale { background: var(--teal); }
+.dot-rent { background: var(--gold); }
+.map-legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; color: var(--muted); margin: 8px 0 12px; }
+.map-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-left: 4px; vertical-align: middle; }
+@media (min-width: 900px) {
+  .cat-grid { grid-template-columns: repeat(3, 1fr); }
+  .pro-list, .cx-list { grid-template-columns: repeat(2, 1fr); }
+  .home-shortcuts-8 a { font-size: 15px; }
+  .map-popup-box { left: auto; width: 420px; }
+}

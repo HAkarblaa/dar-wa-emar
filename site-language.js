@@ -10,6 +10,12 @@
 مهارة ‖ منصة التعليم والتطوير|Mahara ‖ Learning and development platform|مەهارە ‖ پلاتفۆرمی فێربوون و پەرەپێدان
 منصة التعليم والتطوير|Learning and development platform|پلاتفۆرمی فێربوون و پەرەپێدان
 الرئيسية|Home|سەرەتا
+الأسطوات|Craftsmen|وەستاکان
+مهندسون ومقاولون|Engineers & contractors|ئەندازیار و بەڵێندەر
+مواد البناء|Building materials|کەرەستەی بیناسازی
+المجمعات السكنية|Residential complexes|کۆمەڵگە نیشتەجێبوونەکان
+سجّل خدمتك|Register your service|خزمەتگوزارییەکەت تۆمار بکە
+المجمعات|Complexes|کۆمەڵگەکان
 القائمة|Menu|مێنیو
 القائمة المختصرة|Quick menu|مێنیوی خێرا
 فتح القائمة المختصرة|Open quick menu|کردنەوەی مێنیوی خێرا

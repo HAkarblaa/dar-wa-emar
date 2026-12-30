@@ -674,7 +674,7 @@ function platformManagePage() {
             .join("") || empty("لا توجد أعمال محلية غير منشورة.")
         }</div>`
       : ""
-  }`;
+  }${dirManageSection()}`;
 }
 // Refresh expiring image links for long-lived tabs without interrupting forms.
 setInterval(async () => {
