@@ -365,6 +365,9 @@ async function exportPlatformBackup() {
     "reports",
     "notifications",
     "audit",
+    "pros",
+    "pro_requests",
+    "complex_units",
   ]) {
     output.tables[table] = [];
     for (let offset = 0; ; offset += 200) {
@@ -674,7 +677,7 @@ function platformManagePage() {
             .join("") || empty("لا توجد أعمال محلية غير منشورة.")
         }</div>`
       : ""
-  }`;
+  }${dirManageSection()}`;
 }
 // Refresh expiring image links for long-lived tabs without interrupting forms.
 setInterval(async () => {

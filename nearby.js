@@ -62,19 +62,8 @@ function nearbyCard(item) {
   return `<section class="nearby-item">${item.distance !== null ? `<p class="nearby-distance">${icon("pin")} يبعد ${item.distance.toFixed(1)} كم عن النقطة المحددة</p>` : ""}${listingCard(item)}<a class="button secondary nearby-directions" href="${directions}" target="_blank" rel="noopener">${icon("map")} الاتجاهات إلى العقار</a></section>`;
 }
 function nearbyMapPage() {
-  const cities = allListings().map((p) => p.city);
-  return `${head("العقارات على الخريطة")}${nearbyControls()}<div class="map-filters"><label class="location-select">${icon("pin")}<select id="map-city" aria-label="المحافظة"><option value="">كل المحافظات</option>${provinceOptions(mapFilters.city, cities)}</select></label>${[
-    ["sale", "للبيع"],
-    ["rent", "للإيجار"],
-    ["", "الكل"],
-  ]
-    .map(
-      ([v, t]) =>
-        `<button class="${mapFilters.type === v ? "selected" : ""}" data-map-type="${v}">${t}</button>`,
-    )
-    .join(
-      "",
-    )}</div><div class="search-map-shell">${mapBox("search-map")}<button id="locate-me" class="icon-button locate" aria-label="العقارات القريبة مني">${icon("target")}</button><a class="button map-list-button" href="#nearby">عرض قائمة الأقرب</a></div><div id="selected-property"></div><p class="demo-footnote">مواقع العقارات التجريبية توضيحية. الخرائط تحتاج الإنترنت.</p>`;
+  const cities = [...allListings().map((p) => p.city), ...dirState.items.map((i) => i.governorate)];
+  return `${head("الخريطة")}${nearbyControls()}<div class="map-filters"><label class="location-select">${icon("pin")}<select id="map-city" aria-label="المحافظة"><option value="">كل المحافظات</option>${provinceOptions(mapFilters.city, cities)}</select></label></div>${dirMapControls()}<div class="search-map-shell">${mapBox("search-map")}<button id="locate-me" class="icon-button locate" aria-label="القريبة مني">${icon("target")}</button><div id="map-popup" class="map-popup-box"></div></div>${dirMapLegend()}<a class="button secondary wide" href="#nearby">${icon("list")} عرض قائمة العقارات الأقرب</a><p class="demo-footnote">اضغط على أي علامة حتى تطلع تفاصيلها. الخرائط تحتاج الإنترنت.</p>`;
 }
 function nearbyListPage() {
   const properties = nearbyProperties();
@@ -135,14 +124,14 @@ function requestNearbyLocation() {
   );
 }
 function mountNearbyMap() {
-  const properties = nearbyProperties();
+  const properties = ["", "sale", "rent"].includes(mapFilters.layer) ? nearbyProperties() : [];
   const map = createMap("search-map", properties, {
-    select: (p) => {
-      selectedMapId = p.id;
-      renderNearbySelected();
-    },
+    select: (p) => showMapPopup({ kind: "property", item: p }),
   });
   if (!map) return;
+  const items = addDirMarkers(map, (item) => showMapPopup({ kind: "dir", item }));
+  if (!properties.length && items.length && !nearbyState.point)
+    map.fitBounds(items.map((i) => [Number(i.lat), Number(i.lon)]), { padding: [60, 60], maxZoom: 14 });
   if (nearbyState.point) {
     L.circleMarker([nearbyState.point.lat, nearbyState.point.lon], {
       radius: 9,
@@ -164,11 +153,15 @@ function mountNearbyMap() {
       { maxZoom: 15 },
     );
   }
-  if (!properties.some((p) => p.id === selectedMapId))
-    selectedMapId = properties[0]?.id;
-  renderNearbySelected();
+  if (!properties.length && !items.length) {
+    const box = document.getElementById("map-popup");
+    if (box) box.innerHTML = `<div class="map-popup-card empty-popup">${esc(dirState.error || "ماكو نتائج بهذا الاختيار. غيّر المحافظة أو النوع أو وسّع النطاق.")}</div>`;
+  }
   map.on("click", (event) => {
-    if (!nearbyState.manual) return;
+    if (!nearbyState.manual) {
+      showMapPopup(null);
+      return;
+    }
     nearbyState.point = { lat: event.latlng.lat, lon: event.latlng.lng };
     nearbyState.manual = false;
     nearbyState.busy = false;
@@ -177,14 +170,6 @@ function mountNearbyMap() {
     nearbyState.status = "تم تحديد النقطة يدوياً وترتيب النتائج حسب القرب.";
     nearbyRefresh();
   });
-}
-function renderNearbySelected() {
-  const container = document.getElementById("selected-property");
-  const item = nearbyProperties().find((p) => p.id === selectedMapId);
-  if (container)
-    container.innerHTML = item
-      ? nearbyCard(item)
-      : empty("ماكو عقارات ضمن النطاق. وسّع المسافة أو غيّر نوع العقار.");
 }
 document.addEventListener("click", (event) => {
   const b = event.target.closest("button");

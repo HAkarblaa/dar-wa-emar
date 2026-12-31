@@ -327,7 +327,7 @@ function home() {
     allListings().find(
       (p) => !p.availability || p.availability === "available",
     );
-  return `<section class="home-hero"><div><h1>هلا بيك في<br>عقارات</h1><p>بيوت للبيع والإيجار في محافظات العراق، وخدمات بناء وترميم وتشطيبات.</p></div></section><form id="hero-search" class="home-search"><input name="q" aria-label="ابحث عن عقار" placeholder="ابحث عن عقار في أي محافظة..."><button aria-label="بحث">${icon("search")}</button></form><div class="home-shortcuts"><a href="#sale">${icon("home")}<span>شراء</span></a><a href="#rent">${icon("key")}<span>إيجار</span></a><a href="#add">${icon("plus")}<span>أضف إعلان</span></a><a href="#projects">${icon("crane")}<span>أعمالنا</span></a></div><a class="button secondary nearby-home-link" href="#map">${icon("target")} اكتشف العقارات القريبة منك</a><div class="section-title"><h2>بيوت مختارة</h2><a href="#sale">عرض الكل</a></div><div class="home-property">${selected ? listingCard(selected) : empty("أضف أول عقار من إدارة المحتوى")}</div><a href="#quote" class="construction-banner"><div><h2>${icon("crane")} خدمات البناء</h2><span class="button">استعرض خدماتنا</span></div><img src="construction-banner.jpg" alt="أعمال بناء"></a><div class="home-more"><div class="section-title"><h2>آخر أعمالنا</h2><a href="#projects">كل المشاريع</a></div><div class="project-list">${currentProjects()
+  return `<section class="home-hero"><div><h1>هلا بيك في<br>عقارات</h1><p>بيوت للبيع والإيجار في محافظات العراق، وخدمات بناء وترميم وتشطيبات.</p></div></section><form id="hero-search" class="home-search"><input name="q" aria-label="ابحث عن عقار" placeholder="ابحث عن عقار في أي محافظة..."><button aria-label="بحث">${icon("search")}</button></form><div class="home-shortcuts home-shortcuts-8"><a href="#sale">${icon("home")}<span>شراء</span></a><a href="#rent">${icon("key")}<span>إيجار</span></a><a href="#complexes">${icon("buildings")}<span>المجمعات السكنية</span></a><a href="#add">${icon("plus")}<span>أضف إعلان</span></a><a href="#pros/crafts">${icon("tools")}<span>الأسطوات</span></a><a href="#pros/engineering">${icon("compass")}<span>مهندسون ومقاولون</span></a><a href="#pros/materials">${icon("layers")}<span>مواد البناء</span></a><a href="#projects">${icon("crane")}<span>أعمالنا</span></a></div><a class="button secondary nearby-home-link" href="#map">${icon("target")} الخريطة: عقارات وأسطوات ومجمعات قريبة منك</a><a class="button nearby-home-link" href="#pro-join">${icon("user")} سجّل خدمتك (أسطة، مهندس، محل، مجمع)</a><div class="section-title"><h2>بيوت مختارة</h2><a href="#sale">عرض الكل</a></div><div class="home-property">${selected ? listingCard(selected) : empty("أضف أول عقار من إدارة المحتوى")}</div><a href="#quote" class="construction-banner"><div><h2>${icon("crane")} خدمات البناء</h2><span class="button">استعرض خدماتنا</span></div><img src="construction-banner.jpg" alt="أعمال بناء"></a><div class="home-more"><div class="section-title"><h2>آخر أعمالنا</h2><a href="#projects">كل المشاريع</a></div><div class="project-list">${currentProjects()
     .slice(0, 2)
     .map((p) => projectCard(p))
     .join("")}</div></div>`;
@@ -463,6 +463,11 @@ function render() {
     edit: () => listingForm(id),
     projects,
     project: () => project(id),
+    pros: () => dirSectionPage(id),
+    pro: () => dirProPage(id),
+    "pro-join": () => dirJoinPage(id),
+    complexes: complexesPage,
+    complex: () => complexPageById(id),
     quote,
     account: platformAccountPage,
     admin: platformAdminPage,
@@ -515,7 +520,7 @@ function render() {
     "edit",
   ].includes(route)
     ? "sale"
-    : ["projects", "project", "quote", "add-project", "edit-project"].includes(
+    : ["projects", "project", "quote", "add-project", "edit-project", "pros", "pro", "pro-join", "complexes", "complex"].includes(
           route,
         )
       ? "projects"
@@ -560,6 +565,7 @@ function render() {
     else if (listingCloud) void ensureCloudProperty(id);
   }
   if (route === "add" || route === "edit") mountWizard();
+  if (route === "pro-join") mountDirPicker();
   window.scrollTo(0, 0);
 }
 async function images(files, max = 8) {

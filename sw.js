@@ -1,4 +1,4 @@
-const CACHE = "dar-wa-emar-independent-v2";
+const CACHE = "dar-wa-emar-independent-v3";
 const FILES = [
   "./",
   "./index.html",
@@ -15,6 +15,7 @@ const FILES = [
   "./nearby.js?v=regions-1",
   "./notifications.js",
   "./platform.js",
+  "./pros.js?v=1",
   "./platform-config.js",
   "./device-push.js",
   "./listing-cloud.js",

@@ -118,13 +118,14 @@ async function loadListingDashboard(session, page = 0) {
 async function refreshListingDashboard(page = 0) {
   const { session } = await cloudResult(listingCloud.auth.getSession());
   await loadListingDashboard(session, page);
+  await loadDirectoryAccount();
 }
 
 function refreshListingView() {
   const route = location.hash.split("/")[0];
   if (
     !document.querySelector(
-      "#listing-form, .auth-form, #project-form, #quote-form, #settings-form, #notification-compose[data-dirty], #notification-preferences[data-dirty], #saved-search-form[data-dirty], .platform-review-form[data-dirty]",
+      "#listing-form, #pro-form, #unit-form, .auth-form, #project-form, #quote-form, #settings-form, #notification-compose[data-dirty], #notification-preferences[data-dirty], #saved-search-form[data-dirty], .platform-review-form[data-dirty]",
     ) ||
     route === "#manage"
   ) {
@@ -153,6 +154,7 @@ async function startListingCloud() {
     setTimeout(async () => {
       await loadListingDashboard(session);
       await loadPlatform();
+      await loadDirectoryAccount();
       await refreshNotifications();
       refreshListingView();
     }, 0);
@@ -162,6 +164,7 @@ async function startListingCloud() {
   } catch {
     listingCloudError = "تعذر تحميل الإعلانات المنشورة حالياً.";
   }
+  await loadDirectory();
   try {
     await loadCloudProjects();
   } catch {
